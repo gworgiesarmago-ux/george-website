@@ -1,210 +1,615 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, Globe, MapPin, Heart, Zap, Compass, Anchor, Info, FileText, Layout } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import georgePhoto from "../assets/george.jpg";
+import sabrinaCover from "../assets/sabrina carpenter.webp";
+import ttpdCover from "../assets/ttpd.jpg";
+import manchildAudio from "../assets/audio/manchild.mp3";
+import guiltyAudio from "../assets/audio/guilty.mp3";
+import p1  from "../assets/photos/1.JPG";
+import p2  from "../assets/photos/2.jpg";
+import p3  from "../assets/photos/3.JPG";
+import p4  from "../assets/photos/4.JPG";
+import p5  from "../assets/photos/5.png";
+import p6  from "../assets/photos/6.png";
+import p7  from "../assets/photos/7.jpg";
+import p8  from "../assets/photos/8.png";
+import p9  from "../assets/photos/9.png";
+import p10 from "../assets/photos/10.jpg";
+import p11 from "../assets/photos/11.jpg";
+import p12 from "../assets/photos/12.jpg";
+import p13 from "../assets/photos/13.png";
+import p14 from "../assets/photos/14.png";
+import p15 from "../assets/photos/15.png";
+import p16 from "../assets/photos/6.png"; // Fallback for missing p16
+import p17 from "../assets/photos/17.jpg";
+import p18 from "../assets/photos/18.png";
+import p19 from "../assets/photos/19.png";
+import p20 from "../assets/photos/20.png";
 
-export default function Home() {
-  const [activeTab, setActiveTab] = useState("story");
-  const [essayLang, setEssayLang] = useState("en");
+const ALL_PHOTOS = [p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,p18,p19,p20];
 
-  const essayEn = `My name is George Ethan Go Sarmago, and I believe I am amazing. I believe we all are, and to me, what drives a person is their passion. Passions are a subjective thing, and one of my many passions is travelling. I haven’t been to the most countries, I barely entered Europe and never touched the Americas, but I like to think I have a very diverse travel history. I heard that “Travel is the only thing you can buy that makes you richer” and I always stand by that. Experiences are a subjective thing, but travel is something I will never forget.
+// Per-tab scattered photo layouts: {src, top/bottom/left/right as %, rotate deg, width px}
+// Photos are placed only in the left/right gutters or very top/bottom edges — never over content
+const TAB_PHOTOS = {
+  story: [
+    {src:p1,  top:"2%",   left:"-2%",  rotate:-8,  w:200},
+    {src:p7,  top:"2%",   right:"-1%", rotate:6,   w:180},
+    {src:p3,  top:"22%",  left:"-3%",  rotate:12,  w:170},
+    {src:p10, top:"22%",  right:"-2%", rotate:-10, w:190},
+    {src:p5,  top:"44%",  left:"-1%",  rotate:-5,  w:160},
+    {src:p12, top:"44%",  right:"-3%", rotate:9,   w:175},
+    {src:p2,  top:"64%",  left:"-2%",  rotate:7,   w:185},
+    {src:p15, top:"64%",  right:"-1%", rotate:-6,  w:165},
+    {src:p17, top:"82%",  left:"-1%",  rotate:-11, w:170},
+    {src:p9,  top:"82%",  right:"-2%", rotate:8,   w:180},
+  ],
+  essay: [
+    {src:p4,  top:"3%",   left:"-2%",  rotate:9,   w:185},
+    {src:p6,  top:"3%",   right:"-1%", rotate:-7,  w:175},
+    {src:p11, top:"25%",  left:"-3%",  rotate:-12, w:165},
+    {src:p8,  top:"25%",  right:"-2%", rotate:5,   w:190},
+    {src:p13, top:"50%",  left:"-1%",  rotate:8,   w:170},
+    {src:p16, top:"50%",  right:"-3%", rotate:-9,  w:180},
+    {src:p18, top:"72%",  left:"-2%",  rotate:-6,  w:160},
+    {src:p20, top:"72%",  right:"-1%", rotate:11,  w:175},
+  ],
+  about: [
+    {src:p14, top:"2%",   left:"-2%",  rotate:-7,  w:180},
+    {src:p19, top:"2%",   right:"-1%", rotate:10,  w:170},
+    {src:p2,  top:"20%",  left:"-3%",  rotate:5,   w:190},
+    {src:p5,  top:"20%",  right:"-2%", rotate:-8,  w:165},
+    {src:p7,  top:"40%",  left:"-1%",  rotate:11,  w:175},
+    {src:p1,  top:"40%",  right:"-3%", rotate:-5,  w:185},
+    {src:p10, top:"60%",  left:"-2%",  rotate:-10, w:170},
+    {src:p3,  top:"60%",  right:"-1%", rotate:7,   w:180},
+    {src:p12, top:"78%",  left:"-1%",  rotate:6,   w:160},
+    {src:p17, top:"78%",  right:"-2%", rotate:-9,  w:175},
+    {src:p6,  top:"92%",  left:"-2%",  rotate:-4,  w:165},
+    {src:p9,  top:"92%",  right:"-1%", rotate:8,   w:185},
+  ],
+};
 
-Two countries that stand out to me in what they have taught me is the UAE (Dubai specifically) and Turkiye. Dubai no doubt was the flashiest country I’ve visited, Hongkong being a close second, and I call Dubai out because there is a border. A border between the rich and the poor. The hotel I stayed at was close to the city main but it was in the poorer side of Dubai, and there really is a difference. In the city proper, you see where all the Instagram posts really are, the people there are all wealthy, flashy, showing off their money, but step outside and there’s a whole other world.
+// ── Fonts ─────────────────────────────────────────────────────────────────────
+const fl = document.createElement("link");
+fl.rel = "stylesheet";
+fl.href = "https://fonts.googleapis.com/css2?family=Shrikhand&family=Bricolage+Grotesque:wght@400;600;800&family=Alex+Brush&display=swap";
+document.head.appendChild(fl);
 
-What really struck me in Dubai though was the very strong Filipino community in the area, they weren’t located in the city main though, it was at the outer regions of Dubai, we visited this Filipino weekend fair that they have, and it really was mini Philippines there, but it wasn’t the most pleasing site, it seemed as it were unofficially put up, which I discovered later was true. Dubai did not have that brotherhood we Filipinos have with our tourists, they weren’t as hospitable. I was yelled at in a language I did not understand for going the wrong way the first time I visited Dubai, it was the first time anything like that had happened to me and it shocked me so much because I’ll be honest, I didn’t think I would ever experience that.
+// ── topojson-client ───────────────────────────────────────────────────────────
+function loadTopo() {
+  return new Promise((res, rej) => {
+    if (window.topojson) { res(window.topojson); return; }
+    const s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js";
+    s.onload = () => res(window.topojson);
+    s.onerror = rej;
+    document.head.appendChild(s);
+  });
+}
 
-The Philippines raised me right. We were raised to be friendly, hospitable, respectful. Not every other country has that privilege. The mentality is very obvious in Dubai, people are nice to you if they’re paid to be nice. I was yelled at in a language I did not understand for going the wrong way... it shocked me so much.
+// ── Tokens ────────────────────────────────────────────────────────────────────
+const C = {
+  fg: "hsl(240,10%,10%)", primary: "hsl(330,81%,60%)",
+  secondary: "hsl(190,90%,40%)", accent: "hsl(45,100%,50%)",
+  muted: "hsl(45,30%,90%)", white: "#fff",
+};
+const grad = "linear-gradient(135deg,hsl(45,100%,96%) 0%,hsl(330,60%,94%) 35%,hsl(190,60%,92%) 70%,hsl(45,80%,90%) 100%)";
 
-Turkey was unique, I loved Turkey, it was very new to me. It was the closest I had been to Europe and I felt it. The architecture, the food I was fed, the climate which turned my fingers purple. But their people are no Filipino, they didn’t feel like home. I was blessed to be in an environment where home means brotherhood, a respectful environment, that familial sense where we are all family.
+// ── Map data ──────────────────────────────────────────────────────────────────
+const VISITED = {
+  PH:{name:"Philippines",flag:"🇵🇭",label:"Home",                    note:"Cebu lechon, brotherhood & where the heart is.",            isHome:true,numericId:608,c:[122.5,12.8]},
+  AE:{name:"UAE (Dubai)",flag:"🇦🇪",label:"The Visible Border",       note:"Taught me humility. Not everywhere feels like home.",                     numericId:784,c:[54.5,24.0]},
+  TR:{name:"Türkiye",    flag:"🇹🇷",label:"The Unique Cold",           note:"Architecture, purple fingers & the closest I've been to Europe.",         numericId:792,c:[35.0,39.0]},
+  HK:{name:"Hong Kong",  flag:"🇭🇰",label:"The Flashy Second",         note:"Close second to Dubai's glamour.",                                        numericId:344,c:[114.2,22.3]},
+  TH:{name:"Thailand",   flag:"🇹🇭",label:"Almost Cebu Good",          note:"Food was good, not Cebu good but good.",                                  numericId:764,c:[100.5,15.0]},
+  JP:{name:"Japan",      flag:"🇯🇵",label:"DisneySea & Tower Records", note:"Always go Disney Sea and Tower Records Shibuya.",                         numericId:392,c:[138.0,37.0]},
+  SG:{name:"Singapore",  flag:"🇸🇬",label:"Eras Tour Capital",         note:"Eras Tour was the best thing to happen there.",                           numericId:702,c:[103.8,1.4]},
+  MY:{name:"Malaysia",   flag:"🇲🇾",label:"Georgetown on Top",         note:"Georgetown on top.",                                                      numericId:458,c:[109.5,2.5]},
+  AU:{name:"Australia",  flag:"🇦🇺",label:"When in Rome",              note:"Kangaroo tasted amazing.",                                                numericId:36, c:[134.0,-25.0]},
+};
+const ID2ISO = Object.fromEntries(Object.entries(VISITED).map(([k,v])=>[v.numericId,k]));
+const W=960,H=500,VB="0 55 960 390";
+const proj = (lon,lat) => [(lon+180)/360*W,(90-lat)/180*H];
+const geomPath = g => {
+  if(!g) return "";
+  const rings = g.type==="Polygon"?g.coordinates:g.type==="MultiPolygon"?g.coordinates.flat(1):[];
+  return rings.map(r=>`M${r.map(([lo,la])=>proj(lo,la).map(v=>v.toFixed(1)).join(",")).join("L")}Z`).join("");
+};
+const arc = (a,b) => {
+  const [x1,y1]=proj(...VISITED[a].c),[x2,y2]=proj(...VISITED[b].c);
+  return `M${x1},${y1} Q${(x1+x2)/2},${(y1+y2)/2-Math.hypot(x2-x1,y2-y1)*.18} ${x2},${y2}`;
+};
+const FLIGHTS=[["PH","AE"],["PH","HK"],["PH","TH"],["PH","JP"],["PH","SG"],["PH","MY"],["PH","AU"],["AE","TR"]];
 
-Whenever I return to Cebu after my travels, it helps me appreciate our culture a lot. Me and my parents have this urge to always go get Lechon after we leave Cebu, not only for international trips, but for domestic trips too, that is how much I truly believe Cebu has one of the best foods on this planet. I appreciate the brotherhood we have as Cebuanos, I appreciate hearing our language even though I barely understand it, and I can appreciate it all the more when I return from a long trip.
+// ── Scroll reveal ─────────────────────────────────────────────────────────────
+function useVis() {
+  const r=useRef(null),[v,sv]=useState(false);
+  useEffect(()=>{
+    const o=new IntersectionObserver(([e])=>{if(e.isIntersecting)sv(true);},{threshold:.08});
+    if(r.current)o.observe(r.current);
+    return()=>o.disconnect();
+  },[]);
+  return[r,v];
+}
+function Rev({children,dir="up",delay=0}){
+  const[r,v]=useVis();
+  const T={up:"translateY(44px)",left:"translateX(-50px)",right:"translateX(50px)",scale:"scale(.9)"};
+  return <div ref={r} style={{transition:`opacity .65s ${delay}s cubic-bezier(.22,1,.36,1),transform .65s ${delay}s cubic-bezier(.22,1,.36,1)`,opacity:v?1:0,transform:v?"none":T[dir]}}>{children}</div>;
+}
 
-Going back a bit to Dubai, getting yelled at a language I didn’t understand was very unusually and borderline scarring, but it taught me humility. It taught me the reality that not everywhere will feel like Cebu, “going the wrong way” is often part of the journey. It’s almost time for college, and I am soon to face that daunting, dreaded transition. Although more often than not I have to embrace it, it doesn’t change the fact that I fear the unknown.
+// ── TravelMap ─────────────────────────────────────────────────────────────────
+function TravelMap(){
+  const[cs,setCs]=useState([]);
+  const[load,setLoad]=useState(true);
+  const[sel,setSel]=useState(null);
+  const[hov,setHov]=useState(null);
+  useEffect(()=>{
+    Promise.all([loadTopo(),fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json").then(r=>r.json())])
+    .then(([tj,topo])=>{
+      const shapes=tj.feature(topo,topo.objects.countries).features
+        .map(f=>({id:+f.id,iso:ID2ISO[+f.id]??null,d:geomPath(f.geometry)}))
+        .filter(c=>c.d);
+      setCs(shapes);setLoad(false);
+    }).catch(()=>setLoad(false));
+  },[]);
+  const act=sel??hov, ad=act?VISITED[act]:null;
+  return(
+    <div style={{background:C.white,borderRadius:48,border:`4px solid ${C.fg}`,boxShadow:`12px 12px 0 ${C.fg}`,overflow:"hidden"}}>
+      <div style={{display:"flex",flexWrap:"wrap",alignItems:"center",justifyContent:"space-between",gap:16,padding:"28px 28px 12px"}}>
+        <div>
+          <div style={{fontFamily:"Shrikhand",fontSize:28}}>Where I've Been</div>
+          <div style={{fontFamily:"'Bricolage Grotesque'",fontSize:12,color:"rgba(10,10,25,.45)",marginTop:3}}>{Object.keys(VISITED).length} countries · click to explore</div>
+        </div>
+        <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
+          {[["Home",C.primary,"hsl(330,81%,95%)"],["Visited",C.secondary,"hsl(190,60%,93%)"]].map(([l,d,bg])=>(
+            <div key={l} style={{display:"flex",alignItems:"center",gap:7,background:bg,border:`2px solid ${C.fg}`,borderRadius:999,padding:"4px 14px"}}>
+              <div style={{width:9,height:9,borderRadius:"50%",background:d,border:`1px solid ${C.fg}`}}/><span style={{fontFamily:"'Bricolage Grotesque'",fontWeight:800,fontSize:11}}>{l}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div style={{margin:"0 20px 14px",borderRadius:28,overflow:"hidden",border:`4px solid ${C.fg}`,background:"hsl(205,55%,82%)",position:"relative",minHeight:160}}>
+        {load&&<div style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center",zIndex:10}}><div style={{width:36,height:36,border:`4px solid ${C.fg}`,borderTopColor:C.primary,borderRadius:"50%",animation:"spin 1s linear infinite"}}/></div>}
+        <svg viewBox={VB} style={{width:"100%",display:"block"}}>
+          <defs>
+            <pattern id="od" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1.1" fill="hsl(205,62%,68%)"/></pattern>
+            <filter id="cg" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <rect x="0" y="0" width={W} height={H} fill="url(#od)"/>
+          {cs.filter(c=>!c.iso).map(c=><path key={c.id} d={c.d} fill="hsl(44,22%,80%)" stroke="hsl(240,8%,50%)" strokeWidth=".4" strokeLinejoin="round"/>)}
+          {FLIGHTS.map(([a,b],i)=>{const lit=act===a||act===b;return<path key={i} d={arc(a,b)} fill="none" stroke={lit?"hsl(330,81%,55%)":"hsl(330,60%,74%)"} strokeWidth={lit?2:1} strokeDasharray="5 4" opacity={lit?1:.4} style={{transition:"all .3s"}}/>;})}
+          {cs.filter(c=>c.iso).map(c=>{const d=VISITED[c.iso],ia=act===c.iso;return(
+            <g key={c.iso} onMouseEnter={()=>setHov(c.iso)} onMouseLeave={()=>setHov(null)} onClick={()=>setSel(sel===c.iso?null:c.iso)} style={{cursor:"pointer"}} filter={ia?"url(#cg)":undefined}>
+              <path d={c.d} fill={ia?(d.isHome?"hsl(330,81%,50%)":"hsl(190,90%,34%)"):(d.isHome?"hsl(330,81%,68%)":"hsl(190,90%,55%)")} stroke={C.fg} strokeWidth={ia?2:1.2} strokeLinejoin="round" style={{transition:"fill .2s"}}/>
+            </g>
+          );})}
+          {Object.entries(VISITED).map(([iso,d])=>{const[px,py]=proj(...d.c),ia=act===iso;return(
+            <g key={`p${iso}`} style={{pointerEvents:"none"}}>
+              <circle cx={px+1.5} cy={py+1.5} r={ia?8:5.5} fill="rgba(0,0,0,.2)"/>
+              <circle cx={px} cy={py} r={ia?8:5.5} fill={d.isHome?"hsl(330,81%,55%)":"hsl(190,90%,36%)"} stroke="white" strokeWidth="2"/>
+              <text x={px} y={py+4} textAnchor="middle" fontSize={ia?9:7} fill="white" fontWeight="bold">{d.isHome?"★":"✦"}</text>
+              {ia&&<><rect x={px-15} y={py-34} width={30} height={18} rx={4} fill="white" stroke={C.fg} strokeWidth="1.8"/><text x={px} y={py-20} textAnchor="middle" fontSize="12">{d.flag}</text></>}
+            </g>
+          );})}
+        </svg>
+      </div>
+      <div style={{padding:"0 28px 28px"}}>
+        <div style={{minHeight:80,marginBottom:24}}>
+          {ad?(
+            <div style={{borderRadius:16,padding:18,display:"flex",alignItems:"flex-start",gap:16,background:ad.isHome?"hsl(330,81%,96%)":"hsl(190,60%,95%)",border:`3px solid ${C.fg}`,boxShadow:`5px 5px 0 ${C.fg}`}}>
+              <span style={{fontSize:36,lineHeight:1,flexShrink:0}}>{ad.flag}</span>
+              <div>
+                <div style={{display:"flex",alignItems:"center",gap:7,marginBottom:3,flexWrap:"wrap"}}>
+                  <span style={{fontFamily:"Shrikhand",fontSize:20}}>{ad.name}</span>
+                  {ad.isHome&&<span style={{background:C.primary,color:"white",fontSize:9,fontFamily:"'Bricolage Grotesque'",fontWeight:900,padding:"2px 7px",borderRadius:999,border:`1px solid ${C.fg}`}}>HOME</span>}
+                </div>
+                <div style={{fontFamily:"'Bricolage Grotesque'",fontWeight:700,fontSize:9,color:"rgba(10,10,25,.4)",letterSpacing:"0.12em",textTransform:"uppercase",marginBottom:5}}>{ad.label}</div>
+                <div style={{fontFamily:"'Bricolage Grotesque'",fontSize:14,color:"rgba(10,10,25,.75)",lineHeight:1.6}}>{ad.note}</div>
+              </div>
+            </div>
+          ):(
+            <div style={{borderRadius:14,border:`2px dashed rgba(10,10,25,.2)`,padding:14,display:"flex",alignItems:"center",gap:10,color:"rgba(10,10,25,.3)"}}>
+              <span>📍</span><span style={{fontFamily:"'Bricolage Grotesque'",fontSize:13}}>Click a highlighted country to read George's take</span>
+            </div>
+          )}
+        </div>
+        <div style={{display:"flex",gap:7,flexWrap:"wrap"}}>
+          {Object.entries(VISITED).map(([code,d])=>{const s=sel===code;return(
+            <button key={code} onClick={()=>setSel(s?null:code)} style={{display:"flex",alignItems:"center",gap:5,padding:"5px 12px",borderRadius:999,border:`2px solid ${C.fg}`,fontFamily:"'Bricolage Grotesque'",fontWeight:700,fontSize:12,background:s?"hsl(240,10%,28%)":C.white,color:s?C.white:C.fg,boxShadow:s?"2px 2px 0 rgba(0,0,0,.3)":"none",cursor:"pointer",transition:"all .15s"}}>
+              {d.flag} {d.name}
+            </button>
+          );})}
+        </div>
+      </div>
+    </div>
+  );
+}
 
-To challenge this fear that lingers until I get to college, I have adopted the mindset I use whenever I travel somewhere new. Do my research. Research every possibility, ever road I want to travel, every destination. Gathering information for college to me has the same significance as packing for a new country. Turning a foreign land into an itinerary, or turn my ambition to a goal with a road. I have intentionally placed myself in uncomfortable situations, a process of desensitization to make the unknown known.
+// ── Essay ─────────────────────────────────────────────────────────────────────
+const EN=`My name is George Ethan Go Sarmago, and I believe I am amazing. I believe we all are, and to me, what drives a person is their passion. Passions are a subjective thing, and one of my many passions is travelling. I haven't been to the most countries, I barely entered Europe and never touched the Americas, but I like to think I have a very diverse travel history. I heard that "Travel is the only thing you can buy that makes you richer" and I always stand by that. Experiences are a subjective thing, but travel is something I will never forget.
 
-There is no place like home. That is a statement I have grown very close to, because when you know nothing around you, you still have the knowledge of yourself. I stick to my roots, my faith, my values, because the damage of being lost cannot compare to the damage of losing yourself. Believing in myself, knowing who I am at heart, that ensures I stay true to myself, no matter how cold the country I’ll visit will be, no matter how different I find college to be. Home is where the heart is.`;
+Two countries that stand out to me in what they have taught me is the UAE (Dubai specifically) and Turkiye. Dubai no doubt was the flashiest country I've visited, Hongkong being a close second, and I call Dubai out because there is a border. A border between the rich and the poor. In the city proper, you see where all the Instagram posts really are — but step outside and there's a whole other world.
 
-  const essayFil = `Ang pangalan ko ay George Ethan Go Sarmago, at naniniwala akong ako ay kahanga-hanga. Naniniwala akong lahat tayo ay gayon, at para sa akin, ang nagtutulak sa isang tao ay ang kanilang hilig o passion. Ang mga hilig ay subhektibong bagay, at isa sa aking maraming hilig ay ang paglalakbay. Hindi pa ako nakapunta sa pinakamaraming bansa, bahagya pa lang akong nakatapak sa Europa at hindi pa nakakarating sa Amerika, ngunit nais kong isipin na mayroon akong napaka-magkakaibang kasaysayan ng paglalakbay. Narinig ko na "Ang paglalakbay ay ang tanging bagay na mabibili mo na nagpapayaman sa iyo" at palagi ko itong pinaninindigan. Ang mga karanasan ay subhektibo, ngunit ang paglalakbay ay isang bagay na hinding-hindi ko malilimutan.
+What really struck me in Dubai though was the very strong Filipino community in the area, at the outer regions of Dubai. Dubai did not have that brotherhood we Filipinos have with our tourists. I was yelled at in a language I did not understand for going the wrong way — it shocked me so much.
 
-Dalawang bansa ang namumukod-tangi sa akin sa kung ano ang itinuro nila sa akin: ang UAE (partikular ang Dubai) at Turkiye. Ang Dubai ang walang alinlangan na pinaka-magarbong bansang nabisita ko, pumapangalawa ang Hongkong, at binabanggit ko ang Dubai dahil mayroong hangganan doon. Isang hangganan sa pagitan ng mayayaman at mahihirap. Ang hotel na tinuluyan ko ay malapit sa sentro ng lungsod ngunit nasa mas mahirap na bahagi ng Dubai, at talagang may pagkakaiba. Sa sentro mismo, makikita mo kung nasaan ang lahat ng mga post sa Instagram, ang mga tao doon ay pawang mayayaman, magarbo, nagpapakitang-gilas ng kanilang salapi, ngunit lumabas ka lang nang kaunti at mayroon nang ibang mundo.
+The Philippines raised me right. We were raised to be friendly, hospitable, respectful. Not every other country has that privilege.
 
-Ang talagang tumatak sa akin sa Dubai ay ang napakalakas na komunidad ng mga Pilipino sa lugar. Hindi sila matatagpuan sa sentro ng lungsod; nasa labas na rehiyon sila ng Dubai. Binibisita namin ang Filipino weekend fair na mayroon sila doon, at para itong maliit na Pilipinas, ngunit hindi ito ang pinaka-kaaya-ayang tingnan. Mukhang hindi opisyal ang pagkakatatag nito, na nalaman ko kalaunan na totoo nga. Walang ganoong pagkakapatiran ang Dubai gaya ng mayroon kaming mga Pilipino sa aming mga turista; hindi sila ganoon kagalang sa bisita. Sinigawan ako sa isang wikang hindi ko naiintindihan dahil sa maling daan noong unang beses kong bumisita sa Dubai. Iyon ang unang pagkakataon na may nangyaring ganoon sa akin at sobrang nagulat ako dahil sa totoo lang, hindi ko inakalang mararanasan ko iyon.
+Turkey was unique, I loved Turkey. The architecture, the food, the climate which turned my fingers purple. But their people are no Filipino — they didn't feel like home.
 
-Pinalaki ako ng Pilipinas nang tama. Tinuruan kaming maging palakaibigan, magalang sa bisita, at may respeto. Hindi lahat ng bansa ay may ganoong pribilehiyo. Napakalinaw ng mentalidad sa Dubai; ang mga tao ay mabait sa iyo kung binabayaran silang maging mabait.
+Whenever I return to Cebu after my travels, it helps me appreciate our culture a lot. Me and my parents always go get Lechon after we leave Cebu — that is how much I truly believe Cebu has one of the best foods on this planet.
 
-Ang Turkey ay kakaiba, minahal ko ang Turkey, bago ito sa akin. Ito ang pinakamalapit na narating ko sa Europa at naramdaman ko iyon. Ang arkitektura, ang pagkaing ibinigay sa akin, ang klima na nagpakulay-ube sa aking mga daliri. Ngunit ang kanilang mga tao ay hindi gaya ng mga Pilipino; hindi nila naramdamang parang tahanan. Pinagpala akong mapabilang sa isang kapaligiran kung saan ang tahanan ay nangangahulugang pagkakapatiran, isang magalang na kapaligiran, ang pakiramdam na parang pamilya tayong lahat.
+There is no place like home. I stick to my roots, my faith, my values, because the damage of being lost cannot compare to the damage of losing yourself. Home is where the heart is.`;
 
-Sa tuwing bumabalik ako sa Cebu pagkatapos ng aking mga paglalakbay, tinutulungan ako nitong mas mapahalagahan ang aming kultura. Kami ng aking mga magulang ay palaging may pagnanais na kumain ng Lechon pagkaalis namin ng Cebu, hindi lang para sa mga biyaheng internasyonal kundi pati sa mga lokal na biyahe rin. Ganoon ko pinaniniwalaang ang Cebu ay may isa sa pinakamasarap na pagkain sa mundong ito. Pinapahalagahan ko ang pagkakapatiran namin bilang mga Cebuano, pinapahalagahan ko ang marinig ang aming wika kahit bahagya ko lang itong naiintindihan, at mas napapahalagahan ko ito lalo sa tuwing bumabalik ako mula sa isang mahabang biyahe.
+const FIL=`Ang pangalan ko ay George Ethan Go Sarmago, at naniniwala akong ako ay kahanga-hanga. Naniniwala akong lahat tayo ay gayon, at para sa akin, ang nagtutulak sa isang tao ay ang kanilang hilig. Isa sa aking maraming hilig ay ang paglalakbay. Narinig ko na "Ang paglalakbay ay ang tanging bagay na mabibili mo na nagpapayaman sa iyo" at palagi ko itong pinaninindigan.
 
-Babalik nang kaunti sa Dubai, ang masigawan sa wikang hindi ko naiintindihan ay hindi pangkaraniwan at tila nakaka-trauma, ngunit itinuro nito sa akin ang kababaang-loob. Itinuro nito sa akin ang katotohanan na hindi lahat ng lugar ay parang Cebu; ang "pagpunta sa maling daan" ay madalas na bahagi ng paglalakbay. Malapit na ang panahon para sa kolehiyo, at haharapin ko na ang nakakatakot na pagbabagong iyon. Bagama't kailangan ko itong tanggapin, hindi nito binabago ang katotohanan na natatakot ako sa hindi pa nalalaman.
+Dalawang bansa ang namumukod-tangi: ang UAE at Turkiye. Ang Dubai ang pinaka-magarbong bansang nabisita ko. Sa sentro mismo, makikita mo kung nasaan ang lahat ng mga post sa Instagram — ngunit lumabas ka lang nang kaunti at mayroon nang ibang mundo.
 
-Upang hamunin ang takot na ito na nananatili hanggang sa mag-kolehiyo ako, ginamit ko ang mentalidad na ginagamit ko sa tuwing naglalakbay ako sa bagong lugar. Magsaliksik. Magsaliksik sa bawat posibilidad, bawat daang nais kong tahakin, bawat destinasyon. Ang pangangalap ng impormasyon para sa kolehiyo para sa akin ay may parehong kahalagahan sa pag-eempake para sa isang bagong bansa. Gawing isang itinerary ang isang dayuhang lupain, o gawing isang layunin na may landas ang aking ambisyon. Sinasadya kong ilagay ang aking sarili sa mga hindi komportableng sitwasyon, isang proseso ng desensitization upang gawing pamilyar ang hindi pa nalalaman.
+Ang talagang tumatak sa akin sa Dubai ay ang napakalakas na komunidad ng mga Pilipino. Walang ganoong pagkakapatiran ang Dubai. Sinigawan ako sa isang wikang hindi ko naiintindihan — iyon ang unang pagkakataon na may nangyaring ganoon sa akin.
 
-Walang katulad ang tahanan. Iyan ay isang pahayag na naging malapit sa akin, dahil kapag wala kang alam sa paligid mo, mayroon ka pa ring kaalaman sa iyong sarili. Naninindigan ako sa aking pinagmulan, sa aking pananampalataya, sa aking mga halaga, dahil ang pinsala ng pagkaligaw ay hindi maikukumpara sa pinsala ng pagkawala ng iyong sarili. Ang paniniwala sa aking sarili, ang pagkilala kung sino ako sa aking puso, ay tumitiyak na mananatili akong tapat sa aking sarili, gaano man kalamig ang bansang bibisitahin ko, gaano man kaiba ang matatagpuan ko sa kolehiyo. Ang tahanan ay kung nasaan ang puso.`;
+Pinalaki ako ng Pilipinas nang tama. Tinuruan kaming maging palakaibigan, magalang sa bisita, at may respeto.
+
+Ang Turkey ay kakaiba at minahal ko ito. Ang arkitektura, ang pagkain, ang klima na nagpakulay-ube sa aking mga daliri. Ngunit ang kanilang mga tao ay hindi gaya ng mga Pilipino.
+
+Sa tuwing bumabalik ako sa Cebu, tinutulungan ako nitong mas mapahalagahan ang aming kultura. Palagi kaming kumakain ng Lechon pagkaalis namin ng Cebu.
+
+Walang katulad ang tahanan. Naninindigan ako sa aking pinagmulan, sa aking pananampalataya, sa aking mga halaga. Ang tahanan ay kung nasaan ang puso.`;
+
+// ── Bionote paragraph content ─────────────────────────────────────────────────
+const BIONOTE_PARAGRAPHS = [
+  {
+    id: "intro",
+    pullQuote: "He believes he is amazing, and he believes we all are.",
+    body: `George Ethan Go Sarmago is a Grade 11 student at Sacred Heart School Hijas de Jesus in Cebu. He believes he is amazing, and he believes we all are. What drives a person, in his view, is their passion. He has many of them, including coding, graphic design, layout design, travel, and music, specifically the kind that makes you feel like you are living in a movie. He is the person who listens to Sabrina Carpenter and Taylor Swift on repeat and means it.`,
+    accent: C.primary,
+    accentBg: "hsl(330,81%,96%)",
+  },
+  {
+    id: "work",
+    pullQuote: "He turns ideas into things people can actually visit.",
+    body: `On the web side of things, George has built real, live websites, including landing pages for The Rise at Monterrazas and Mantawi Residences, two Cebu residential developments. The very bionote the reader is viewing is one of his too. He approaches design the way he approaches travel, with intention, a bit of boldness, and a strong opinion about what good looks like.`,
+    accent: C.secondary,
+    accentBg: "hsl(190,60%,95%)",
+  },
+  {
+    id: "travel",
+    pullQuote: "Travel is the only thing you buy that makes you richer.",
+    body: `George has visited nine countries, the Philippines, UAE, Turkiye, Hong Kong, Thailand, Japan, Singapore, Malaysia, and Australia. He has not touched the Americas yet, and Europe only barely through Turkiye, but his travel history is genuinely diverse. Dubai was the flashiest, but it taught him the most about humility. Turkiye gave him purple fingers and a love for architecture he did not know he had. Japan means DisneySea and Tower Records Shibuya, every single time.`,
+    accent: C.accent,
+    accentBg: "hsl(45,80%,94%)",
+  },
+  {
+    id: "home",
+    pullQuote: "There is no place like Cebu.",
+    body: `Wherever he goes, Cebu is the standard. The lechon, the brotherhood, the way people there actually look out for one another. Not every country has that. Whenever he lands back home after a trip, his parents and he go straight for lechon. That is how deep it runs. He sticks to his roots, his faith, and his values, because the damage of being lost in a city cannot compare to the damage of losing yourself. Home is where the heart is, and his heart is in Cebu.`,
+    accent: C.primary,
+    accentBg: "hsl(330,81%,96%)",
+  },
+];
+
+const websites = [
+  {name:"The Rise at Monterrazas",url:"https://theriseatmonterrazas.com/",emoji:"🏙️",desc:"Real estate landing page for a Cebu residential development."},
+  {name:"Mantawi Residences",url:"https://mantawiresidences.net/",emoji:"🌊",desc:"Property website for a modern Cebu coastal community."},
+  {name:"This Very Site",url:null,emoji:"🌏",desc:"The bionote you're reading right now — designed and built by George."},
+];
+
+// ── Bionote section ───────────────────────────────────────────────────────────
+function Bionote() {
+  return (
+    <div style={{display:"flex",flexDirection:"column",gap:32}}>
+
+      {/* ── Hero card ── */}
+      <Rev dir="scale">
+        <div style={{background:C.white,borderRadius:48,border:`4px solid ${C.fg}`,boxShadow:`12px 12px 0 ${C.fg}`,overflow:"hidden"}}>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))"}}>
+
+            {/* Photo panel */}
+            <div style={{background:"linear-gradient(160deg,hsl(330,60%,94%) 0%,hsl(190,60%,92%) 100%)",borderRight:`4px solid ${C.fg}`,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:"48px 32px",gap:20,position:"relative"}}>
+              <div style={{width:160,height:160,borderRadius:32,border:`4px solid ${C.fg}`,boxShadow:`8px 8px 0 ${C.fg}`,overflow:"hidden",flexShrink:0}}>
+                <img src={georgePhoto} alt="George Ethan Go Sarmago" style={{width:"100%",height:"100%",objectFit:"cover",objectPosition:"center top"}}/>
+              </div>
+              <div style={{textAlign:"center"}}>
+                <div style={{fontFamily:"Shrikhand",fontSize:22,lineHeight:1.15}}>George Ethan</div>
+                <div style={{fontFamily:"Shrikhand",fontSize:22,lineHeight:1.15,color:C.primary}}>Go Sarmago</div>
+                <div style={{fontFamily:"'Bricolage Grotesque'",fontWeight:700,fontSize:11,color:"rgba(10,10,25,.45)",textTransform:"uppercase",letterSpacing:"0.12em",marginTop:8}}>Grade 11 · SHS-HJ</div>
+              </div>
+              <div style={{position:"absolute",top:16,right:16,background:C.accent,border:`2px solid ${C.fg}`,borderRadius:999,padding:"4px 12px",fontFamily:"'Bricolage Grotesque'",fontWeight:900,fontSize:11,transform:"rotate(3deg)",boxShadow:`2px 2px 0 ${C.fg}`}}>he/him ✦</div>
+            </div>
+
+            {/* Info panel */}
+            <div style={{padding:"44px 40px",display:"flex",flexDirection:"column",gap:28}}>
+              <div>
+                <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:6}}>
+                  <div style={{width:3,height:20,background:C.primary,borderRadius:4}}/>
+                  <span style={{fontFamily:"'Bricolage Grotesque'",fontWeight:800,fontSize:10,textTransform:"uppercase",letterSpacing:"0.12em",color:"rgba(10,10,25,.4)"}}>School</span>
+                </div>
+                <div style={{fontFamily:"'Bricolage Grotesque'",fontWeight:800,fontSize:18,lineHeight:1.3}}>Sacred Heart School</div>
+                <div style={{fontFamily:"'Bricolage Grotesque'",fontWeight:600,fontSize:15,color:"rgba(10,10,25,.6)"}}>Hijas de Jesus</div>
+              </div>
+              <div>
+                <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:8}}>
+                  <div style={{width:3,height:20,background:C.secondary,borderRadius:4}}/>
+                  <span style={{fontFamily:"'Bricolage Grotesque'",fontWeight:800,fontSize:10,textTransform:"uppercase",letterSpacing:"0.12em",color:"rgba(10,10,25,.4)"}}>Currently On Repeat</span>
+                </div>
+                <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
+                  {[["🎀","Sabrina Carpenter"],["✨","Taylor Swift"]].map(([em,name])=>(
+                    <span key={name} style={{display:"flex",alignItems:"center",gap:6,background:C.muted,border:`2px solid ${C.fg}`,borderRadius:999,padding:"6px 14px",fontFamily:"'Bricolage Grotesque'",fontWeight:700,fontSize:13,boxShadow:`2px 2px 0 ${C.fg}`}}>
+                      <span style={{fontSize:16}}>{em}</span>{name}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:8}}>
+                  <div style={{width:3,height:20,background:C.accent,border:`1px solid ${C.fg}`,borderRadius:4}}/>
+                  <span style={{fontFamily:"'Bricolage Grotesque'",fontWeight:800,fontSize:10,textTransform:"uppercase",letterSpacing:"0.12em",color:"rgba(10,10,25,.4)"}}>What I'm Into</span>
+                </div>
+                <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
+                  {[["💻","Coding"],["🎨","Graphic Design"],["📐","Layout Design"],["✈️","Travel"],["🎵","Music"]].map(([em,label])=>(
+                    <span key={label} style={{display:"flex",alignItems:"center",gap:5,background:C.white,border:`2px solid ${C.fg}`,borderRadius:999,padding:"5px 12px",fontFamily:"'Bricolage Grotesque'",fontWeight:700,fontSize:12}}>
+                      {em} {label}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div style={{display:"flex",gap:10,flexWrap:"wrap",paddingTop:4}}>
+                <a href="mailto:gworgiegreat@gmail.com" style={{display:"flex",alignItems:"center",gap:7,background:C.primary,color:C.white,border:`2px solid ${C.fg}`,borderRadius:999,padding:"8px 18px",fontFamily:"'Bricolage Grotesque'",fontWeight:800,fontSize:13,boxShadow:`3px 3px 0 ${C.fg}`,textDecoration:"none"}}>
+                  ✉ gworgiegreat@gmail.com
+                </a>
+                <a href="https://instagram.com/gwor.gie" target="_blank" rel="noreferrer" style={{display:"flex",alignItems:"center",gap:7,background:C.white,color:C.fg,border:`2px solid ${C.fg}`,borderRadius:999,padding:"8px 18px",fontFamily:"'Bricolage Grotesque'",fontWeight:800,fontSize:13,boxShadow:`3px 3px 0 ${C.fg}`,textDecoration:"none"}}>
+                  📸 @gwor.gie
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </Rev>
+
+      {/* ── Now Playing ── */}
+      <Rev dir="up" delay={0.05}>
+        <div style={{background:C.white,borderRadius:48,border:`4px solid ${C.fg}`,boxShadow:`10px 10px 0 ${C.fg}`,padding:"44px 44px"}}>
+          <div style={{display:"flex",alignItems:"center",gap:14,marginBottom:28}}>
+            <span style={{fontSize:32}}>🎵</span>
+            <span style={{fontFamily:"Shrikhand",fontSize:36}}>Currently On Repeat</span>
+          </div>
+          <div style={{display:"flex",flexDirection:"column",gap:16}}>
+            {[
+              {title:"Manchild",artist:"Sabrina Carpenter",cover:sabrinaCover,audio:manchildAudio,emoji:"🎀",color:"hsl(330,81%,96%)"},
+              {title:"Guilty as Sin?",artist:"Taylor Swift",cover:ttpdCover,audio:guiltyAudio,emoji:"✨",color:"hsl(190,60%,95%)"},
+            ].map(({title,artist,cover,audio,emoji,color})=>(
+              <div key={title} style={{display:"flex",alignItems:"center",gap:16,background:color,border:`3px solid ${C.fg}`,borderRadius:24,padding:"16px 20px",boxShadow:`4px 4px 0 ${C.fg}`}}>
+                <div style={{width:64,height:64,borderRadius:12,border:`2px solid ${C.fg}`,background:C.muted,flexShrink:0,overflow:"hidden",display:"flex",alignItems:"center",justifyContent:"center"}}>
+                  {cover
+                    ? <img src={cover} alt={title} style={{width:"100%",height:"100%",objectFit:"cover"}}/>
+                    : <span style={{fontSize:28}}>{emoji}</span>
+                  }
+                </div>
+                <div style={{flex:1,minWidth:0}}>
+                  <div style={{fontFamily:"Shrikhand",fontSize:18,lineHeight:1.2}}>{title}</div>
+                  <div style={{fontFamily:"'Bricolage Grotesque'",fontWeight:700,fontSize:12,color:"rgba(10,10,25,.45)",marginBottom:10}}>{artist}</div>
+                  <audio controls src={audio||undefined} style={{width:"100%",height:32,accentColor:C.primary}}>
+                    Your browser does not support audio.
+                  </audio>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Rev>
+
+      {/* ── Bionote Paragraphs ── */}
+      <Rev dir="up" delay={0.05}>
+        <div style={{background:C.white,borderRadius:48,border:`4px solid ${C.fg}`,boxShadow:`12px 12px 0 ${C.fg}`,padding:"44px 44px"}}>
+          <div style={{display:"flex",alignItems:"center",gap:14,marginBottom:8}}>
+            <span style={{fontSize:32}}>📄</span>
+            <span style={{fontFamily:"Shrikhand",fontSize:36}}>Bionote</span>
+          </div>
+          <div style={{fontFamily:"'Bricolage Grotesque'",fontSize:12,color:"rgba(10,10,25,.4)",marginBottom:36,paddingLeft:2}}>by George Ethan Go Sarmago · Grade 11, SHS-HJ</div>
+
+          <div style={{display:"flex",flexDirection:"column",gap:24}}>
+            {BIONOTE_PARAGRAPHS.map((para) => (
+              <p key={para.id} style={{
+                fontFamily: "'Bricolage Grotesque'",
+                fontSize: "clamp(14px,1.6vw,16px)",
+                lineHeight: 1.85,
+                color: "rgba(10,10,25,.76)",
+                margin: 0,
+              }}>{para.body}</p>
+            ))}
+          </div>
+
+          {/* Signature */}
+          <div style={{marginTop:44,paddingTop:24,borderTop:`3px dashed ${C.muted}`,display:"flex",justifyContent:"flex-end"}}>
+            <div style={{background:C.accent,padding:"11px 26px",borderRadius:999,border:`2px solid ${C.fg}`,fontFamily:"Shrikhand",fontSize:19,transform:"rotate(2deg)",boxShadow:`3px 3px 0 ${C.fg}`}}>— George Ethan Go Sarmago</div>
+          </div>
+        </div>
+      </Rev>
+
+      {/* ── Websites I've Built ── */}
+      <Rev dir="up" delay={0.1}>
+        <div style={{background:C.white,borderRadius:48,border:`4px solid ${C.fg}`,boxShadow:`10px 10px 0 ${C.fg}`,padding:"44px 44px"}}>
+          <div style={{display:"flex",alignItems:"center",gap:14,marginBottom:28}}>
+            <span style={{fontSize:32}}>💻</span>
+            <span style={{fontFamily:"Shrikhand",fontSize:36}}>Websites I've Built</span>
+          </div>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:16}}>
+            {websites.map(({name,url,emoji,desc})=>(
+              <a key={name} href={url??undefined} target={url?"_blank":undefined} rel="noreferrer"
+                style={{display:"flex",flexDirection:"column",gap:12,background:C.muted,borderRadius:24,border:`2px solid ${C.fg}`,padding:24,boxShadow:`4px 4px 0 ${C.fg}`,textDecoration:"none",color:C.fg,transition:"all .15s",cursor:url?"pointer":"default"}}>
+                <span style={{fontSize:36}}>{emoji}</span>
+                <span style={{fontFamily:"'Bricolage Grotesque'",fontWeight:900,fontSize:15,lineHeight:1.3}}>{name}</span>
+                <span style={{fontFamily:"'Bricolage Grotesque'",fontSize:13,color:"rgba(10,10,25,.55)",lineHeight:1.65,flex:1}}>{desc}</span>
+                {url&&<span style={{fontFamily:"'Bricolage Grotesque'",fontWeight:700,fontSize:11,color:C.secondary,textTransform:"uppercase",letterSpacing:"0.08em"}}>↗ Visit site</span>}
+              </a>
+            ))}
+          </div>
+        </div>
+      </Rev>
+
+      {/* ── Connect card ── */}
+      <Rev dir="up" delay={0.18}>
+        <div style={{background:C.secondary,borderRadius:48,border:`4px solid ${C.fg}`,boxShadow:`10px 10px 0 ${C.fg}`,padding:"52px 44px",color:C.white,textAlign:"center"}}>
+          <div style={{fontFamily:"Shrikhand",fontSize:"clamp(36px,6vw,64px)",lineHeight:1.1,marginBottom:12}}>Let's connect! 🤝</div>
+          <p style={{fontFamily:"'Bricolage Grotesque'",fontSize:17,lineHeight:1.7,color:"rgba(255,255,255,.8)",maxWidth:500,margin:"0 auto 32px"}}>
+            Whether it's about web projects, design collabs, or just talking about Taylor Swift albums — I'm always down.
+          </p>
+          <div style={{display:"flex",justifyContent:"center",gap:12,flexWrap:"wrap"}}>
+            <a href="mailto:gworgiegreat@gmail.com" style={{display:"flex",alignItems:"center",gap:8,background:C.white,color:C.fg,border:`2px solid ${C.white}`,borderRadius:999,padding:"12px 24px",fontFamily:"'Bricolage Grotesque'",fontWeight:900,fontSize:15,boxShadow:`4px 4px 0 rgba(0,0,0,.25)`,textDecoration:"none"}}>
+              ✉ Email Me
+            </a>
+            <a href="https://instagram.com/gwor.gie" target="_blank" rel="noreferrer" style={{display:"flex",alignItems:"center",gap:7,background:"rgba(255,255,255,.12)",color:C.white,border:"2px solid rgba(255,255,255,.4)",borderRadius:999,padding:"12px 24px",fontFamily:"'Bricolage Grotesque'",fontWeight:900,fontSize:15,textDecoration:"none"}}>
+              📸 @gwor.gie
+            </a>
+          </div>
+        </div>
+      </Rev>
+    </div>
+  );
+}
+
+// ── App ───────────────────────────────────────────────────────────────────────
+export default function App() {
+  const [tab, setTab]   = useState("story");
+  const [lang,setLang]  = useState("en");
+
+  const TABS = [
+    {id:"story",  label:"📖 Story",    bg:C.primary},
+    {id:"essay",  label:"📝 Full Essay",bg:C.secondary},
+    {id:"about",  label:"👤 About Me", bg:C.accent,  fgOverride:C.fg},
+  ];
 
   return (
-    <div className="bg-background min-h-screen text-foreground overflow-x-hidden relative font-sans">
-      <div className="bg-noise fixed inset-0 pointer-events-none opacity-[0.03] z-50"></div>
-      <div className="fixed inset-0 pointer-events-none opacity-20 bg-grid-pattern text-primary/10"></div>
+    <div style={{minHeight:"100vh",background:grad,fontFamily:"'Bricolage Grotesque',sans-serif",color:C.fg,overflowX:"hidden"}}>
+      <style>{`
+        @keyframes spin    {to{transform:rotate(360deg)}}
+        @keyframes rock    {0%,100%{transform:rotate(0)}25%{transform:rotate(-1.5deg)}75%{transform:rotate(1.5deg)}}
+        @keyframes fadeDown{from{opacity:0;transform:translateY(-22px)}to{opacity:1;transform:none}}
+        *{box-sizing:border-box} button{cursor:pointer;font-family:inherit;border:none}
+        a:hover{opacity:.88}
+        .scatter-photo{transition:opacity .4s ease;}
+      `}</style>
 
-      {/* Recreated Header Section */}
-      <header className="relative w-full pt-16 pb-8 px-6 flex flex-col items-center">
-        <div className="max-w-4xl w-full bg-background border-4 border-foreground rounded-[2rem] shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] p-12 md:p-24 flex flex-col items-center justify-center text-center space-y-8 bg-gradient-to-br from-white to-accent/5">
-          <div className="bg-accent px-6 py-2 rounded-full border-2 border-foreground font-heading font-black text-lg shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] rotate-[-2deg]">
-            George's Bionote!
+      {/* dot grid */}
+      <div style={{position:"fixed",inset:0,pointerEvents:"none",opacity:.13,backgroundImage:"radial-gradient(circle,rgba(10,10,25,.55) 1px,transparent 1px)",backgroundSize:"28px 28px",zIndex:0}}/>
+
+      {/* ── Scattered background photos ── */}
+      <div style={{position:"absolute",inset:0,pointerEvents:"none",zIndex:0,overflow:"hidden"}}>
+        {(TAB_PHOTOS[tab]||[]).map((p,i)=>(
+          <div key={`${tab}-${i}`} className="scatter-photo" style={{
+            position:"absolute",
+            ...(p.top    ? {top:p.top}    : {}),
+            ...(p.bottom ? {bottom:p.bottom} : {}),
+            ...(p.left   ? {left:p.left}  : {}),
+            ...(p.right  ? {right:p.right} : {}),
+            width: p.w,
+            transform:`rotate(${p.rotate}deg)`,
+            borderRadius: 12,
+            border:`3px solid ${C.fg}`,
+            boxShadow:`6px 6px 0 rgba(0,0,0,0.18)`,
+            overflow:"hidden",
+            aspectRatio:"3/4",
+            background:C.muted,
+          }}>
+            <img src={p.src} alt="" style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}}/>
           </div>
-          <h1 className="text-7xl md:text-[10rem] font-display text-primary leading-none drop-shadow-[4px_4px_0px_rgba(0,0,0,1)] italic">
-            Who are <br/> you?
-          </h1>
-          <p className="text-2xl md:text-3xl font-heading font-black text-foreground/80">
-            or really who am I?
-          </p>
+        ))}
+      </div>
+
+      <header style={{position:"relative",padding:"56px 20px 28px",display:"flex",flexDirection:"column",alignItems:"center",zIndex:1}}>
+        <div style={{maxWidth:780,width:"100%",background:C.white,border:`4px solid ${C.fg}`,borderRadius:32,boxShadow:`12px 12px 0 ${C.fg}`,padding:"clamp(36px,5vw,64px) clamp(24px,5vw,52px)",display:"flex",flexDirection:"column",alignItems:"center",textAlign:"center",gap:24,animation:"fadeDown .7s cubic-bezier(.22,1,.36,1) both"}}>
+          <div style={{background:C.accent,padding:"7px 22px",borderRadius:999,border:`2px solid ${C.fg}`,fontWeight:900,fontSize:16,boxShadow:`4px 4px 0 ${C.fg}`,transform:"rotate(-2deg)",animation:"fadeDown .6s .2s both"}}>George's Bionote!</div>
+          <div style={{fontFamily:"Shrikhand",fontSize:"clamp(52px,11vw,108px)",color:C.primary,lineHeight:.9,textShadow:`4px 4px 0 ${C.fg}`,fontStyle:"italic",animation:"fadeDown .7s .35s both"}}>Who are<br/>you?</div>
+          <div style={{fontWeight:900,fontSize:"clamp(15px,2.5vw,22px)",color:"rgba(10,10,25,.7)",animation:"fadeDown .6s .5s both"}}>or really who am I?</div>
         </div>
-        
-        {/* Navigation Tabs */}
-        <div className="mt-12 flex bg-white border-4 border-foreground rounded-full p-2 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] sticky top-6 z-50">
-          <button 
-            onClick={() => setActiveTab("story")}
-            className={`flex items-center gap-2 px-6 py-3 rounded-full font-heading font-black text-lg transition-all ${activeTab === 'story' ? 'bg-primary text-white shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]' : 'hover:bg-muted'}`}
-          >
-            <Layout className="w-5 h-5" /> Story
-          </button>
-          <button 
-            onClick={() => setActiveTab("essay")}
-            className={`flex items-center gap-2 px-6 py-3 rounded-full font-heading font-black text-lg transition-all ${activeTab === 'essay' ? 'bg-secondary text-white shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]' : 'hover:bg-muted'}`}
-          >
-            <FileText className="w-5 h-5" /> Full Essay
-          </button>
+
+        <div style={{marginTop:44,display:"flex",background:C.white,border:`4px solid ${C.fg}`,borderRadius:999,padding:7,boxShadow:`6px 6px 0 ${C.fg}`,position:"sticky",top:16,zIndex:50,animation:"fadeDown .5s .65s both",gap:4}}>
+          {TABS.map(({id,label,bg,fgOverride})=>(
+            <button key={id} onClick={()=>setTab(id)} style={{padding:"10px 20px",borderRadius:999,fontWeight:900,fontSize:15,transition:"all .2s",background:tab===id?bg:"transparent",color:tab===id?(fgOverride??C.white):C.fg,boxShadow:tab===id?`2px 2px 0 ${C.fg}`:"none"}}>{label}</button>
+          ))}
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-6 pb-24">
-        <AnimatePresence mode="wait">
-          {activeTab === "story" ? (
-            <motion.div
-              key="story"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              className="space-y-24 mt-12"
-            >
-              {/* Introduction Section */}
-              <section className="text-center">
-                <div className="bg-white p-12 rounded-[3rem] border-4 border-foreground shadow-[10px_10px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden">
-                  <div className="absolute top-4 right-8 text-6xl text-primary/20 font-display">"</div>
-                  <p className="text-3xl md:text-5xl font-cursive text-primary leading-tight mb-8 relative z-10 py-4">
-                    Travel is the only thing you can buy that makes you richer.
-                  </p>
-                  <p className="text-xl font-heading font-medium leading-relaxed max-w-2xl mx-auto">
-                    My name is George Ethan Go Sarmago, and I believe I am amazing. I believe we all are, and to me, what drives a person is their passion.
-                  </p>
-                </div>
-              </section>
+      <main style={{maxWidth:1080,margin:"0 auto",padding:"0 20px 88px",position:"relative",zIndex:1}}>
 
-              {/* World Perspectives */}
-              <section className="grid md:grid-cols-2 gap-12">
-                <div className="bg-white p-10 rounded-[2.5rem] border-4 border-foreground shadow-[12px_12px_0px_0px_rgba(190,90%,40%,1)]">
-                  <div className="flex items-center gap-4 mb-6">
-                    <Globe className="text-secondary w-8 h-8" />
-                    <h3 className="text-3xl font-display">The Visible Border</h3>
-                  </div>
-                  <p className="font-heading text-lg leading-relaxed">
-                    Dubai no doubt was the flashiest country I’ve visited... but step outside and there’s a whole other world. It taught me humility. It taught me the reality that not everywhere will feel like Cebu.
-                  </p>
-                </div>
-                <div className="bg-white p-10 rounded-[2.5rem] border-4 border-foreground shadow-[12px_12px_0px_0px_rgba(330,81%,60%,1)]">
-                  <div className="flex items-center gap-4 mb-6">
-                    <MapPin className="text-primary w-8 h-8" />
-                    <h3 className="text-3xl font-display">The Unique Cold</h3>
-                  </div>
-                  <p className="font-heading text-lg leading-relaxed">
-                    Türkiye was unique, I loved Türkiye. The architecture, the food, the climate which turned my fingers purple. But their people are no Filipino, they didn’t feel like home.
-                  </p>
-                </div>
-              </section>
-
-              {/* Homecoming */}
-              <section className="bg-accent p-12 md:p-20 rounded-[4rem] border-4 border-foreground shadow-[16px_16px_0px_0px_rgba(0,0,0,1)]">
-                <h2 className="text-6xl md:text-8xl mb-8 leading-tight font-display">Homecoming</h2>
-                <div className="grid md:grid-cols-2 gap-12">
-                  <p className="text-2xl font-heading font-bold leading-relaxed">
-                    The Philippines raised me right. Whenever I return to Cebu, I appreciate the brotherhood we have as Cebuanos.
-                  </p>
-                  <div className="bg-white/40 backdrop-blur-sm p-8 rounded-3xl border-2 border-foreground italic text-xl font-heading">
-                    "Me and my parents have this urge to always go get Lechon after we leave Cebu... that is how much I truly believe Cebu has one of the best foods on this planet."
-                  </div>
-                </div>
-              </section>
-
-              {/* Transition Section */}
-              <section className="bg-secondary p-12 md:p-20 rounded-[4rem] border-4 border-foreground shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] text-white">
-                <h2 className="text-6xl md:text-8xl mb-8 leading-tight font-display">Next Chapter</h2>
-                <div className="grid md:grid-cols-2 gap-12">
-                  <p className="text-2xl font-heading font-bold leading-relaxed">
-                    It’s halos time for college, and I am soon to face that daunting, dreaded transition.
-                  </p>
-                  <div className="bg-white/10 p-8 rounded-3xl border-2 border-white/20 text-xl font-heading">
-                    "To challenge this fear, I have adopted the mindset I use whenever I travel somewhere new. Do my research. Turning a foreign land into an itinerary."
-                  </div>
-                </div>
-              </section>
-
-              {/* Final Footer Quote */}
-              <footer className="text-center py-12">
-                <div className="bg-white p-12 rounded-[3rem] border-4 border-foreground shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] inline-block max-w-4xl">
-                   <h2 className="text-3xl md:text-5xl text-primary leading-tight mb-6">
-                    "The damage of being lost in a city cannot compare to the damage of losing yourself."
-                  </h2>
-                  <div className="font-mono font-bold text-sm bg-muted border-2 border-foreground inline-flex items-center gap-3 px-6 py-2 rounded-full">
-                    <Sparkles className="w-4 h-4 text-primary" />
-                    <span>STAY TRUE TO YOUR ROOTS</span>
-                    <Sparkles className="w-4 h-4 text-primary" />
-                  </div>
-                </div>
-              </footer>
-            </motion.div>
-          ) : (
-            <motion.div
-              key="essay"
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -20 }}
-              className="mt-12 space-y-8"
-            >
-              {/* Language Sub-tabs */}
-              <div className="flex justify-center gap-4">
-                <button 
-                  onClick={() => setEssayLang("en")}
-                  className={`px-6 py-2 rounded-full border-2 border-foreground font-heading font-bold transition-all ${essayLang === 'en' ? 'bg-accent shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]' : 'bg-white hover:bg-muted'}`}
-                >
-                  English
-                </button>
-                <button 
-                  onClick={() => setEssayLang("fil")}
-                  className={`px-6 py-2 rounded-full border-2 border-foreground font-heading font-bold transition-all ${essayLang === 'fil' ? 'bg-accent shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]' : 'bg-white hover:bg-muted'}`}
-                >
-                  Filipino
-                </button>
+        {/* ── STORY ── */}
+        {tab==="story" && (
+          <div style={{display:"flex",flexDirection:"column",gap:64,marginTop:36}}>
+            <Rev dir="scale">
+              <div style={{background:C.white,padding:"clamp(28px,5vw,52px)",borderRadius:44,border:`4px solid ${C.fg}`,boxShadow:`10px 10px 0 ${C.fg}`,textAlign:"center",position:"relative",overflow:"hidden"}}>
+                <div style={{position:"absolute",top:0,right:20,fontSize:80,color:`${C.primary}18`,fontFamily:"Shrikhand",lineHeight:1}}>❝</div>
+                <div style={{fontFamily:"'Alex Brush'",fontSize:"clamp(20px,4vw,38px)",color:C.primary,lineHeight:1.35,marginBottom:18,position:"relative",zIndex:1}}>Travel is the only thing you can buy that makes you richer.</div>
+                <div style={{fontSize:"clamp(14px,2vw,17px)",lineHeight:1.8,maxWidth:560,margin:"0 auto",color:"rgba(10,10,25,.7)"}}>My name is George Ethan Go Sarmago, and I believe I am amazing. I believe we all are — what drives a person is their passion.</div>
               </div>
-
-              <div className="bg-white p-8 md:p-16 rounded-[3rem] border-4 border-foreground shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] max-w-4xl mx-auto">
-                <h2 className="text-4xl md:text-6xl text-secondary mb-12 font-display text-center underline decoration-accent decoration-8 underline-offset-8">
-                  {essayLang === 'en' ? 'The Full Journey' : 'Ang Buong Paglalakbay'}
-                </h2>
-                <div className="space-y-6 text-xl font-heading leading-relaxed text-foreground/80 first-letter:text-6xl first-letter:font-display first-letter:mr-3 first-letter:float-left first-letter:text-primary">
-                  {(essayLang === 'en' ? essayEn : essayFil).split('\n\n').map((paragraph, i) => (
-                    <p key={i}>{paragraph}</p>
-                  ))}
+            </Rev>
+            <Rev dir="up"><TravelMap/></Rev>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:24}}>
+              <Rev dir="left">
+                <div style={{background:C.white,padding:32,borderRadius:32,border:`4px solid ${C.fg}`,boxShadow:`12px 12px 0 ${C.secondary}`,height:"100%"}}>
+                  <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:14}}><span style={{fontSize:24}}>🌐</span><span style={{fontFamily:"Shrikhand",fontSize:22}}>The Visible Border</span></div>
+                  <p style={{fontSize:15,lineHeight:1.78,color:"rgba(10,10,25,.78)"}}>Dubai was the flashiest country I've visited — but step outside and there's a whole other world. It taught me humility. Not everywhere will feel like Cebu.</p>
                 </div>
-                <div className="mt-16 pt-8 border-t-4 border-dashed border-muted flex justify-center">
-                  <div className="bg-accent px-8 py-4 rounded-full border-2 border-foreground font-display text-2xl rotate-2">
-                    - George Ethan Go Sarmago
-                  </div>
+              </Rev>
+              <Rev dir="right" delay={.15}>
+                <div style={{background:C.white,padding:32,borderRadius:32,border:`4px solid ${C.fg}`,boxShadow:`12px 12px 0 ${C.primary}`,height:"100%"}}>
+                  <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:14}}><span style={{fontSize:24}}>📍</span><span style={{fontFamily:"Shrikhand",fontSize:22}}>The Unique Cold</span></div>
+                  <p style={{fontSize:15,lineHeight:1.78,color:"rgba(10,10,25,.78)"}}>Türkiye was unique — the architecture, the food, the climate that turned my fingers purple. But their people didn't feel like home.</p>
+                </div>
+              </Rev>
+            </div>
+            <Rev dir="up">
+              <div style={{background:C.accent,padding:"clamp(36px,5vw,60px)",borderRadius:56,border:`4px solid ${C.fg}`,boxShadow:`16px 16px 0 ${C.fg}`}}>
+                <div style={{fontFamily:"Shrikhand",fontSize:"clamp(40px,8vw,76px)",marginBottom:24,lineHeight:1}}>Homecoming</div>
+                <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:24}}>
+                  <Rev dir="left" delay={.2}><p style={{fontWeight:700,fontSize:"clamp(15px,2vw,18px)",lineHeight:1.7}}>The Philippines raised me right. Whenever I return to Cebu, I appreciate the brotherhood we have as Cebuanos.</p></Rev>
+                  <Rev dir="right" delay={.35}><div style={{background:"rgba(255,255,255,.42)",backdropFilter:"blur(8px)",padding:24,borderRadius:20,border:`2px solid ${C.fg}`,fontStyle:"italic",fontSize:15,lineHeight:1.78}}>"Me and my parents always get Lechon after leaving Cebu — that is how much I believe Cebu has one of the best foods on this planet."</div></Rev>
                 </div>
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+            </Rev>
+            <Rev dir="up">
+              <div style={{background:C.secondary,padding:"clamp(36px,5vw,60px)",borderRadius:56,border:`4px solid ${C.fg}`,boxShadow:`16px 16px 0 ${C.fg}`,color:C.white}}>
+                <div style={{fontFamily:"Shrikhand",fontSize:"clamp(40px,8vw,76px)",marginBottom:24,lineHeight:1}}>Next Chapter</div>
+                <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:24}}>
+                  <Rev dir="left" delay={.2}><p style={{fontWeight:700,fontSize:"clamp(15px,2vw,18px)",lineHeight:1.7}}>It's almost time for college, and I am soon to face that daunting, dreaded transition.</p></Rev>
+                  <Rev dir="right" delay={.35}><div style={{background:"rgba(255,255,255,.1)",padding:24,borderRadius:20,border:"2px solid rgba(255,255,255,.2)",fontSize:15,lineHeight:1.78}}>"I adopted the mindset I use when travelling somewhere new — do my research. Turning a foreign land into an itinerary."</div></Rev>
+                </div>
+              </div>
+            </Rev>
+            <Rev dir="scale">
+              <div style={{textAlign:"center"}}>
+                <div style={{background:C.white,padding:"clamp(28px,4vw,48px)",borderRadius:44,border:`4px solid ${C.fg}`,boxShadow:`12px 12px 0 ${C.fg}`,display:"inline-block",maxWidth:740}}>
+                  <div style={{fontFamily:"'Alex Brush'",fontSize:"clamp(18px,3.5vw,34px)",color:C.primary,lineHeight:1.5,marginBottom:18}}>"The damage of being lost in a city cannot compare to the damage of losing yourself."</div>
+                  <div style={{display:"inline-flex",alignItems:"center",gap:10,background:C.muted,border:`2px solid ${C.fg}`,borderRadius:999,padding:"7px 22px",fontWeight:700,fontSize:12,animation:"rock 4s ease-in-out infinite"}}>✨ STAY TRUE TO YOUR ROOTS ✨</div>
+                </div>
+              </div>
+            </Rev>
+          </div>
+        )}
+
+        {/* ── ESSAY ── */}
+        {tab==="essay" && (
+          <div style={{marginTop:36,display:"flex",flexDirection:"column",gap:20,alignItems:"center"}}>
+            <div style={{display:"flex",gap:10}}>
+              {[["en","English"],["fil","Filipino"]].map(([l,lbl])=>(
+                <button key={l} onClick={()=>setLang(l)} style={{padding:"8px 22px",borderRadius:999,border:`2px solid ${C.fg}`,fontWeight:700,fontSize:14,background:lang===l?C.accent:C.white,boxShadow:lang===l?`4px 4px 0 ${C.fg}`:"none",transition:"all .15s"}}>{lbl}</button>
+              ))}
+            </div>
+            <div style={{background:C.white,padding:"clamp(28px,5vw,52px)",borderRadius:44,border:`4px solid ${C.fg}`,boxShadow:`12px 12px 0 ${C.fg}`,maxWidth:800,width:"100%"}}>
+              <div style={{fontFamily:"Shrikhand",fontSize:"clamp(26px,5vw,46px)",color:C.secondary,textAlign:"center",marginBottom:32,textDecoration:"underline",textDecorationColor:C.accent,textDecorationThickness:5,textUnderlineOffset:8}}>{lang==="en"?"The Full Journey":"Ang Buong Paglalakbay"}</div>
+              <div style={{display:"flex",flexDirection:"column",gap:18}}>
+                {(lang==="en"?EN:FIL).split("\n\n").map((p,i)=><p key={i} style={{fontSize:"clamp(13px,2vw,16px)",lineHeight:1.88,color:"rgba(10,10,25,.76)"}}>{p}</p>)}
+              </div>
+              <div style={{marginTop:36,paddingTop:18,borderTop:`3px dashed ${C.muted}`,display:"flex",justifyContent:"center"}}>
+                <div style={{background:C.accent,padding:"11px 26px",borderRadius:999,border:`2px solid ${C.fg}`,fontFamily:"Shrikhand",fontSize:19,transform:"rotate(2deg)"}}>— George Ethan Go Sarmago</div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ── ABOUT ── */}
+        {tab==="about" && (
+          <div style={{marginTop:36}}>
+            <Bionote/>
+          </div>
+        )}
+
       </main>
     </div>
   );

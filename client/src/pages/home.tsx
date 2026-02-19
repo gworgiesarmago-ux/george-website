@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import georgePhoto from "../assets/george.jpg";
+import georgePhoto from "../assets/better.png";
 import sabrinaCover from "../assets/sabrina carpenter.webp";
 import ttpdCover from "../assets/ttpd.jpg";
 import manchildAudio from "../assets/audio/manchild.mp3";
@@ -42,7 +42,7 @@ const grad = "linear-gradient(135deg,hsl(45,100%,96%) 0%,hsl(330,60%,94%) 35%,hs
 // ── Translations ──────────────────────────────────────────────────────────────
 const T = {
   en: {
-    badge: "George's Bionote!",
+    badge: "George's FPL PT 2!",
     headline1: "Who are", headline2: "you?",
     subheadline: "or really who am I?",
     tabStory: "📖 Story", tabEssay: "📝 Full Essay", tabAbout: "👤 About Me",
@@ -64,17 +64,16 @@ const T = {
     mapTitle: "Where I've Been",
     mapSub: "countries · click to explore",
     mapHome: "Home", mapVisited: "Visited",
-    mapPrompt: "Click a highlighted country to read George's take",
+    mapPrompt: "Click a highlighted country to read my take",
     essayEn: "English", essayFil: "Filipino",
     essayTitle: "The Full Journey",
     schoolLabel: "School", repeatLabel: "Currently On Repeat", intoLabel: "What I'm Into",
     musicTitle: "Currently On Repeat",
     bioTitle: "Bionote",
-    bioByline: "by George Ethan Go Sarmago · Grade 11, SHS-HJ",
+    bioByline: "by George Ethan Go Sarmago · Grade 11, SPJP",
     websitesTitle: "Websites I've Built",
     websiteVisit: "↗ Visit site",
-    connectTitle: "Let's connect! 🤝",
-    connectBody: "Whether it's about web projects, design collabs, or just talking about Taylor Swift albums. I'm always down.",
+    connectTitle: "HMU!",
     emailBtn: "✉ Email Me",
     notes: {
       PH:"Cebu lechon, brotherhood & where the heart is.",
@@ -99,9 +98,9 @@ const T = {
     ],
   },
   fil: {
-    badge: "Bionote ni George!",
+    badge: "FPL PT 2 ni George!",
     headline1: "Sino ka", headline2: "ba?",
-    subheadline: "o sino talaga ako?",
+    subheadline: "o sino ba talaga ako?",
     tabStory: "📖 Kwento", tabEssay: "📝 Buong Sanaysay", tabAbout: "👤 Tungkol sa Akin",
     switchLang: "🇺🇸 English",
     quoteHero: "Ang paglalakbay ay ang tanging bagay na mabibili mo na nagpapayaman sa iyo.",
@@ -127,11 +126,10 @@ const T = {
     schoolLabel: "Paaralan", repeatLabel: "Paulit-ulit na Naririnig", intoLabel: "Mga Hilig Ko",
     musicTitle: "Paulit-ulit na Naririnig",
     bioTitle: "Bionote",
-    bioByline: "ni George Ethan Go Sarmago · Baitang 11, SHS-HJ",
+    bioByline: "ni George Ethan Go Sarmago · Baitang 11, SPJP",
     websitesTitle: "Mga Website na Ginawa Ko",
     websiteVisit: "↗ Bisitahin",
-    connectTitle: "Makipag-ugnayan! 🤝",
-    connectBody: "Maging ito man ay tungkol sa mga web project, disenyo, o kausap lang tungkol sa mga album ni Taylor Swift. Lagi akong handa.",
+    connectTitle: "HMU!",
     emailBtn: "✉ Mag-email",
     notes: {
       PH:"Lechon sa Cebu, pagkakapatiran, at kung nasaan ang puso.",
@@ -247,9 +245,9 @@ function LangSplash({onSelect}){
       `}</style>
       <div style={{position:"fixed",inset:0,pointerEvents:"none",opacity:.1,backgroundImage:"radial-gradient(circle,rgba(10,10,25,.55) 1px,transparent 1px)",backgroundSize:"28px 28px"}}/>
       <div style={{background:C.white,border:`4px solid ${C.fg}`,borderRadius:48,boxShadow:`14px 14px 0 ${C.fg}`,padding:"clamp(48px,6vw,80px) clamp(32px,6vw,80px)",display:"flex",flexDirection:"column",alignItems:"center",gap:40,textAlign:"center",maxWidth:560,width:"100%",animation:"popIn .6s cubic-bezier(.22,1,.36,1) both",position:"relative",zIndex:1}}>
-        <div style={{background:C.accent,border:`2px solid ${C.fg}`,borderRadius:999,padding:"6px 20px",fontWeight:900,fontSize:13,boxShadow:`3px 3px 0 ${C.fg}`,transform:"rotate(-2deg)",animation:"fadeDown .5s .1s both"}}>🌏 George's Bionote</div>
+        <div style={{background:C.accent,border:`2px solid ${C.fg}`,borderRadius:999,padding:"6px 20px",fontWeight:900,fontSize:13,boxShadow:`3px 3px 0 ${C.fg}`,transform:"rotate(-2deg)",animation:"fadeDown .5s .1s both"}}>🌏 George's FPL PT 2</div>
         <div style={{animation:"fadeDown .6s .2s both"}}>
-          <div style={{fontFamily:"Shrikhand",fontSize:"clamp(40px,9vw,80px)",color:C.primary,lineHeight:.95,textShadow:`3px 3px 0 ${C.fg}`,fontStyle:"italic"}}>Kumusta / Hello!</div>
+          <div style={{fontFamily:"Shrikhand",fontSize:"clamp(40px,9vw,80px)",color:C.primary,lineHeight:.95,textShadow:`3px 3px 0 ${C.fg}`}}>Kumusta / Hello!</div>
           <div style={{fontWeight:700,fontSize:"clamp(14px,2vw,18px)",color:"rgba(10,10,25,.55)",marginTop:16,lineHeight:1.7}}>
             Choose your language<br/>
             <span style={{fontSize:"clamp(12px,1.6vw,15px)",opacity:.75}}>Piliin ang iyong wika</span>
@@ -262,9 +260,9 @@ function LangSplash({onSelect}){
           ].map(({code,label,sublabel,emoji,bg})=>(
             <button key={code} onClick={()=>onSelect(code)}
               onMouseEnter={()=>setHov(code)} onMouseLeave={()=>setHov(null)}
-              style={{display:"flex",flexDirection:"column",alignItems:"center",gap:12,padding:"32px 40px",background:hov===code?bg:C.white,color:hov===code?C.white:C.fg,border:`3px solid ${C.fg}`,borderRadius:28,boxShadow:hov===code?`8px 8px 0 ${C.fg}`:`4px 4px 0 ${C.fg}`,cursor:"pointer",transition:"all .18s",transform:hov===code?"translateY(-4px)":"none",minWidth:180}}>
-              <span style={{fontSize:52,fontFamily:"sans-serif",fontWeight:100}}>{code==='en'?'US':'PH'}</span>
-              <span style={{fontFamily:"Shrikhand",fontSize:26,fontStyle:"italic"}}>{label}</span>
+              style={{display:"flex",flexDirection:"column",alignItems:"center",gap:12,padding:"32px 40px",background:hov===code?bg:C.white,color:hov===code?C.white:C.fg,border:`3px solid ${C.fg}`,borderRadius:28,boxShadow:hov===code?`8px 8px 0 ${C.fg}`:`4px 4px 0 ${C.fg}`,cursor:"pointer",transition:"all .18s",transform:hov===code?"translateY(-4px)":"none",minWidth:150}}>
+              <span style={{fontSize:52}}>{emoji}</span>
+              <span style={{fontFamily:"Shrikhand",fontSize:26}}>{label}</span>
               <span style={{fontWeight:700,fontSize:12,opacity:.6}}>{sublabel}</span>
             </button>
           ))}
@@ -414,7 +412,7 @@ function Bionote({t}){
               <div style={{textAlign:"center"}}>
                 <div style={{fontFamily:"Shrikhand",fontSize:22,lineHeight:1.15}}>George Ethan</div>
                 <div style={{fontFamily:"Shrikhand",fontSize:22,lineHeight:1.15,color:C.primary}}>Go Sarmago</div>
-                <div style={{fontFamily:"'Bricolage Grotesque'",fontWeight:700,fontSize:11,color:"rgba(10,10,25,.45)",textTransform:"uppercase",letterSpacing:"0.12em",marginTop:8}}>Grade 11 · SHS-HJ</div>
+                <div style={{fontFamily:"'Bricolage Grotesque'",fontWeight:700,fontSize:11,color:"rgba(10,10,25,.45)",textTransform:"uppercase",letterSpacing:"0.12em",marginTop:8}}>Grade 11 · SPJP</div>
               </div>
               <div style={{position:"absolute",top:16,right:16,background:C.accent,border:`2px solid ${C.fg}`,borderRadius:999,padding:"4px 12px",fontFamily:"'Bricolage Grotesque'",fontWeight:900,fontSize:11,transform:"rotate(3deg)",boxShadow:`2px 2px 0 ${C.fg}`}}>he/him ✦</div>
             </div>

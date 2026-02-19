@@ -19,7 +19,6 @@ import p12 from "../assets/photos/12.jpg";
 import p13 from "../assets/photos/13.png";
 import p14 from "../assets/photos/14.png";
 import p15 from "../assets/photos/15.png";
-import p16 from "../assets/photos/6.png"; // Fallback for missing p16
 import p17 from "../assets/photos/17.jpg";
 import p18 from "../assets/photos/18.png";
 import p19 from "../assets/photos/19.png";
@@ -227,23 +226,23 @@ function TravelMap(){
 // ── Essay ─────────────────────────────────────────────────────────────────────
 const EN=`My name is George Ethan Go Sarmago, and I believe I am amazing. I believe we all are, and to me, what drives a person is their passion. Passions are a subjective thing, and one of my many passions is travelling. I haven't been to the most countries, I barely entered Europe and never touched the Americas, but I like to think I have a very diverse travel history. I heard that "Travel is the only thing you can buy that makes you richer" and I always stand by that. Experiences are a subjective thing, but travel is something I will never forget.
 
-Two countries that stand out to me in what they have taught me is the UAE (Dubai specifically) and Turkiye. Dubai no doubt was the flashiest country I've visited, Hongkong being a close second, and I call Dubai out because there is a border. A border between the rich and the poor. In the city proper, you see where all the Instagram posts really are — but step outside and there's a whole other world.
+Two countries that stand out to me in what they have taught me is the UAE (Dubai specifically) and Turkiye. Dubai no doubt was the flashiest country I've visited, Hongkong being a close second, and I call Dubai out because there is a border. A border between the rich and the poor. In the city proper, you see where all the Instagram posts really are, but step outside and there's a whole other world.
 
-What really struck me in Dubai though was the very strong Filipino community in the area, at the outer regions of Dubai. Dubai did not have that brotherhood we Filipinos have with our tourists. I was yelled at in a language I did not understand for going the wrong way — it shocked me so much.
+What really struck me in Dubai though was the very strong Filipino community in the area, at the outer regions of Dubai. Dubai did not have that brotherhood we Filipinos have with our tourists. I was yelled at in a language I did not understand for going the wrong way, it shocked me so much.
 
 The Philippines raised me right. We were raised to be friendly, hospitable, respectful. Not every other country has that privilege.
 
-Turkey was unique, I loved Turkey. The architecture, the food, the climate which turned my fingers purple. But their people are no Filipino — they didn't feel like home.
+Turkey was unique, I loved Turkey. The architecture, the food, the climate which turned my fingers purple. But their people are no Filipino, they didn't feel like home.
 
-Whenever I return to Cebu after my travels, it helps me appreciate our culture a lot. Me and my parents always go get Lechon after we leave Cebu — that is how much I truly believe Cebu has one of the best foods on this planet.
+Whenever I return to Cebu after my travels, it helps me appreciate our culture a lot. Me and my parents always go get Lechon after we leave Cebu, that is how much I truly believe Cebu has one of the best foods on this planet.
 
 There is no place like home. I stick to my roots, my faith, my values, because the damage of being lost cannot compare to the damage of losing yourself. Home is where the heart is.`;
 
 const FIL=`Ang pangalan ko ay George Ethan Go Sarmago, at naniniwala akong ako ay kahanga-hanga. Naniniwala akong lahat tayo ay gayon, at para sa akin, ang nagtutulak sa isang tao ay ang kanilang hilig. Isa sa aking maraming hilig ay ang paglalakbay. Narinig ko na "Ang paglalakbay ay ang tanging bagay na mabibili mo na nagpapayaman sa iyo" at palagi ko itong pinaninindigan.
 
-Dalawang bansa ang namumukod-tangi: ang UAE at Turkiye. Ang Dubai ang pinaka-magarbong bansang nabisita ko. Sa sentro mismo, makikita mo kung nasaan ang lahat ng mga post sa Instagram — ngunit lumabas ka lang nang kaunti at mayroon nang ibang mundo.
+Dalawang bansa ang namumukod-tangi: ang UAE at Turkiye. Ang Dubai ang pinaka-magarbong bansang nabisita ko. Sa sentro mismo, makikita mo kung nasaan ang lahat ng mga post sa Instagram, ngunit lumabas ka lang nang kaunti at mayroon nang ibang mundo.
 
-Ang talagang tumatak sa akin sa Dubai ay ang napakalakas na komunidad ng mga Pilipino. Walang ganoong pagkakapatiran ang Dubai. Sinigawan ako sa isang wikang hindi ko naiintindihan — iyon ang unang pagkakataon na may nangyaring ganoon sa akin.
+Ang talagang tumatak sa akin sa Dubai ay ang napakalakas na komunidad ng mga Pilipino. Walang ganoong pagkakapatiran ang Dubai. Sinigawan ako sa isang wikang hindi ko naiintindihan, iyon ang unang pagkakataon na may nangyaring ganoon sa akin.
 
 Pinalaki ako ng Pilipinas nang tama. Tinuruan kaming maging palakaibigan, magalang sa bisita, at may respeto.
 
@@ -288,7 +287,7 @@ const BIONOTE_PARAGRAPHS = [
 const websites = [
   {name:"The Rise at Monterrazas",url:"https://theriseatmonterrazas.com/",emoji:"🏙️",desc:"Real estate landing page for a Cebu residential development."},
   {name:"Mantawi Residences",url:"https://mantawiresidences.net/",emoji:"🌊",desc:"Property website for a modern Cebu coastal community."},
-  {name:"This Very Site",url:null,emoji:"🌏",desc:"The bionote you're reading right now — designed and built by George."},
+  {name:"This Very Site",url:null,emoji:"🌏",desc:"The bionote you're reading right now, designed and built by me."},
 ];
 
 // ── Bionote section ───────────────────────────────────────────────────────────
@@ -447,10 +446,7 @@ function Bionote() {
       {/* ── Connect card ── */}
       <Rev dir="up" delay={0.18}>
         <div style={{background:C.secondary,borderRadius:48,border:`4px solid ${C.fg}`,boxShadow:`10px 10px 0 ${C.fg}`,padding:"52px 44px",color:C.white,textAlign:"center"}}>
-          <div style={{fontFamily:"Shrikhand",fontSize:"clamp(36px,6vw,64px)",lineHeight:1.1,marginBottom:12}}>Let's connect! 🤝</div>
-          <p style={{fontFamily:"'Bricolage Grotesque'",fontSize:17,lineHeight:1.7,color:"rgba(255,255,255,.8)",maxWidth:500,margin:"0 auto 32px"}}>
-            Whether it's about web projects, design collabs, or just talking about Taylor Swift albums — I'm always down.
-          </p>
+          <div style={{fontFamily:"Shrikhand",fontSize:"clamp(36px,6vw,64px)",lineHeight:1.1,marginBottom:12}}>HMU!</div>
           <div style={{display:"flex",justifyContent:"center",gap:12,flexWrap:"wrap"}}>
             <a href="mailto:gworgiegreat@gmail.com" style={{display:"flex",alignItems:"center",gap:8,background:C.white,color:C.fg,border:`2px solid ${C.white}`,borderRadius:999,padding:"12px 24px",fontFamily:"'Bricolage Grotesque'",fontWeight:900,fontSize:15,boxShadow:`4px 4px 0 rgba(0,0,0,.25)`,textDecoration:"none"}}>
               ✉ Email Me
@@ -536,7 +532,7 @@ export default function App() {
               <div style={{background:C.white,padding:"clamp(28px,5vw,52px)",borderRadius:44,border:`4px solid ${C.fg}`,boxShadow:`10px 10px 0 ${C.fg}`,textAlign:"center",position:"relative",overflow:"hidden"}}>
                 <div style={{position:"absolute",top:0,right:20,fontSize:80,color:`${C.primary}18`,fontFamily:"Shrikhand",lineHeight:1}}>❝</div>
                 <div style={{fontFamily:"'Alex Brush'",fontSize:"clamp(20px,4vw,38px)",color:C.primary,lineHeight:1.35,marginBottom:18,position:"relative",zIndex:1}}>Travel is the only thing you can buy that makes you richer.</div>
-                <div style={{fontSize:"clamp(14px,2vw,17px)",lineHeight:1.8,maxWidth:560,margin:"0 auto",color:"rgba(10,10,25,.7)"}}>My name is George Ethan Go Sarmago, and I believe I am amazing. I believe we all are — what drives a person is their passion.</div>
+                <div style={{fontSize:"clamp(14px,2vw,17px)",lineHeight:1.8,maxWidth:560,margin:"0 auto",color:"rgba(10,10,25,.7)"}}>My name is George Ethan Go Sarmago, and I believe I am amazing. I believe we all are, and what drives a person is their passion.</div>
               </div>
             </Rev>
             <Rev dir="up"><TravelMap/></Rev>
@@ -544,13 +540,13 @@ export default function App() {
               <Rev dir="left">
                 <div style={{background:C.white,padding:32,borderRadius:32,border:`4px solid ${C.fg}`,boxShadow:`12px 12px 0 ${C.secondary}`,height:"100%"}}>
                   <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:14}}><span style={{fontSize:24}}>🌐</span><span style={{fontFamily:"Shrikhand",fontSize:22}}>The Visible Border</span></div>
-                  <p style={{fontSize:15,lineHeight:1.78,color:"rgba(10,10,25,.78)"}}>Dubai was the flashiest country I've visited — but step outside and there's a whole other world. It taught me humility. Not everywhere will feel like Cebu.</p>
+                  <p style={{fontSize:15,lineHeight:1.78,color:"rgba(10,10,25,.78)"}}>Dubai was the flashiest country I've visited, but step outside and there's a whole other world. It taught me humility. Not everywhere will feel like Cebu.</p>
                 </div>
               </Rev>
               <Rev dir="right" delay={.15}>
                 <div style={{background:C.white,padding:32,borderRadius:32,border:`4px solid ${C.fg}`,boxShadow:`12px 12px 0 ${C.primary}`,height:"100%"}}>
                   <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:14}}><span style={{fontSize:24}}>📍</span><span style={{fontFamily:"Shrikhand",fontSize:22}}>The Unique Cold</span></div>
-                  <p style={{fontSize:15,lineHeight:1.78,color:"rgba(10,10,25,.78)"}}>Türkiye was unique — the architecture, the food, the climate that turned my fingers purple. But their people didn't feel like home.</p>
+                  <p style={{fontSize:15,lineHeight:1.78,color:"rgba(10,10,25,.78)"}}>Türkiye was unique, the architecture, the food, the climate that turned my fingers purple. But their people didn't feel like home.</p>
                 </div>
               </Rev>
             </div>
@@ -559,7 +555,7 @@ export default function App() {
                 <div style={{fontFamily:"Shrikhand",fontSize:"clamp(40px,8vw,76px)",marginBottom:24,lineHeight:1}}>Homecoming</div>
                 <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:24}}>
                   <Rev dir="left" delay={.2}><p style={{fontWeight:700,fontSize:"clamp(15px,2vw,18px)",lineHeight:1.7}}>The Philippines raised me right. Whenever I return to Cebu, I appreciate the brotherhood we have as Cebuanos.</p></Rev>
-                  <Rev dir="right" delay={.35}><div style={{background:"rgba(255,255,255,.42)",backdropFilter:"blur(8px)",padding:24,borderRadius:20,border:`2px solid ${C.fg}`,fontStyle:"italic",fontSize:15,lineHeight:1.78}}>"Me and my parents always get Lechon after leaving Cebu — that is how much I believe Cebu has one of the best foods on this planet."</div></Rev>
+                  <Rev dir="right" delay={.35}><div style={{background:"rgba(255,255,255,.42)",backdropFilter:"blur(8px)",padding:24,borderRadius:20,border:`2px solid ${C.fg}`,fontStyle:"italic",fontSize:15,lineHeight:1.78}}>"Me and my parents always get Lechon after leaving Cebu, that is how much I believe Cebu has one of the best foods on this planet."</div></Rev>
                 </div>
               </div>
             </Rev>
@@ -568,7 +564,7 @@ export default function App() {
                 <div style={{fontFamily:"Shrikhand",fontSize:"clamp(40px,8vw,76px)",marginBottom:24,lineHeight:1}}>Next Chapter</div>
                 <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:24}}>
                   <Rev dir="left" delay={.2}><p style={{fontWeight:700,fontSize:"clamp(15px,2vw,18px)",lineHeight:1.7}}>It's almost time for college, and I am soon to face that daunting, dreaded transition.</p></Rev>
-                  <Rev dir="right" delay={.35}><div style={{background:"rgba(255,255,255,.1)",padding:24,borderRadius:20,border:"2px solid rgba(255,255,255,.2)",fontSize:15,lineHeight:1.78}}>"I adopted the mindset I use when travelling somewhere new — do my research. Turning a foreign land into an itinerary."</div></Rev>
+                  <Rev dir="right" delay={.35}><div style={{background:"rgba(255,255,255,.1)",padding:24,borderRadius:20,border:"2px solid rgba(255,255,255,.2)",fontSize:15,lineHeight:1.78}}>"I adopted the mindset I use when travelling somewhere new, do my research. Turning a foreign land into an itinerary."</div></Rev>
                 </div>
               </div>
             </Rev>

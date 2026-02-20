@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import georgePhoto from "../assets/better.png";
+import georgePhoto from "../assets/george.jpg";
 import sabrinaCover from "../assets/sabrina carpenter.webp";
 import ttpdCover from "../assets/ttpd.jpg";
 import manchildAudio from "../assets/audio/manchild.mp3";
@@ -42,7 +42,7 @@ const grad = "linear-gradient(135deg,hsl(45,100%,96%) 0%,hsl(330,60%,94%) 35%,hs
 // ── Translations ──────────────────────────────────────────────────────────────
 const T = {
   en: {
-    badge: "George's FPL PT 2!",
+    badge: "George's Bionote!",
     headline1: "Who are", headline2: "you?",
     subheadline: "or really who am I?",
     tabStory: "📖 Story", tabEssay: "📝 Full Essay", tabAbout: "👤 About Me",
@@ -64,16 +64,17 @@ const T = {
     mapTitle: "Where I've Been",
     mapSub: "countries · click to explore",
     mapHome: "Home", mapVisited: "Visited",
-    mapPrompt: "Click a highlighted country to read my take",
+    mapPrompt: "Click a highlighted country to read George's take",
     essayEn: "English", essayFil: "Filipino",
     essayTitle: "The Full Journey",
     schoolLabel: "School", repeatLabel: "Currently On Repeat", intoLabel: "What I'm Into",
     musicTitle: "Currently On Repeat",
     bioTitle: "Bionote",
-    bioByline: "by George Ethan Go Sarmago · Grade 11, SPJP",
+    bioByline: "by George Ethan Go Sarmago · Grade 11, SHS-HJ",
     websitesTitle: "Websites I've Built",
     websiteVisit: "↗ Visit site",
-    connectTitle: "HMU!",
+    connectTitle: "Let's connect! 🤝",
+    connectBody: "Whether it's about web projects, design collabs, or just talking about Taylor Swift albums. I'm always down.",
     emailBtn: "✉ Email Me",
     notes: {
       PH:"Cebu lechon, brotherhood & where the heart is.",
@@ -86,10 +87,7 @@ const T = {
       MY:"Georgetown on top.", AU:"Kangaroo tasted amazing.",
     },
     bionote: [
-      `George Ethan Go Sarmago is a Grade 11 student at Sacred Heart School Hijas de Jesus in Cebu. He believes he is amazing, and he believes we all are. What drives a person, in his view, is their passion. He has many of them, including coding, graphic design, layout design, travel, and music, specifically the kind that makes you feel like you are living in a movie. He is the person who listens to Sabrina Carpenter and Taylor Swift on repeat and means it.`,
-      `On the web side of things, George has built real, live websites, including landing pages for The Rise at Monterrazas and Mantawi Residences, two Cebu residential developments. The very bionote the reader is viewing is one of his too. He approaches design the way he approaches travel, with intention, a bit of boldness, and a strong opinion about what good looks like.`,
-      `George has visited nine countries, the Philippines, UAE, Türkiye, Hong Kong, Thailand, Japan, Singapore, Malaysia, and Australia. He has not touched the Americas yet, and Europe only barely through Türkiye, but his travel history is genuinely diverse. Dubai was the flashiest, but it also scared him the most and taught him the most about humility. Every unfamiliar moment abroad pushed him to understand himself better and come home more grounded than he left. Türkiye gave him purple fingers and a love for architecture he did not know he had. Japan means DisneySea and Tower Records Shibuya, every single time.`,
-      `Wherever he goes, Cebu is the standard. The lechon, the brotherhood, the way people there actually look out for one another. Not every country has that. Whenever he lands back home after a trip, his parents and he go straight for lechon. That is how deep it runs. He sticks to his roots, his faith, and his values, because the damage of being lost in a city cannot compare to the damage of losing yourself. Home is where the heart is, and his heart is in Cebu.`,
+      `George Ethan Go Sarmago is a Grade 11 student at Sacred Heart School Hijas de Jesus in Cebu. He is passionate about coding, graphic design, travel, and music — the kind that makes you feel like you are living in a movie. He has visited nine countries, and every uncomfortable moment abroad has pushed him to understand himself better and come home more grounded. Wherever he goes, Cebu is the standard, and his heart is always there.`,
     ],
     websiteDescs: [
       "Real estate landing page for a Cebu residential development.",
@@ -98,9 +96,9 @@ const T = {
     ],
   },
   fil: {
-    badge: "FPL PT 2 ni George!",
+    badge: "Bionote ni George!",
     headline1: "Sino ka", headline2: "ba?",
-    subheadline: "o sino ba talaga ako?",
+    subheadline: "o sino talaga ako?",
     tabStory: "📖 Kwento", tabEssay: "📝 Buong Sanaysay", tabAbout: "👤 Tungkol sa Akin",
     switchLang: "🇺🇸 English",
     quoteHero: "Ang paglalakbay ay ang tanging bagay na mabibili mo na nagpapayaman sa iyo.",
@@ -126,10 +124,11 @@ const T = {
     schoolLabel: "Paaralan", repeatLabel: "Paulit-ulit na Naririnig", intoLabel: "Mga Hilig Ko",
     musicTitle: "Paulit-ulit na Naririnig",
     bioTitle: "Bionote",
-    bioByline: "ni George Ethan Go Sarmago · Baitang 11, SPJP",
+    bioByline: "ni George Ethan Go Sarmago · Baitang 11, SHS-HJ",
     websitesTitle: "Mga Website na Ginawa Ko",
     websiteVisit: "↗ Bisitahin",
-    connectTitle: "HMU!",
+    connectTitle: "Makipag-ugnayan! 🤝",
+    connectBody: "Maging ito man ay tungkol sa mga web project, disenyo, o kausap lang tungkol sa mga album ni Taylor Swift. Lagi akong handa.",
     emailBtn: "✉ Mag-email",
     notes: {
       PH:"Lechon sa Cebu, pagkakapatiran, at kung nasaan ang puso.",
@@ -142,10 +141,7 @@ const T = {
       MY:"Georgetown ang nanalo.", AU:"Masarap pala ang kangaroo.",
     },
     bionote: [
-      `Si George Ethan Go Sarmago ay isang mag-aaral sa Baitang 11 sa Sacred Heart School Hijas de Jesus sa Cebu. Naniniwala siya na siya ay kahanga-hanga, at naniniwala siya na lahat tayo ay gayon. Ang nagtutulak sa isang tao, sa kanyang palagay, ay ang kanilang hilig. Marami siyang hilig, kabilang ang coding, graphic design, layout design, paglalakbay, at musika, lalo na ang uri na nagpaparamdam sa iyo na parang nasa pelikula ka. Siya ang taong nakikinig sa Sabrina Carpenter at Taylor Swift nang paulit-ulit at seryoso.`,
-      `Sa larangan ng web, nagawa ni George ang mga tunay na live na website, kabilang ang mga landing page para sa The Rise at Monterrazas at Mantawi Residences, dalawang residential development sa Cebu. Ang mismong bionote na binabasa ng mambabasa ay isa rin sa kanyang mga gawa. Ang kanyang paraan ng pag-disenyo ay katulad ng paraan niya sa paglalakbay, may intensyon, kaunting katapangan, at malakas na opinyon tungkol sa kung ano ang maganda.`,
-      `Nakapunta na si George sa siyam na bansa, ang Philippines, UAE, Türkiye, Hong Kong, Thailand, Japan, Singapore, Malaysia, at Australia. Hindi pa siya nakarating sa Americas, at Europa lamang nang bahagya sa pamamagitan ng Türkiye, ngunit ang kanyang travel history ay tunay na sari-sari. Ang Dubai ang pinaka-magarbo, ngunit ito rin ang pinaka-nakakatakot at nagturo sa kanya ng kababaang-loob. Bawat di-komportableng sandali sa ibang bansa ay nagtulak sa kanya na mas mapag-aralan ang kanyang sarili at makauwi nang mas matatag kaysa dati. Ang Türkiye naman ay nagbigay sa kanya ng purple na mga daliri at pagmamahal sa arkitektura na hindi niya alam na mayroon siya. Ang Japan ay palaging nangangahulugang DisneySea at Tower Records Shibuya, sa bawat pagkakataon.`,
-      `Saan man siya pumunta, ang Cebu ang pamantayan. Ang lechon, ang pagkakapatiran, ang paraan ng pag-aalaga ng mga tao roon sa isa't isa. Hindi lahat ng bansa ay ganoon. Sa tuwing lumalapag siya sa tahanan pagkatapos ng biyahe, siya at ang kanyang mga magulang ay agad na kumakain ng lechon. Ganoon kalalim ang kanyang pagmamahal. Nananatili siyang tapat sa kanyang ugat, sa kanyang pananampalataya, at sa kanyang mga halaga, dahil ang pinsala ng mawala sa isang lungsod ay hindi maihahalintulad sa pinsala ng mawala ang sarili mo. Ang tahanan ay kung nasaan ang puso, at ang kanyang puso ay nasa Cebu.`,
+      `Si George Ethan Go Sarmago ay isang mag-aaral sa Baitang 11 sa Sacred Heart School Hijas de Jesus sa Cebu. Mahilig siya sa coding, graphic design, paglalakbay, at musika na nagpaparamdam sa iyo na parang nasa pelikula ka. Nakapunta na siya sa siyam na bansa, at bawat di-komportableng sandali sa ibang bansa ay nagturo sa kanya na mas mapag-aralan ang kanyang sarili at makauwi nang mas matatag. Saan man siya pumunta, ang Cebu ang palaging pamantayan, at ang kanyang puso ay laging naroroon.`,
     ],
     websiteDescs: [
       "Landing page para sa isang residential development sa Cebu.",
@@ -244,8 +240,8 @@ function LangSplash({onSelect}){
         *{box-sizing:border-box} button{cursor:pointer;font-family:inherit;border:none}
       `}</style>
       <div style={{position:"fixed",inset:0,pointerEvents:"none",opacity:.1,backgroundImage:"radial-gradient(circle,rgba(10,10,25,.55) 1px,transparent 1px)",backgroundSize:"28px 28px"}}/>
-      <div style={{background:C.white,border:`4px solid ${C.fg}`,borderRadius:48,boxShadow:`14px 14px 0 ${C.fg}`,padding:"clamp(48px,6vw,80px) clamp(32px,6vw,80px)",display:"flex",flexDirection:"column",alignItems:"center",gap:40,textAlign:"center",maxWidth:560,width:"100%",animation:"popIn .6s cubic-bezier(.22,1,.36,1) both",position:"relative",zIndex:1}}>
-        <div style={{background:C.accent,border:`2px solid ${C.fg}`,borderRadius:999,padding:"6px 20px",fontWeight:900,fontSize:13,boxShadow:`3px 3px 0 ${C.fg}`,transform:"rotate(-2deg)",animation:"fadeDown .5s .1s both"}}>🌏 George's FPL PT 2</div>
+      <div style={{background:C.white,border:`4px solid ${C.fg}`,borderRadius:48,boxShadow:`14px 14px 0 ${C.fg}`,padding:"clamp(48px,6vw,80px) clamp(32px,6vw,80px)",display:"flex",flexDirection:"column",alignItems:"center",gap:40,textAlign:"center",maxWidth:760,width:"100%",animation:"popIn .6s cubic-bezier(.22,1,.36,1) both",position:"relative",zIndex:1}}>
+        <div style={{background:C.accent,border:`2px solid ${C.fg}`,borderRadius:999,padding:"6px 20px",fontWeight:900,fontSize:13,boxShadow:`3px 3px 0 ${C.fg}`,transform:"rotate(-2deg)",animation:"fadeDown .5s .1s both"}}>🌏 George's Bionote</div>
         <div style={{animation:"fadeDown .6s .2s both"}}>
           <div style={{fontFamily:"Shrikhand",fontSize:"clamp(40px,9vw,80px)",color:C.primary,lineHeight:.95,textShadow:`3px 3px 0 ${C.fg}`}}>Kumusta / Hello!</div>
           <div style={{fontWeight:700,fontSize:"clamp(14px,2vw,18px)",color:"rgba(10,10,25,.55)",marginTop:16,lineHeight:1.7}}>
@@ -255,13 +251,13 @@ function LangSplash({onSelect}){
         </div>
         <div style={{display:"flex",gap:20,flexWrap:"wrap",justifyContent:"center",animation:"fadeDown .5s .35s both"}}>
           {[
-            {code:"en",label:"English",  sublabel:"Ingles",  emoji:"🇺🇸",bg:C.secondary},
-            {code:"fil",label:"Filipino",sublabel:"Filipino",emoji:"🇵🇭",bg:C.primary},
-          ].map(({code,label,sublabel,emoji,bg})=>(
+            {code:"en",label:"English",  sublabel:"Ingles",  flagUrl:"https://flagcdn.com/w80/us.png",bg:C.secondary},
+            {code:"fil",label:"Filipino",sublabel:"Filipino",flagUrl:"https://flagcdn.com/w80/ph.png",bg:C.primary},
+          ].map(({code,label,sublabel,flagUrl,bg})=>(
             <button key={code} onClick={()=>onSelect(code)}
               onMouseEnter={()=>setHov(code)} onMouseLeave={()=>setHov(null)}
               style={{display:"flex",flexDirection:"column",alignItems:"center",gap:12,padding:"32px 40px",background:hov===code?bg:C.white,color:hov===code?C.white:C.fg,border:`3px solid ${C.fg}`,borderRadius:28,boxShadow:hov===code?`8px 8px 0 ${C.fg}`:`4px 4px 0 ${C.fg}`,cursor:"pointer",transition:"all .18s",transform:hov===code?"translateY(-4px)":"none",minWidth:150}}>
-              <span style={{fontSize:52}}>{emoji}</span>
+              <img src={flagUrl} alt={label} style={{width:64,height:"auto",borderRadius:6,border:`2px solid rgba(0,0,0,.12)`}}/>
               <span style={{fontFamily:"Shrikhand",fontSize:26}}>{label}</span>
               <span style={{fontWeight:700,fontSize:12,opacity:.6}}>{sublabel}</span>
             </button>
@@ -412,7 +408,7 @@ function Bionote({t}){
               <div style={{textAlign:"center"}}>
                 <div style={{fontFamily:"Shrikhand",fontSize:22,lineHeight:1.15}}>George Ethan</div>
                 <div style={{fontFamily:"Shrikhand",fontSize:22,lineHeight:1.15,color:C.primary}}>Go Sarmago</div>
-                <div style={{fontFamily:"'Bricolage Grotesque'",fontWeight:700,fontSize:11,color:"rgba(10,10,25,.45)",textTransform:"uppercase",letterSpacing:"0.12em",marginTop:8}}>Grade 11 · SPJP</div>
+                <div style={{fontFamily:"'Bricolage Grotesque'",fontWeight:700,fontSize:11,color:"rgba(10,10,25,.45)",textTransform:"uppercase",letterSpacing:"0.12em",marginTop:8}}>Grade 11 · SHS-HJ</div>
               </div>
               <div style={{position:"absolute",top:16,right:16,background:C.accent,border:`2px solid ${C.fg}`,borderRadius:999,padding:"4px 12px",fontFamily:"'Bricolage Grotesque'",fontWeight:900,fontSize:11,transform:"rotate(3deg)",boxShadow:`2px 2px 0 ${C.fg}`}}>he/him ✦</div>
             </div>

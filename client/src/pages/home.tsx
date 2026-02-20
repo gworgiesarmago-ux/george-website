@@ -239,7 +239,7 @@ function LangSplash({onSelect}){
       `}</style>
       <div style={{position:"fixed",inset:0,pointerEvents:"none",opacity:.1,backgroundImage:"radial-gradient(circle,rgba(10,10,25,.55) 1px,transparent 1px)",backgroundSize:"28px 28px"}}/>
       <div style={{background:C.white,border:`4px solid ${C.fg}`,borderRadius:48,boxShadow:`14px 14px 0 ${C.fg}`,padding:"clamp(48px,6vw,80px) clamp(32px,6vw,80px)",display:"flex",flexDirection:"column",alignItems:"center",gap:40,textAlign:"center",maxWidth:760,width:"100%",animation:"popIn .6s cubic-bezier(.22,1,.36,1) both",position:"relative",zIndex:1}}>
-        <div style={{background:C.accent,border:`2px solid ${C.fg}`,borderRadius:999,padding:"6px 20px",fontWeight:900,fontSize:13,boxShadow:`3px 3px 0 ${C.fg}`,transform:"rotate(-2deg)",animation:"fadeDown .5s .1s both"}}>🌏 George's Bionote</div>
+        <div style={{background:C.accent,border:`2px solid ${C.fg}`,borderRadius:999,padding:"6px 20px",fontWeight:900,fontSize:13,boxShadow:`3px 3px 0 ${C.fg}`,transform:"rotate(-2deg)",animation:"fadeDown .5s .1s both"}}>Hi There!</div>
         <div style={{animation:"fadeDown .6s .2s both"}}>
           <div style={{fontFamily:"Shrikhand",fontSize:"clamp(40px,9vw,80px)",color:C.primary,lineHeight:.95,textShadow:`3px 3px 0 ${C.fg}`}}>Kumusta / Hello!</div>
           <div style={{fontWeight:700,fontSize:"clamp(14px,2vw,18px)",color:"rgba(10,10,25,.55)",marginTop:16,lineHeight:1.7}}>

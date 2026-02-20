@@ -42,7 +42,7 @@ const grad = "linear-gradient(135deg,hsl(45,100%,96%) 0%,hsl(330,60%,94%) 35%,hs
 // ── Translations ──────────────────────────────────────────────────────────────
 const T = {
   en: {
-    badge: "George's Bionote!",
+    badge: "Hi there!",
     headline1: "Who are", headline2: "you?",
     subheadline: "or really who am I?",
     tabStory: "📖 Story", tabEssay: "📝 Full Essay", tabAbout: "👤 About Me",

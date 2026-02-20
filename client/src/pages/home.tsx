@@ -73,8 +73,7 @@ const T = {
     bioByline: "by George Ethan Go Sarmago · Grade 11, SHS-HJ",
     websitesTitle: "Websites I've Built",
     websiteVisit: "↗ Visit site",
-    connectTitle: "Let's connect! 🤝",
-    connectBody: "Whether it's about web projects, design collabs, or just talking about Taylor Swift albums. I'm always down.",
+    connectTitle: "HMU! 🤝",
     emailBtn: "✉ Email Me",
     notes: {
       PH:"Cebu lechon, brotherhood & where the heart is.",
@@ -87,7 +86,7 @@ const T = {
       MY:"Georgetown on top.", AU:"Kangaroo tasted amazing.",
     },
     bionote: [
-      `George Ethan Go Sarmago is a Grade 11 student at Sacred Heart School Hijas de Jesus in Cebu. He is passionate about coding, graphic design, travel, and music — the kind that makes you feel like you are living in a movie. He has visited nine countries, and every uncomfortable moment abroad has pushed him to understand himself better and come home more grounded. Wherever he goes, Cebu is the standard, and his heart is always there.`,
+      `George Ethan Go Sarmago is a Grade 11 ABM student at Sacred Heart School Hijas de Jesus (SHS-HDJ) under SPJP in Cebu. He is passionate about coding, graphic design, travel, and music that makes you feel like you are living in a movie. He has built real, live websites including landing pages for The Rise at Monterrazas and Mantawi Residences, with more on the way. He has visited nine countries, and every uncomfortable moment abroad has pushed him to understand himself better and come home more grounded. Wherever he goes, Cebu is the standard, and his heart is always there.`,
     ],
     websiteDescs: [
       "Real estate landing page for a Cebu residential development.",
@@ -127,8 +126,7 @@ const T = {
     bioByline: "ni George Ethan Go Sarmago · Baitang 11, SHS-HJ",
     websitesTitle: "Mga Website na Ginawa Ko",
     websiteVisit: "↗ Bisitahin",
-    connectTitle: "Makipag-ugnayan! 🤝",
-    connectBody: "Maging ito man ay tungkol sa mga web project, disenyo, o kausap lang tungkol sa mga album ni Taylor Swift. Lagi akong handa.",
+    connectTitle: "HMU! 🤝",
     emailBtn: "✉ Mag-email",
     notes: {
       PH:"Lechon sa Cebu, pagkakapatiran, at kung nasaan ang puso.",
@@ -141,7 +139,7 @@ const T = {
       MY:"Georgetown ang nanalo.", AU:"Masarap pala ang kangaroo.",
     },
     bionote: [
-      `Si George Ethan Go Sarmago ay isang mag-aaral sa Baitang 11 sa Sacred Heart School Hijas de Jesus sa Cebu. Mahilig siya sa coding, graphic design, paglalakbay, at musika na nagpaparamdam sa iyo na parang nasa pelikula ka. Nakapunta na siya sa siyam na bansa, at bawat di-komportableng sandali sa ibang bansa ay nagturo sa kanya na mas mapag-aralan ang kanyang sarili at makauwi nang mas matatag. Saan man siya pumunta, ang Cebu ang palaging pamantayan, at ang kanyang puso ay laging naroroon.`,
+      `Si George Ethan Go Sarmago ay isang Grade 11 ABM na mag-aaral sa Sacred Heart School Hijas de Jesus (SHS-HDJ) sa ilalim ng SPJP sa Cebu. Mahilig siya sa coding, graphic design, paglalakbay, at musika na nagpaparamdam sa iyo na parang nasa pelikula ka. Nagawa na niyang mga tunay na live na website kabilang ang mga landing page para sa The Rise at Monterrazas at Mantawi Residences, at marami pa ang darating. Nakapunta na siya sa siyam na bansa, at bawat di-komportableng sandali sa ibang bansa ay nagturo sa kanya na mas mapag-aralan ang kanyang sarili at makauwi nang mas matatag. Saan man siya pumunta, ang Cebu ang palaging pamantayan.`,
     ],
     websiteDescs: [
       "Landing page para sa isang residential development sa Cebu.",
@@ -504,8 +502,7 @@ function Bionote({t}){
       {/* Connect */}
       <Rev dir="up" delay={0.18}>
         <div style={{background:C.secondary,borderRadius:48,border:`4px solid ${C.fg}`,boxShadow:`10px 10px 0 ${C.fg}`,padding:"52px 44px",color:C.white,textAlign:"center"}}>
-          <div style={{fontFamily:"Shrikhand",fontSize:"clamp(36px,6vw,64px)",lineHeight:1.1,marginBottom:12}}>{t.connectTitle}</div>
-          <p style={{fontFamily:"'Bricolage Grotesque'",fontSize:17,lineHeight:1.7,color:"rgba(255,255,255,.8)",maxWidth:500,margin:"0 auto 32px"}}>{t.connectBody}</p>
+          <div style={{fontFamily:"Shrikhand",fontSize:"clamp(36px,6vw,64px)",lineHeight:1.1,marginBottom:28}}>{t.connectTitle}</div>
           <div style={{display:"flex",justifyContent:"center",gap:12,flexWrap:"wrap"}}>
             <a href="mailto:gworgiegreat@gmail.com" style={{display:"flex",alignItems:"center",gap:8,background:C.white,color:C.fg,border:`2px solid ${C.white}`,borderRadius:999,padding:"12px 24px",fontFamily:"'Bricolage Grotesque'",fontWeight:900,fontSize:15,boxShadow:`4px 4px 0 rgba(0,0,0,.25)`,textDecoration:"none"}}>{t.emailBtn}</a>
             <a href="https://instagram.com/gwor.gie" target="_blank" rel="noreferrer" style={{display:"flex",alignItems:"center",gap:7,background:"rgba(255,255,255,.12)",color:C.white,border:"2px solid rgba(255,255,255,.4)",borderRadius:999,padding:"12px 24px",fontFamily:"'Bricolage Grotesque'",fontWeight:900,fontSize:15,textDecoration:"none"}}>📸 @gwor.gie</a>

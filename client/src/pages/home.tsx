@@ -32,12 +32,20 @@ fl.href = "https://fonts.googleapis.com/css2?family=Shrikhand&family=Bricolage+G
 document.head.appendChild(fl);
 
 // ── Tokens ────────────────────────────────────────────────────────────────────
-const C = {
+const LIGHT = {
   fg: "hsl(240,10%,10%)", primary: "hsl(330,81%,60%)",
   secondary: "hsl(190,90%,40%)", accent: "hsl(45,100%,50%)",
   muted: "hsl(45,30%,90%)", white: "#fff",
+  grad: "linear-gradient(135deg,hsl(45,100%,96%) 0%,hsl(330,60%,94%) 35%,hsl(190,60%,92%) 70%,hsl(45,80%,90%) 100%)"
 };
-const grad = "linear-gradient(135deg,hsl(45,100%,96%) 0%,hsl(330,60%,94%) 35%,hsl(190,60%,92%) 70%,hsl(45,80%,90%) 100%)";
+const DARK = {
+  fg: "hsl(240,10%,95%)", primary: "hsl(330,81%,70%)",
+  secondary: "hsl(190,90%,60%)", accent: "hsl(45,100%,60%)",
+  muted: "hsl(240,10%,20%)", white: "hsl(240,10%,10%)",
+  grad: "linear-gradient(135deg,hsl(240,10%,8%) 0%,hsl(240,10%,12%) 100%)"
+};
+const C = LIGHT;
+const grad = LIGHT.grad;
 
 // ── Translations ──────────────────────────────────────────────────────────────
 const T = {
@@ -80,6 +88,7 @@ const T = {
     galleryEmpty: "photos coming soon",
     galleryPlaceholder: "Assets loading in soon. Check back later!",
     gallerySubtitle: "9 countries · memories from every trip",
+    galleryConcerts: "You can tell I really like concerts",
     notes: {
       PH:"Cebu lechon, brotherhood & where the heart is.",
       AE:"Taught me humility. Not everywhere feels like home.",
@@ -138,6 +147,7 @@ const T = {
     galleryEmpty: "mga larawang paparating",
     galleryPlaceholder: "Paparating na ang mga larawan. Bumalik ka mamaya!",
     gallerySubtitle: "9 bansa · mga alaala mula sa bawat biyahe",
+    galleryConcerts: "Halatang mahilig talaga ako sa mga concert",
     notes: {
       PH:"Lechon sa Cebu, pagkakapatiran, at kung nasaan ang puso.",
       AE:"Itinuro nito sa akin ang kababaang-loob. Hindi lahat ng lugar ay pakiramdam na tahanan.",
@@ -238,33 +248,35 @@ function Rev({children,dir="up",delay=0}){
 }
 
 // ── Language Splash Screen ────────────────────────────────────────────────────
-function LangSplash({onSelect}){
+function LangSplash({onSelect, C, grad}){
   const[hov,setHov]=useState(null);
+  const activeC = C || LIGHT;
+  const activeGrad = grad || activeC.grad;
   return(
-    <div style={{minHeight:"100vh",background:grad,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",fontFamily:"'Bricolage Grotesque',sans-serif",color:C.fg,padding:24}}>
+    <div style={{minHeight:"100vh",background:activeGrad,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",fontFamily:"'Bricolage Grotesque',sans-serif",color:activeC.fg,padding:24,transition:"all .4s ease"}}>
       <style>{`
         @keyframes fadeDown{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:none}}
         @keyframes popIn{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
         *{box-sizing:border-box} button{cursor:pointer;font-family:inherit;border:none}
       `}</style>
       <div style={{position:"fixed",inset:0,pointerEvents:"none",opacity:.1,backgroundImage:"radial-gradient(circle,rgba(10,10,25,.55) 1px,transparent 1px)",backgroundSize:"28px 28px"}}/>
-      <div style={{background:C.white,border:`4px solid ${C.fg}`,borderRadius:48,boxShadow:`14px 14px 0 ${C.fg}`,padding:"clamp(48px,6vw,80px) clamp(32px,6vw,80px)",display:"flex",flexDirection:"column",alignItems:"center",gap:40,textAlign:"center",maxWidth:760,width:"100%",animation:"popIn .6s cubic-bezier(.22,1,.36,1) both",position:"relative",zIndex:1}}>
-        <div style={{background:C.accent,border:`2px solid ${C.fg}`,borderRadius:999,padding:"6px 20px",fontWeight:900,fontSize:13,boxShadow:`3px 3px 0 ${C.fg}`,transform:"rotate(-2deg)",animation:"fadeDown .5s .1s both"}}>🌏 Hi there!</div>
+      <div style={{background:activeC.white,border:`4px solid ${activeC.fg}`,borderRadius:48,boxShadow:`14px 14px 0 ${activeC.fg}`,padding:"clamp(48px,6vw,80px) clamp(32px,6vw,80px)",display:"flex",flexDirection:"column",alignItems:"center",gap:40,textAlign:"center",maxWidth:760,width:"100%",animation:"popIn .6s cubic-bezier(.22,1,.36,1) both",position:"relative",zIndex:1}}>
+        <div style={{background:activeC.accent,border:`2px solid ${activeC.fg}`,borderRadius:999,padding:"6px 20px",fontWeight:900,fontSize:13,boxShadow:`3px 3px 0 ${activeC.fg}`,transform:"rotate(-2deg)",animation:"fadeDown .5s .1s both",color:LIGHT.fg}}>🌏 Hi there!</div>
         <div style={{animation:"fadeDown .6s .2s both"}}>
-          <div style={{fontFamily:"Shrikhand",fontSize:"clamp(40px,9vw,80px)",color:C.primary,lineHeight:.95,textShadow:`3px 3px 0 ${C.fg}`}}>Kumusta / Hello!</div>
-          <div style={{fontWeight:700,fontSize:"clamp(14px,2vw,18px)",color:"rgba(10,10,25,.55)",marginTop:16,lineHeight:1.7}}>
+          <div style={{fontFamily:"Shrikhand",fontSize:"clamp(40px,9vw,80px)",color:activeC.primary,lineHeight:.95,textShadow:`3px 3px 0 ${activeC.fg}`}}>Kumusta / Hello!</div>
+          <div style={{fontWeight:700,fontSize:"clamp(14px,2vw,18px)",color:dark?"rgba(255,255,255,.55)":"rgba(10,10,25,.55)",marginTop:16,lineHeight:1.7}}>
             Choose your language<br/>
             <span style={{fontSize:"clamp(12px,1.6vw,15px)",opacity:.75}}>Piliin ang iyong wika</span>
           </div>
         </div>
         <div style={{display:"flex",gap:20,flexWrap:"wrap",justifyContent:"center",animation:"fadeDown .5s .35s both"}}>
           {[
-            {code:"en",label:"English",  sublabel:"Ingles",  flagUrl:"https://flagcdn.com/w80/us.png",bg:C.secondary},
-            {code:"fil",label:"Filipino",sublabel:"Filipino",flagUrl:"https://flagcdn.com/w80/ph.png",bg:C.primary},
+            {code:"en",label:"English",  sublabel:"Ingles",  flagUrl:"https://flagcdn.com/w80/us.png",bg:activeC.secondary},
+            {code:"fil",label:"Filipino",sublabel:"Filipino",flagUrl:"https://flagcdn.com/w80/ph.png",bg:activeC.primary},
           ].map(({code,label,sublabel,flagUrl,bg})=>(
             <button key={code} onClick={()=>onSelect(code)}
               onMouseEnter={()=>setHov(code)} onMouseLeave={()=>setHov(null)}
-              style={{display:"flex",flexDirection:"column",alignItems:"center",gap:12,padding:"32px 40px",background:hov===code?bg:C.white,color:hov===code?C.white:C.fg,border:`3px solid ${C.fg}`,borderRadius:28,boxShadow:hov===code?`8px 8px 0 ${C.fg}`:`4px 4px 0 ${C.fg}`,cursor:"pointer",transition:"all .18s",transform:hov===code?"translateY(-4px)":"none",minWidth:150}}>
+              style={{display:"flex",flexDirection:"column",alignItems:"center",gap:12,padding:"32px 40px",background:hov===code?bg:activeC.white,color:hov===code?LIGHT.white:activeC.fg,border:`3px solid ${activeC.fg}`,borderRadius:28,boxShadow:hov===code?`8px 8px 0 ${activeC.fg}`:`4px 4px 0 ${activeC.fg}`,cursor:"pointer",transition:"all .18s",transform:hov===code?"translateY(-4px)":"none",minWidth:150}}>
               <img src={flagUrl} alt={label} style={{width:64,height:"auto",borderRadius:6,border:`2px solid rgba(0,0,0,.12)`}}/>
               <span style={{fontFamily:"Shrikhand",fontSize:26}}>{label}</span>
               <span style={{fontWeight:700,fontSize:12,opacity:.6}}>{sublabel}</span>
@@ -634,13 +646,16 @@ function Gallery({t}){
     <div style={{display:"flex",flexDirection:"column",gap:20}}>
       {/* Header card */}
       <div style={{background:C.white,borderRadius:48,border:`4px solid ${C.fg}`,boxShadow:`12px 12px 0 ${C.fg}`,padding:"32px 36px"}}>
-        <div style={{display:"flex",alignItems:"center",gap:14}}>
+        <div style={{display:"flex",alignItems:"center",gap:14,marginBottom:8}}>
           <span style={{fontSize:36}}>📸</span>
           <div>
             <div style={{fontFamily:"Shrikhand",fontSize:32}}>{t.galleryTitle}</div>
             <div style={{fontFamily:"'Bricolage Grotesque'",fontSize:13,color:"rgba(10,10,25,.45)",marginTop:4}}>{t.gallerySubtitle}</div>
           </div>
         </div>
+        <p style={{fontFamily:"'Alex Brush'",fontSize:26,color:C.primary,margin:"12px 0 0",lineHeight:1.2}}>
+          "{t.galleryConcerts}"
+        </p>
       </div>
 
       {/* Country sections */}
@@ -677,6 +692,10 @@ export default function App(){
   const[lang,setLang]=useState(null); // null = show splash
   const[tab,setTab]=useState("story");
   const[essayLang,setEssayLang]=useState("en");
+  const[dark,setDark]=useState(false);
+
+  const C = dark ? DARK : LIGHT;
+  const grad = C.grad;
 
   const handleLangSelect=(l)=>{setLang(l);setEssayLang(l==="fil"?"fil":"en");};
 
@@ -691,7 +710,7 @@ export default function App(){
   ];
 
   return(
-    <div style={{minHeight:"100vh",background:grad,fontFamily:"'Bricolage Grotesque',sans-serif",color:C.fg,overflowX:"hidden"}}>
+    <div style={{minHeight:"100vh",background:grad,fontFamily:"'Bricolage Grotesque',sans-serif",color:C.fg,overflowX:"hidden",transition:"all .4s ease"}}>
       <style>{`
         @keyframes spin{to{transform:rotate(360deg)}}
         @keyframes rock{0%,100%{transform:rotate(0)}25%{transform:rotate(-1.5deg)}75%{transform:rotate(1.5deg)}}
@@ -700,7 +719,34 @@ export default function App(){
         a:hover{opacity:.88} .scatter-photo{transition:opacity .4s ease;}
       `}</style>
 
-      <div style={{position:"fixed",inset:0,pointerEvents:"none",opacity:.13,backgroundImage:"radial-gradient(circle,rgba(10,10,25,.55) 1px,transparent 1px)",backgroundSize:"28px 28px",zIndex:0}}/>
+      {/* Dark Mode Toggle */}
+      <button 
+        onClick={() => setDark(!dark)} 
+        style={{
+          position:"fixed",
+          top:24,
+          right:24,
+          zIndex:100,
+          background:C.white,
+          border:`3px solid ${C.fg}`,
+          borderRadius:999,
+          padding:"10px 16px",
+          boxShadow:`4px 4px 0 ${C.fg}`,
+          fontWeight:900,
+          fontSize:14,
+          display:"flex",
+          alignItems:"center",
+          gap:8,
+          transition:"all .2s",
+          cursor:"pointer"
+        }}
+        onMouseEnter={e => e.currentTarget.style.transform = "translateY(-2px)"}
+        onMouseLeave={e => e.currentTarget.style.transform = "none"}
+      >
+        {dark ? "☀️ Light" : "🌙 Dark"}
+      </button>
+
+      <div style={{position:"fixed",inset:0,pointerEvents:"none",opacity:dark?.05:.13,backgroundImage:"radial-gradient(circle,rgba(10,10,25,.55) 1px,transparent 1px)",backgroundSize:"28px 28px",zIndex:0}}/>
 
       {/* Scattered photos */}
       <div style={{position:"absolute",inset:0,pointerEvents:"none",zIndex:0,overflow:"hidden"}}>

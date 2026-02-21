@@ -31,26 +31,52 @@ fl.rel = "stylesheet";
 fl.href = "https://fonts.googleapis.com/css2?family=Shrikhand&family=Bricolage+Grotesque:wght@400;600;800&family=Alex+Brush&display=swap";
 document.head.appendChild(fl);
 
-// ── Tokens ────────────────────────────────────────────────────────────────────
+// ── Design tokens ─────────────────────────────────────────────────────────────
 const LIGHT = {
-  fg: "hsl(240,10%,10%)", primary: "hsl(330,81%,60%)",
-  secondary: "hsl(190,90%,40%)", accent: "hsl(45,100%,50%)",
-  muted: "hsl(45,30%,90%)", white: "#fff",
-  grad: "linear-gradient(135deg,hsl(45,100%,96%) 0%,hsl(330,60%,94%) 35%,hsl(190,60%,92%) 70%,hsl(45,80%,90%) 100%)",
-  mapSea: "hsl(205,55%,82%)", mapLand: "hsl(44,22%,80%)", mapStroke: "hsl(240,8%,50%)"
+  fg:        "hsl(240,10%,10%)",
+  primary:   "hsl(330,81%,60%)",
+  secondary: "hsl(190,90%,40%)",
+  accent:    "hsl(45,100%,50%)",
+  muted:     "hsl(45,30%,90%)",
+  white:     "#ffffff",
+  surface:   "#ffffff",
+  grad:      "linear-gradient(135deg,hsl(45,100%,96%) 0%,hsl(330,60%,94%) 35%,hsl(190,60%,92%) 70%,hsl(45,80%,90%) 100%)",
+  cardBg:    "#ffffff",
+  mapSea:    "hsl(205,55%,82%)",
+  mapDot:    "hsl(205,62%,68%)",
+  mapLand:   "hsl(44,22%,80%)",
+  mapStroke: "hsl(240,8%,50%)",
+  bodyText:  "rgba(10,10,25,0.76)",
+  subText:   "rgba(10,10,25,0.45)",
+  dimText:   "rgba(10,10,25,0.3)",
+  border:    "hsl(240,10%,10%)",
+  dashed:    "rgba(10,10,25,0.2)",
 };
 const DARK = {
-  fg: "hsl(240,10%,95%)", primary: "hsl(330,81%,70%)",
-  secondary: "hsl(190,90%,60%)", accent: "hsl(45,100%,60%)",
-  muted: "hsl(240,10%,20%)", white: "hsl(240,10%,10%)",
-  grad: "linear-gradient(135deg,hsl(240,10%,8%) 0%,hsl(240,10%,12%) 100%)",
-  mapSea: "hsl(205,30%,15%)", mapLand: "hsl(240,10%,25%)", mapStroke: "hsl(240,10%,40%)"
+  fg:        "hsl(240,10%,92%)",
+  primary:   "hsl(330,90%,72%)",
+  secondary: "hsl(190,90%,55%)",
+  accent:    "hsl(45,100%,55%)",
+  muted:     "hsl(240,10%,18%)",
+  white:     "hsl(240,10%,14%)",
+  surface:   "hsl(240,10%,14%)",
+  grad:      "linear-gradient(135deg,hsl(240,12%,7%) 0%,hsl(260,10%,9%) 50%,hsl(240,12%,8%) 100%)",
+  cardBg:    "hsl(240,10%,14%)",
+  mapSea:    "hsl(205,30%,18%)",
+  mapDot:    "hsl(205,30%,28%)",
+  mapLand:   "hsl(240,10%,28%)",
+  mapStroke: "hsl(240,10%,42%)",
+  bodyText:  "rgba(220,220,240,0.82)",
+  subText:   "rgba(220,220,240,0.42)",
+  dimText:   "rgba(220,220,240,0.28)",
+  border:    "hsl(240,10%,92%)",
+  dashed:    "rgba(220,220,240,0.2)",
 };
 
 // ── Translations ──────────────────────────────────────────────────────────────
 const T = {
-    en: {
-    badge: "Hi there!",
+  en: {
+    badge: "George's Bionote!",
     headline1: "Who are", headline2: "you?",
     subheadline: "or really who am I?",
     tabStory: "📖 Story", tabEssay: "📝 Full Essay", tabAbout: "👤 About Me", tabGallery: "📸 Gallery",
@@ -77,7 +103,7 @@ const T = {
     essayTitle: "The Full Journey",
     schoolLabel: "School", repeatLabel: "Currently On Repeat", intoLabel: "What I'm Into",
     musicTitle: "Currently On Repeat",
-    bioTitle: "Hi there!",
+    bioTitle: "Bionote",
     bioByline: "by George Ethan Go Sarmago · Grade 11, SHS-HJ",
     websitesTitle: "Websites I've Built",
     websiteVisit: "↗ Visit site",
@@ -88,7 +114,6 @@ const T = {
     galleryEmpty: "photos coming soon",
     galleryPlaceholder: "Assets loading in soon. Check back later!",
     gallerySubtitle: "9 countries · memories from every trip",
-    galleryConcerts: "You can tell I really like concerts",
     notes: {
       PH:"Cebu lechon, brotherhood & where the heart is.",
       AE:"Taught me humility. Not everywhere feels like home.",
@@ -109,7 +134,7 @@ const T = {
     ],
   },
   fil: {
-    badge: "Hi there!",
+    badge: "Bionote ni George!",
     headline1: "Sino ka", headline2: "ba?",
     subheadline: "o sino talaga ako?",
     tabStory: "📖 Kwento", tabEssay: "📝 Buong Sanaysay", tabAbout: "👤 Tungkol sa Akin", tabGallery: "📸 Galería",
@@ -132,11 +157,11 @@ const T = {
     mapSub: "bansa · pindutin upang tuklasin",
     mapHome: "Tahanan", mapVisited: "Nabisita",
     mapPrompt: "Pindutin ang isang bansang naka-highlight upang basahin ang opinyon ni George",
-    essayEn: "English", essayFil: "Filipino",
-    essayTitle: "The Full Journey",
-    schoolLabel: "School", repeatLabel: "Currently On Repeat", intoLabel: "What I'm Into",
-    musicTitle: "Currently On Repeat",
-    bioTitle: "Hi there!",
+    essayEn: "Ingles", essayFil: "Filipino",
+    essayTitle: "Ang Buong Paglalakbay",
+    schoolLabel: "Paaralan", repeatLabel: "Paulit-ulit na Naririnig", intoLabel: "Mga Hilig Ko",
+    musicTitle: "Paulit-ulit na Naririnig",
+    bioTitle: "Bionote",
     bioByline: "ni George Ethan Go Sarmago · Baitang 11, SHS-HJ",
     websitesTitle: "Mga Website na Ginawa Ko",
     websiteVisit: "↗ Bisitahin",
@@ -147,7 +172,6 @@ const T = {
     galleryEmpty: "mga larawang paparating",
     galleryPlaceholder: "Paparating na ang mga larawan. Bumalik ka mamaya!",
     gallerySubtitle: "9 bansa · mga alaala mula sa bawat biyahe",
-    galleryConcerts: "Halatang mahilig talaga ako sa mga concert",
     notes: {
       PH:"Lechon sa Cebu, pagkakapatiran, at kung nasaan ang puso.",
       AE:"Itinuro nito sa akin ang kababaang-loob. Hindi lahat ng lugar ay pakiramdam na tahanan.",
@@ -248,35 +272,33 @@ function Rev({children,dir="up",delay=0}){
 }
 
 // ── Language Splash Screen ────────────────────────────────────────────────────
-function LangSplash({onSelect, C, grad}){
+function LangSplash({onSelect}){
   const[hov,setHov]=useState(null);
-  const activeC = C || LIGHT;
-  const activeGrad = grad || activeC.grad;
   return(
-    <div style={{minHeight:"100vh",background:activeGrad,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",fontFamily:"'Bricolage Grotesque',sans-serif",color:activeC.fg,padding:24,transition:"all .4s ease"}}>
+    <div style={{minHeight:"100vh",background:LIGHT.grad,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",fontFamily:"'Bricolage Grotesque',sans-serif",color:LIGHT.fg,padding:24}}>
       <style>{`
         @keyframes fadeDown{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:none}}
         @keyframes popIn{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
         *{box-sizing:border-box} button{cursor:pointer;font-family:inherit;border:none}
       `}</style>
       <div style={{position:"fixed",inset:0,pointerEvents:"none",opacity:.1,backgroundImage:"radial-gradient(circle,rgba(10,10,25,.55) 1px,transparent 1px)",backgroundSize:"28px 28px"}}/>
-      <div style={{background:activeC.white,border:`4px solid ${activeC.fg}`,borderRadius:48,boxShadow:`14px 14px 0 ${activeC.fg}`,padding:"clamp(48px,6vw,80px) clamp(32px,6vw,80px)",display:"flex",flexDirection:"column",alignItems:"center",gap:40,textAlign:"center",maxWidth:760,width:"100%",animation:"popIn .6s cubic-bezier(.22,1,.36,1) both",position:"relative",zIndex:1}}>
-        <div style={{background:activeC.accent,border:`2px solid ${activeC.fg}`,borderRadius:999,padding:"6px 20px",fontWeight:900,fontSize:13,boxShadow:`3px 3px 0 ${activeC.fg}`,transform:"rotate(-2deg)",animation:"fadeDown .5s .1s both",color:LIGHT.fg}}>🌏 Hi there!</div>
+      <div style={{background:LIGHT.white,border:`4px solid ${LIGHT.fg}`,borderRadius:48,boxShadow:`14px 14px 0 ${LIGHT.fg}`,padding:"clamp(48px,6vw,80px) clamp(32px,6vw,80px)",display:"flex",flexDirection:"column",alignItems:"center",gap:40,textAlign:"center",maxWidth:760,width:"100%",animation:"popIn .6s cubic-bezier(.22,1,.36,1) both",position:"relative",zIndex:1}}>
+        <div style={{background:LIGHT.accent,border:`2px solid ${LIGHT.fg}`,borderRadius:999,padding:"6px 20px",fontWeight:900,fontSize:13,boxShadow:`3px 3px 0 ${LIGHT.fg}`,transform:"rotate(-2deg)",animation:"fadeDown .5s .1s both"}}>🌏 George's Bionote</div>
         <div style={{animation:"fadeDown .6s .2s both"}}>
-          <div style={{fontFamily:"Shrikhand",fontSize:"clamp(40px,9vw,80px)",color:activeC.primary,lineHeight:.95,textShadow:`3px 3px 0 ${activeC.fg}`}}>Kumusta / Hello!</div>
-          <div style={{fontWeight:700,fontSize:"clamp(14px,2vw,18px)",color:dark?"rgba(255,255,255,.55)":"rgba(10,10,25,.55)",marginTop:16,lineHeight:1.7}}>
+          <div style={{fontFamily:"Shrikhand",fontSize:"clamp(40px,9vw,80px)",color:LIGHT.primary,lineHeight:.95,textShadow:`3px 3px 0 ${LIGHT.fg}`}}>Kumusta / Hello!</div>
+          <div style={{fontWeight:700,fontSize:"clamp(14px,2vw,18px)",color:"rgba(10,10,25,.55)",marginTop:16,lineHeight:1.7}}>
             Choose your language<br/>
             <span style={{fontSize:"clamp(12px,1.6vw,15px)",opacity:.75}}>Piliin ang iyong wika</span>
           </div>
         </div>
         <div style={{display:"flex",gap:20,flexWrap:"wrap",justifyContent:"center",animation:"fadeDown .5s .35s both"}}>
           {[
-            {code:"en",label:"English",  sublabel:"Ingles",  flagUrl:"https://flagcdn.com/w80/us.png",bg:activeC.secondary},
-            {code:"fil",label:"Filipino",sublabel:"Filipino",flagUrl:"https://flagcdn.com/w80/ph.png",bg:activeC.primary},
+            {code:"en",label:"English",  sublabel:"Ingles",  flagUrl:"https://flagcdn.com/w80/us.png",bg:LIGHT.secondary},
+            {code:"fil",label:"Filipino",sublabel:"Filipino",flagUrl:"https://flagcdn.com/w80/ph.png",bg:LIGHT.primary},
           ].map(({code,label,sublabel,flagUrl,bg})=>(
             <button key={code} onClick={()=>onSelect(code)}
               onMouseEnter={()=>setHov(code)} onMouseLeave={()=>setHov(null)}
-              style={{display:"flex",flexDirection:"column",alignItems:"center",gap:12,padding:"32px 40px",background:hov===code?bg:activeC.white,color:hov===code?LIGHT.white:activeC.fg,border:`3px solid ${activeC.fg}`,borderRadius:28,boxShadow:hov===code?`8px 8px 0 ${activeC.fg}`:`4px 4px 0 ${activeC.fg}`,cursor:"pointer",transition:"all .18s",transform:hov===code?"translateY(-4px)":"none",minWidth:150}}>
+              style={{display:"flex",flexDirection:"column",alignItems:"center",gap:12,padding:"32px 40px",background:hov===code?bg:LIGHT.white,color:hov===code?LIGHT.white:LIGHT.fg,border:`3px solid ${LIGHT.fg}`,borderRadius:28,boxShadow:hov===code?`8px 8px 0 ${LIGHT.fg}`:`4px 4px 0 ${LIGHT.fg}`,cursor:"pointer",transition:"all .18s",transform:hov===code?"translateY(-4px)":"none",minWidth:150}}>
               <img src={flagUrl} alt={label} style={{width:64,height:"auto",borderRadius:6,border:`2px solid rgba(0,0,0,.12)`}}/>
               <span style={{fontFamily:"Shrikhand",fontSize:26}}>{label}</span>
               <span style={{fontWeight:700,fontSize:12,opacity:.6}}>{sublabel}</span>
@@ -289,7 +311,7 @@ function LangSplash({onSelect, C, grad}){
 }
 
 // ── TravelMap ─────────────────────────────────────────────────────────────────
-function TravelMap({t}){
+function TravelMap({t, C}){
   const[cs,setCs]=useState([]);
   const[load,setLoad]=useState(true);
   const[sel,setSel]=useState(null);
@@ -304,33 +326,33 @@ function TravelMap({t}){
   },[]);
   const act=sel??hov,ad=act?{...VISITED_BASE[act],note:t.notes[act]}:null;
   return(
-    <div style={{background:C.white,borderRadius:48,border:`4px solid ${C.fg}`,boxShadow:`12px 12px 0 ${C.fg}`,overflow:"hidden"}}>
+    <div style={{background:C.cardBg,borderRadius:48,border:`4px solid ${C.border}`,boxShadow:`12px 12px 0 ${C.border}`,overflow:"hidden",transition:"background .4s,border-color .4s,box-shadow .4s"}}>
       <div style={{display:"flex",flexWrap:"wrap",alignItems:"center",justifyContent:"space-between",gap:16,padding:"28px 28px 12px"}}>
         <div>
-          <div style={{fontFamily:"Shrikhand",fontSize:28}}>{t.mapTitle}</div>
-          <div style={{fontFamily:"'Bricolage Grotesque'",fontSize:12,color:"rgba(10,10,25,.45)",marginTop:3}}>{Object.keys(VISITED_BASE).length} {t.mapSub}</div>
+          <div style={{fontFamily:"Shrikhand",fontSize:28,color:C.fg}}>{t.mapTitle}</div>
+          <div style={{fontFamily:"'Bricolage Grotesque'",fontSize:12,color:C.subText,marginTop:3}}>{Object.keys(VISITED_BASE).length} {t.mapSub}</div>
         </div>
         <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
-          {[[t.mapHome,C.primary,"hsl(330,81%,95%)"],[t.mapVisited,C.secondary,"hsl(190,60%,93%)"]].map(([l,d,bg])=>(
-            <div key={l} style={{display:"flex",alignItems:"center",gap:7,background:bg,border:`2px solid ${C.fg}`,borderRadius:999,padding:"4px 14px"}}>
-              <div style={{width:9,height:9,borderRadius:"50%",background:d,border:`1px solid ${C.fg}`}}/><span style={{fontFamily:"'Bricolage Grotesque'",fontWeight:800,fontSize:11}}>{l}</span>
+          {[[t.mapHome,C.primary],[t.mapVisited,C.secondary]].map(([l,dot])=>(
+            <div key={l} style={{display:"flex",alignItems:"center",gap:7,background:C.muted,border:`2px solid ${C.border}`,borderRadius:999,padding:"4px 14px"}}>
+              <div style={{width:9,height:9,borderRadius:"50%",background:dot,border:`1px solid ${C.border}`}}/><span style={{fontFamily:"'Bricolage Grotesque'",fontWeight:800,fontSize:11,color:C.fg}}>{l}</span>
             </div>
           ))}
         </div>
       </div>
-      <div style={{margin:"0 20px 14px",borderRadius:28,overflow:"hidden",border:`4px solid ${C.fg}`,background:"hsl(205,55%,82%)",position:"relative",minHeight:160}}>
-        {load&&<div style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center",zIndex:10}}><div style={{width:36,height:36,border:`4px solid ${C.fg}`,borderTopColor:C.primary,borderRadius:"50%",animation:"spin 1s linear infinite"}}/></div>}
+      <div style={{margin:"0 20px 14px",borderRadius:28,overflow:"hidden",border:`4px solid ${C.border}`,background:C.mapSea,position:"relative",minHeight:160}}>
+        {load&&<div style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center",zIndex:10}}><div style={{width:36,height:36,border:`4px solid ${C.border}`,borderTopColor:C.primary,borderRadius:"50%",animation:"spin 1s linear infinite"}}/></div>}
         <svg viewBox={VB} style={{width:"100%",display:"block"}}>
           <defs>
-            <pattern id="od" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1.1" fill="hsl(205,62%,68%)"/></pattern>
+            <pattern id="od" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1.1" fill={C.mapDot}/></pattern>
             <filter id="cg" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
           </defs>
           <rect x="0" y="0" width={W} height={H} fill="url(#od)"/>
-          {cs.filter(c=>!c.iso).map(c=><path key={c.id} d={c.d} fill="hsl(44,22%,80%)" stroke="hsl(240,8%,50%)" strokeWidth=".4" strokeLinejoin="round"/>)}
-          {FLIGHTS.map(([a,b],i)=>{const lit=act===a||act===b;return<path key={i} d={arc(a,b)} fill="none" stroke={lit?"hsl(330,81%,55%)":"hsl(330,60%,74%)"} strokeWidth={lit?2:1} strokeDasharray="5 4" opacity={lit?1:.4} style={{transition:"all .3s"}}/>;})}
+          {cs.filter(c=>!c.iso).map(c=><path key={c.id} d={c.d} fill={C.mapLand} stroke={C.mapStroke} strokeWidth=".4" strokeLinejoin="round"/>)}
+          {FLIGHTS.map(([a,b],i)=>{const lit=act===a||act===b;return<path key={i} d={arc(a,b)} fill="none" stroke={lit?"hsl(330,81%,65%)":"hsl(330,60%,74%)"} strokeWidth={lit?2:1} strokeDasharray="5 4" opacity={lit?1:.4} style={{transition:"all .3s"}}/>;})}
           {cs.filter(c=>c.iso).map(c=>{const d=VISITED_BASE[c.iso],ia=act===c.iso;return(
             <g key={c.iso} onMouseEnter={()=>setHov(c.iso)} onMouseLeave={()=>setHov(null)} onClick={()=>setSel(sel===c.iso?null:c.iso)} style={{cursor:"pointer"}} filter={ia?"url(#cg)":undefined}>
-              <path d={c.d} fill={ia?(d.isHome?"hsl(330,81%,50%)":"hsl(190,90%,34%)"):(d.isHome?"hsl(330,81%,68%)":"hsl(190,90%,55%)")} stroke={C.fg} strokeWidth={ia?2:1.2} strokeLinejoin="round" style={{transition:"fill .2s"}}/>
+              <path d={c.d} fill={ia?(d.isHome?"hsl(330,81%,50%)":"hsl(190,90%,34%)"):(d.isHome?"hsl(330,81%,68%)":"hsl(190,90%,55%)")} stroke={C.border} strokeWidth={ia?2:1.2} strokeLinejoin="round" style={{transition:"fill .2s"}}/>
             </g>
           );})}
           {Object.entries(VISITED_BASE).map(([iso,d])=>{const[px,py]=proj(...d.c),ia=act===iso;return(
@@ -338,7 +360,7 @@ function TravelMap({t}){
               <circle cx={px+1.5} cy={py+1.5} r={ia?8:5.5} fill="rgba(0,0,0,.2)"/>
               <circle cx={px} cy={py} r={ia?8:5.5} fill={d.isHome?"hsl(330,81%,55%)":"hsl(190,90%,36%)"} stroke="white" strokeWidth="2"/>
               <text x={px} y={py+4} textAnchor="middle" fontSize={ia?9:7} fill="white" fontWeight="bold">{d.isHome?"★":"✦"}</text>
-              {ia&&<><rect x={px-15} y={py-34} width={30} height={18} rx={4} fill="white" stroke={C.fg} strokeWidth="1.8"/><text x={px} y={py-20} textAnchor="middle" fontSize="12">{d.flag}</text></>}
+              {ia&&<><rect x={px-15} y={py-34} width={30} height={18} rx={4} fill="white" stroke={C.border} strokeWidth="1.8"/><text x={px} y={py-20} textAnchor="middle" fontSize="12">{d.flag}</text></>}
             </g>
           );})}
         </svg>
@@ -346,25 +368,25 @@ function TravelMap({t}){
       <div style={{padding:"0 28px 28px"}}>
         <div style={{minHeight:80,marginBottom:24}}>
           {ad?(
-            <div style={{borderRadius:16,padding:18,display:"flex",alignItems:"flex-start",gap:16,background:ad.isHome?"hsl(330,81%,96%)":"hsl(190,60%,95%)",border:`3px solid ${C.fg}`,boxShadow:`5px 5px 0 ${C.fg}`}}>
+            <div style={{borderRadius:16,padding:18,display:"flex",alignItems:"flex-start",gap:16,background:ad.isHome?C.muted:"hsl(190,60%,15%)",border:`3px solid ${C.border}`,boxShadow:`5px 5px 0 ${C.border}`}}>
               <span style={{fontSize:36,lineHeight:1,flexShrink:0}}>{ad.flag}</span>
               <div>
                 <div style={{display:"flex",alignItems:"center",gap:7,marginBottom:3,flexWrap:"wrap"}}>
-                  <span style={{fontFamily:"Shrikhand",fontSize:20}}>{ad.name}</span>
-                  {ad.isHome&&<span style={{background:C.primary,color:"white",fontSize:9,fontFamily:"'Bricolage Grotesque'",fontWeight:900,padding:"2px 7px",borderRadius:999,border:`1px solid ${C.fg}`}}>{t.mapHome.toUpperCase()}</span>}
+                  <span style={{fontFamily:"Shrikhand",fontSize:20,color:C.fg}}>{ad.name}</span>
+                  {ad.isHome&&<span style={{background:C.primary,color:"white",fontSize:9,fontFamily:"'Bricolage Grotesque'",fontWeight:900,padding:"2px 7px",borderRadius:999,border:`1px solid ${C.border}`}}>{t.mapHome.toUpperCase()}</span>}
                 </div>
-                <div style={{fontFamily:"'Bricolage Grotesque'",fontSize:14,color:"rgba(10,10,25,.75)",lineHeight:1.6}}>{ad.note}</div>
+                <div style={{fontFamily:"'Bricolage Grotesque'",fontSize:14,color:C.bodyText,lineHeight:1.6}}>{ad.note}</div>
               </div>
             </div>
           ):(
-            <div style={{borderRadius:14,border:`2px dashed rgba(10,10,25,.2)`,padding:14,display:"flex",alignItems:"center",gap:10,color:"rgba(10,10,25,.3)"}}>
+            <div style={{borderRadius:14,border:`2px dashed ${C.dashed}`,padding:14,display:"flex",alignItems:"center",gap:10,color:C.dimText}}>
               <span>📍</span><span style={{fontFamily:"'Bricolage Grotesque'",fontSize:13}}>{t.mapPrompt}</span>
             </div>
           )}
         </div>
         <div style={{display:"flex",gap:7,flexWrap:"wrap"}}>
           {Object.entries(VISITED_BASE).map(([code,d])=>{const s=sel===code;return(
-            <button key={code} onClick={()=>setSel(s?null:code)} style={{display:"flex",alignItems:"center",gap:5,padding:"5px 12px",borderRadius:999,border:`2px solid ${C.fg}`,fontFamily:"'Bricolage Grotesque'",fontWeight:700,fontSize:12,background:s?"hsl(240,10%,28%)":C.white,color:s?C.white:C.fg,boxShadow:s?"2px 2px 0 rgba(0,0,0,.3)":"none",cursor:"pointer",transition:"all .15s"}}>
+            <button key={code} onClick={()=>setSel(s?null:code)} style={{display:"flex",alignItems:"center",gap:5,padding:"5px 12px",borderRadius:999,border:`2px solid ${C.border}`,fontFamily:"'Bricolage Grotesque'",fontWeight:700,fontSize:12,background:s?"hsl(240,10%,28%)":C.cardBg,color:s?"#fff":C.fg,boxShadow:s?"2px 2px 0 rgba(0,0,0,.3)":"none",cursor:"pointer",transition:"all .15s"}}>
               {d.flag} {d.name}
             </button>
           );})}
@@ -414,49 +436,49 @@ const websites=[
   {name:"This Very Site",url:null,emoji:"🌏"},
 ];
 
-function Bionote({t}){
+function Bionote({t, C}){
   return(
     <div style={{display:"flex",flexDirection:"column",gap:32}}>
       {/* Hero card */}
       <Rev dir="scale">
-        <div style={{background:C.white,borderRadius:48,border:`4px solid ${C.fg}`,boxShadow:`12px 12px 0 ${C.fg}`,overflow:"hidden"}}>
+        <div style={{background:C.cardBg,borderRadius:48,border:`4px solid ${C.border}`,boxShadow:`12px 12px 0 ${C.border}`,overflow:"hidden",transition:"background .4s,border-color .4s"}}>
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))"}}>
-            <div style={{background:"linear-gradient(160deg,hsl(330,60%,94%) 0%,hsl(190,60%,92%) 100%)",borderRight:`4px solid ${C.fg}`,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:"48px 32px",gap:20,position:"relative"}}>
-              <div style={{width:160,height:160,borderRadius:32,border:`4px solid ${C.fg}`,boxShadow:`8px 8px 0 ${C.fg}`,overflow:"hidden",flexShrink:0}}>
+            <div style={{background:`linear-gradient(160deg,hsl(330,40%,${C===DARK?"14%":"94%"}) 0%,hsl(190,40%,${C===DARK?"14%":"92%"}) 100%)`,borderRight:`4px solid ${C.border}`,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:"48px 32px",gap:20,position:"relative"}}>
+              <div style={{width:160,height:160,borderRadius:32,border:`4px solid ${C.border}`,boxShadow:`8px 8px 0 ${C.border}`,overflow:"hidden",flexShrink:0}}>
                 <img src={georgePhoto} alt="George Ethan Go Sarmago" style={{width:"100%",height:"100%",objectFit:"cover",objectPosition:"center top"}}/>
               </div>
               <div style={{textAlign:"center"}}>
-                <div style={{fontFamily:"Shrikhand",fontSize:22,lineHeight:1.15}}>George Ethan</div>
+                <div style={{fontFamily:"Shrikhand",fontSize:22,lineHeight:1.15,color:C.fg}}>George Ethan</div>
                 <div style={{fontFamily:"Shrikhand",fontSize:22,lineHeight:1.15,color:C.primary}}>Go Sarmago</div>
-                <div style={{fontFamily:"'Bricolage Grotesque'",fontWeight:700,fontSize:11,color:"rgba(10,10,25,.45)",textTransform:"uppercase",letterSpacing:"0.12em",marginTop:8}}>Grade 11 · SHS-HJ</div>
+                <div style={{fontFamily:"'Bricolage Grotesque'",fontWeight:700,fontSize:11,color:C.subText,textTransform:"uppercase",letterSpacing:"0.12em",marginTop:8}}>Grade 11 · SHS-HJ</div>
               </div>
-              <div style={{position:"absolute",top:16,right:16,background:C.accent,border:`2px solid ${C.fg}`,borderRadius:999,padding:"4px 12px",fontFamily:"'Bricolage Grotesque'",fontWeight:900,fontSize:11,transform:"rotate(3deg)",boxShadow:`2px 2px 0 ${C.fg}`}}>he/him ✦</div>
+              <div style={{position:"absolute",top:16,right:16,background:C.accent,border:`2px solid ${C.border}`,borderRadius:999,padding:"4px 12px",fontFamily:"'Bricolage Grotesque'",fontWeight:900,fontSize:11,transform:"rotate(3deg)",boxShadow:`2px 2px 0 ${C.border}`,color:LIGHT.fg}}>he/him ✦</div>
             </div>
-            <div style={{padding:"44px 40px",display:"flex",flexDirection:"column",gap:28}}>
+            <div style={{padding:"44px 40px",display:"flex",flexDirection:"column",gap:28,background:C.cardBg}}>
               <div>
-                <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:6}}><div style={{width:3,height:20,background:C.primary,borderRadius:4}}/><span style={{fontFamily:"'Bricolage Grotesque'",fontWeight:800,fontSize:10,textTransform:"uppercase",letterSpacing:"0.12em",color:"rgba(10,10,25,.4)"}}>{t.schoolLabel}</span></div>
-                <div style={{fontFamily:"'Bricolage Grotesque'",fontWeight:800,fontSize:18,lineHeight:1.3}}>Sacred Heart School</div>
-                <div style={{fontFamily:"'Bricolage Grotesque'",fontWeight:600,fontSize:15,color:"rgba(10,10,25,.6)"}}>Hijas de Jesus</div>
+                <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:6}}><div style={{width:3,height:20,background:C.primary,borderRadius:4}}/><span style={{fontFamily:"'Bricolage Grotesque'",fontWeight:800,fontSize:10,textTransform:"uppercase",letterSpacing:"0.12em",color:C.subText}}>{t.schoolLabel}</span></div>
+                <div style={{fontFamily:"'Bricolage Grotesque'",fontWeight:800,fontSize:18,lineHeight:1.3,color:C.fg}}>Sacred Heart School</div>
+                <div style={{fontFamily:"'Bricolage Grotesque'",fontWeight:600,fontSize:15,color:C.subText}}>Hijas de Jesus</div>
               </div>
               <div>
-                <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:8}}><div style={{width:3,height:20,background:C.secondary,borderRadius:4}}/><span style={{fontFamily:"'Bricolage Grotesque'",fontWeight:800,fontSize:10,textTransform:"uppercase",letterSpacing:"0.12em",color:"rgba(10,10,25,.4)"}}>{t.repeatLabel}</span></div>
+                <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:8}}><div style={{width:3,height:20,background:C.secondary,borderRadius:4}}/><span style={{fontFamily:"'Bricolage Grotesque'",fontWeight:800,fontSize:10,textTransform:"uppercase",letterSpacing:"0.12em",color:C.subText}}>{t.repeatLabel}</span></div>
                 <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
                   {[["🎀","Sabrina Carpenter"],["✨","Taylor Swift"]].map(([em,name])=>(
-                    <span key={name} style={{display:"flex",alignItems:"center",gap:6,background:C.muted,border:`2px solid ${C.fg}`,borderRadius:999,padding:"6px 14px",fontFamily:"'Bricolage Grotesque'",fontWeight:700,fontSize:13,boxShadow:`2px 2px 0 ${C.fg}`}}><span style={{fontSize:16}}>{em}</span>{name}</span>
+                    <span key={name} style={{display:"flex",alignItems:"center",gap:6,background:C.muted,border:`2px solid ${C.border}`,borderRadius:999,padding:"6px 14px",fontFamily:"'Bricolage Grotesque'",fontWeight:700,fontSize:13,boxShadow:`2px 2px 0 ${C.border}`,color:C.fg}}><span style={{fontSize:16}}>{em}</span>{name}</span>
                   ))}
                 </div>
               </div>
               <div>
-                <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:8}}><div style={{width:3,height:20,background:C.accent,border:`1px solid ${C.fg}`,borderRadius:4}}/><span style={{fontFamily:"'Bricolage Grotesque'",fontWeight:800,fontSize:10,textTransform:"uppercase",letterSpacing:"0.12em",color:"rgba(10,10,25,.4)"}}>{t.intoLabel}</span></div>
+                <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:8}}><div style={{width:3,height:20,background:C.accent,border:`1px solid ${C.border}`,borderRadius:4}}/><span style={{fontFamily:"'Bricolage Grotesque'",fontWeight:800,fontSize:10,textTransform:"uppercase",letterSpacing:"0.12em",color:C.subText}}>{t.intoLabel}</span></div>
                 <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
                   {[["💻","Coding"],["🎨","Graphic Design"],["📐","Layout Design"],["✈️","Travel"],["🎵","Music"]].map(([em,label])=>(
-                    <span key={label} style={{display:"flex",alignItems:"center",gap:5,background:C.white,border:`2px solid ${C.fg}`,borderRadius:999,padding:"5px 12px",fontFamily:"'Bricolage Grotesque'",fontWeight:700,fontSize:12}}>{em} {label}</span>
+                    <span key={label} style={{display:"flex",alignItems:"center",gap:5,background:C.white,border:`2px solid ${C.border}`,borderRadius:999,padding:"5px 12px",fontFamily:"'Bricolage Grotesque'",fontWeight:700,fontSize:12,color:C.fg}}>{em} {label}</span>
                   ))}
                 </div>
               </div>
               <div style={{display:"flex",gap:10,flexWrap:"wrap",paddingTop:4}}>
-                <a href="mailto:gworgiegreat@gmail.com" style={{display:"flex",alignItems:"center",gap:7,background:C.primary,color:C.white,border:`2px solid ${C.fg}`,borderRadius:999,padding:"8px 18px",fontFamily:"'Bricolage Grotesque'",fontWeight:800,fontSize:13,boxShadow:`3px 3px 0 ${C.fg}`,textDecoration:"none"}}>✉ gworgiegreat@gmail.com</a>
-                <a href="https://instagram.com/gwor.gie" target="_blank" rel="noreferrer" style={{display:"flex",alignItems:"center",gap:7,background:C.white,color:C.fg,border:`2px solid ${C.fg}`,borderRadius:999,padding:"8px 18px",fontFamily:"'Bricolage Grotesque'",fontWeight:800,fontSize:13,boxShadow:`3px 3px 0 ${C.fg}`,textDecoration:"none"}}>📸 @gwor.gie</a>
+                <a href="mailto:gworgiegreat@gmail.com" style={{display:"flex",alignItems:"center",gap:7,background:C.primary,color:"white",border:`2px solid ${C.border}`,borderRadius:999,padding:"8px 18px",fontFamily:"'Bricolage Grotesque'",fontWeight:800,fontSize:13,boxShadow:`3px 3px 0 ${C.border}`,textDecoration:"none"}}>✉ gworgiegreat@gmail.com</a>
+                <a href="https://instagram.com/gwor.gie" target="_blank" rel="noreferrer" style={{display:"flex",alignItems:"center",gap:7,background:C.cardBg,color:C.fg,border:`2px solid ${C.border}`,borderRadius:999,padding:"8px 18px",fontFamily:"'Bricolage Grotesque'",fontWeight:800,fontSize:13,boxShadow:`3px 3px 0 ${C.border}`,textDecoration:"none"}}>📸 @gwor.gie</a>
               </div>
             </div>
           </div>
@@ -465,20 +487,20 @@ function Bionote({t}){
 
       {/* Now Playing */}
       <Rev dir="up" delay={0.05}>
-        <div style={{background:C.white,borderRadius:48,border:`4px solid ${C.fg}`,boxShadow:`10px 10px 0 ${C.fg}`,padding:"44px 44px"}}>
-          <div style={{display:"flex",alignItems:"center",gap:14,marginBottom:28}}><span style={{fontSize:32}}>🎵</span><span style={{fontFamily:"Shrikhand",fontSize:36}}>{t.musicTitle}</span></div>
+        <div style={{background:C.cardBg,borderRadius:48,border:`4px solid ${C.border}`,boxShadow:`10px 10px 0 ${C.border}`,padding:"44px 44px",transition:"background .4s,border-color .4s"}}>
+          <div style={{display:"flex",alignItems:"center",gap:14,marginBottom:28}}><span style={{fontSize:32}}>🎵</span><span style={{fontFamily:"Shrikhand",fontSize:36,color:C.fg}}>{t.musicTitle}</span></div>
           <div style={{display:"flex",flexDirection:"column",gap:16}}>
             {[
-              {title:"Manchild",artist:"Sabrina Carpenter",cover:sabrinaCover,audio:manchildAudio,color:"hsl(330,81%,96%)"},
-              {title:"Guilty as Sin?",artist:"Taylor Swift",cover:ttpdCover,audio:guiltyAudio,color:"hsl(190,60%,95%)"},
-            ].map(({title,artist,cover,audio,color})=>(
-              <div key={title} style={{display:"flex",alignItems:"center",gap:16,background:color,border:`3px solid ${C.fg}`,borderRadius:24,padding:"16px 20px",boxShadow:`4px 4px 0 ${C.fg}`}}>
-                <div style={{width:64,height:64,borderRadius:12,border:`2px solid ${C.fg}`,background:C.muted,flexShrink:0,overflow:"hidden"}}>
+              {title:"Manchild",artist:"Sabrina Carpenter",cover:sabrinaCover,audio:manchildAudio},
+              {title:"Guilty as Sin?",artist:"Taylor Swift",cover:ttpdCover,audio:guiltyAudio},
+            ].map(({title,artist,cover,audio})=>(
+              <div key={title} style={{display:"flex",alignItems:"center",gap:16,background:C.muted,border:`3px solid ${C.border}`,borderRadius:24,padding:"16px 20px",boxShadow:`4px 4px 0 ${C.border}`}}>
+                <div style={{width:64,height:64,borderRadius:12,border:`2px solid ${C.border}`,background:C.muted,flexShrink:0,overflow:"hidden"}}>
                   <img src={cover} alt={title} style={{width:"100%",height:"100%",objectFit:"cover"}}/>
                 </div>
                 <div style={{flex:1,minWidth:0}}>
-                  <div style={{fontFamily:"Shrikhand",fontSize:18,lineHeight:1.2}}>{title}</div>
-                  <div style={{fontFamily:"'Bricolage Grotesque'",fontWeight:700,fontSize:12,color:"rgba(10,10,25,.45)",marginBottom:10}}>{artist}</div>
+                  <div style={{fontFamily:"Shrikhand",fontSize:18,lineHeight:1.2,color:C.fg}}>{title}</div>
+                  <div style={{fontFamily:"'Bricolage Grotesque'",fontWeight:700,fontSize:12,color:C.subText,marginBottom:10}}>{artist}</div>
                   <audio controls src={audio} style={{width:"100%",height:32,accentColor:C.primary}}/>
                 </div>
               </div>
@@ -489,31 +511,31 @@ function Bionote({t}){
 
       {/* Bionote paragraphs */}
       <Rev dir="up" delay={0.05}>
-        <div style={{background:C.white,borderRadius:48,border:`4px solid ${C.fg}`,boxShadow:`12px 12px 0 ${C.fg}`,padding:"44px 44px"}}>
-          <div style={{display:"flex",alignItems:"center",gap:14,marginBottom:8}}><span style={{fontSize:32}}>📄</span><span style={{fontFamily:"Shrikhand",fontSize:36}}>{t.bioTitle}</span></div>
-          <div style={{fontFamily:"'Bricolage Grotesque'",fontSize:12,color:"rgba(10,10,25,.4)",marginBottom:36,paddingLeft:2}}>{t.bioByline}</div>
+        <div style={{background:C.cardBg,borderRadius:48,border:`4px solid ${C.border}`,boxShadow:`12px 12px 0 ${C.border}`,padding:"44px 44px",transition:"background .4s,border-color .4s"}}>
+          <div style={{display:"flex",alignItems:"center",gap:14,marginBottom:8}}><span style={{fontSize:32}}>📄</span><span style={{fontFamily:"Shrikhand",fontSize:36,color:C.fg}}>{t.bioTitle}</span></div>
+          <div style={{fontFamily:"'Bricolage Grotesque'",fontSize:12,color:C.subText,marginBottom:36,paddingLeft:2}}>{t.bioByline}</div>
           <div style={{display:"flex",flexDirection:"column",gap:24}}>
             {t.bionote.map((para,i)=>(
-              <p key={i} style={{fontFamily:"'Bricolage Grotesque'",fontSize:"clamp(14px,1.6vw,16px)",lineHeight:1.85,color:"rgba(10,10,25,.76)",margin:0}}>{para}</p>
+              <p key={i} style={{fontFamily:"'Bricolage Grotesque'",fontSize:"clamp(14px,1.6vw,16px)",lineHeight:1.85,color:C.bodyText,margin:0}}>{para}</p>
             ))}
           </div>
-          <div style={{marginTop:44,paddingTop:24,borderTop:`3px dashed ${C.muted}`,display:"flex",justifyContent:"flex-end"}}>
-            <div style={{background:C.accent,padding:"11px 26px",borderRadius:999,border:`2px solid ${C.fg}`,fontFamily:"Shrikhand",fontSize:19,transform:"rotate(2deg)",boxShadow:`3px 3px 0 ${C.fg}`}}> George Ethan Go Sarmago</div>
+          <div style={{marginTop:44,paddingTop:24,borderTop:`3px dashed ${C.dashed}`,display:"flex",justifyContent:"flex-end"}}>
+            <div style={{background:C.accent,padding:"11px 26px",borderRadius:999,border:`2px solid ${C.border}`,fontFamily:"Shrikhand",fontSize:19,transform:"rotate(2deg)",boxShadow:`3px 3px 0 ${C.border}`,color:LIGHT.fg}}> George Ethan Go Sarmago</div>
           </div>
         </div>
       </Rev>
 
       {/* Websites */}
       <Rev dir="up" delay={0.1}>
-        <div style={{background:C.white,borderRadius:48,border:`4px solid ${C.fg}`,boxShadow:`10px 10px 0 ${C.fg}`,padding:"44px 44px"}}>
-          <div style={{display:"flex",alignItems:"center",gap:14,marginBottom:28}}><span style={{fontSize:32}}>💻</span><span style={{fontFamily:"Shrikhand",fontSize:36}}>{t.websitesTitle}</span></div>
+        <div style={{background:C.cardBg,borderRadius:48,border:`4px solid ${C.border}`,boxShadow:`10px 10px 0 ${C.border}`,padding:"44px 44px",transition:"background .4s,border-color .4s"}}>
+          <div style={{display:"flex",alignItems:"center",gap:14,marginBottom:28}}><span style={{fontSize:32}}>💻</span><span style={{fontFamily:"Shrikhand",fontSize:36,color:C.fg}}>{t.websitesTitle}</span></div>
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:16}}>
             {websites.map(({name,url,emoji},i)=>(
               <a key={name} href={url??undefined} target={url?"_blank":undefined} rel="noreferrer"
-                style={{display:"flex",flexDirection:"column",gap:12,background:C.muted,borderRadius:24,border:`2px solid ${C.fg}`,padding:24,boxShadow:`4px 4px 0 ${C.fg}`,textDecoration:"none",color:C.fg,cursor:url?"pointer":"default"}}>
+                style={{display:"flex",flexDirection:"column",gap:12,background:C.muted,borderRadius:24,border:`2px solid ${C.border}`,padding:24,boxShadow:`4px 4px 0 ${C.border}`,textDecoration:"none",color:C.fg,cursor:url?"pointer":"default"}}>
                 <span style={{fontSize:36}}>{emoji}</span>
                 <span style={{fontFamily:"'Bricolage Grotesque'",fontWeight:900,fontSize:15,lineHeight:1.3}}>{name}</span>
-                <span style={{fontFamily:"'Bricolage Grotesque'",fontSize:13,color:"rgba(10,10,25,.55)",lineHeight:1.65,flex:1}}>{t.websiteDescs[i]}</span>
+                <span style={{fontFamily:"'Bricolage Grotesque'",fontSize:13,color:C.subText,lineHeight:1.65,flex:1}}>{t.websiteDescs[i]}</span>
                 {url&&<span style={{fontFamily:"'Bricolage Grotesque'",fontWeight:700,fontSize:11,color:C.secondary,textTransform:"uppercase",letterSpacing:"0.08em"}}>{t.websiteVisit}</span>}
               </a>
             ))}
@@ -523,11 +545,11 @@ function Bionote({t}){
 
       {/* Connect */}
       <Rev dir="up" delay={0.18}>
-        <div style={{background:C.secondary,borderRadius:48,border:`4px solid ${C.fg}`,boxShadow:`10px 10px 0 ${C.fg}`,padding:"52px 44px",color:C.white,textAlign:"center"}}>
+        <div style={{background:C.secondary,borderRadius:48,border:`4px solid ${C.border}`,boxShadow:`10px 10px 0 ${C.border}`,padding:"52px 44px",color:"white",textAlign:"center"}}>
           <div style={{fontFamily:"Shrikhand",fontSize:"clamp(36px,6vw,64px)",lineHeight:1.1,marginBottom:28}}>{t.connectTitle}</div>
           <div style={{display:"flex",justifyContent:"center",gap:12,flexWrap:"wrap"}}>
-            <a href="mailto:gworgiegreat@gmail.com" style={{display:"flex",alignItems:"center",gap:8,background:C.white,color:C.fg,border:`2px solid ${C.white}`,borderRadius:999,padding:"12px 24px",fontFamily:"'Bricolage Grotesque'",fontWeight:900,fontSize:15,boxShadow:`4px 4px 0 rgba(0,0,0,.25)`,textDecoration:"none"}}>{t.emailBtn}</a>
-            <a href="https://instagram.com/gwor.gie" target="_blank" rel="noreferrer" style={{display:"flex",alignItems:"center",gap:7,background:"rgba(255,255,255,.12)",color:C.white,border:"2px solid rgba(255,255,255,.4)",borderRadius:999,padding:"12px 24px",fontFamily:"'Bricolage Grotesque'",fontWeight:900,fontSize:15,textDecoration:"none"}}>📸 @gwor.gie</a>
+            <a href="mailto:gworgiegreat@gmail.com" style={{display:"flex",alignItems:"center",gap:8,background:"white",color:LIGHT.fg,border:"2px solid white",borderRadius:999,padding:"12px 24px",fontFamily:"'Bricolage Grotesque'",fontWeight:900,fontSize:15,boxShadow:`4px 4px 0 rgba(0,0,0,.25)`,textDecoration:"none"}}>{t.emailBtn}</a>
+            <a href="https://instagram.com/gwor.gie" target="_blank" rel="noreferrer" style={{display:"flex",alignItems:"center",gap:7,background:"rgba(255,255,255,.12)",color:"white",border:"2px solid rgba(255,255,255,.4)",borderRadius:999,padding:"12px 24px",fontFamily:"'Bricolage Grotesque'",fontWeight:900,fontSize:15,textDecoration:"none"}}>📸 @gwor.gie</a>
           </div>
         </div>
       </Rev>
@@ -536,19 +558,6 @@ function Bionote({t}){
 }
 
 // ── Gallery ───────────────────────────────────────────────────────────────────
-// Just drop files into the matching folder under src/assets/gallery/
-// and they will show up automatically — no code changes needed.
-//
-// Folder structure:
-//   src/assets/gallery/Philippines Album/
-//   src/assets/gallery/UAE Album/
-//   src/assets/gallery/Turkiye Album/
-//   src/assets/gallery/Hong Kong Album/
-//   src/assets/gallery/Thailand Album/
-//   src/assets/gallery/Japan Album/
-//   src/assets/gallery/Singapore Album/
-//   src/assets/gallery/Australia Album/
-
 const globModules = {
   ph:  import.meta.glob("../assets/gallery/Philippines Album/*", {eager:true}),
   ae:  import.meta.glob("../assets/gallery/UAE Album/*",         {eager:true}),
@@ -574,11 +583,11 @@ const GALLERY_SECTIONS = [
 
 function isVideo(src){ return /\.(mp4|webm|mov|ogg)$/i.test(src); }
 
-function MediaThumb({src, onClick}){
+function MediaThumb({src, onClick, C}){
   const vid = isVideo(src);
   return(
     <div onClick={onClick}
-      style={{borderRadius:12,border:`3px solid ${C.fg}`,overflow:"hidden",aspectRatio:"1/1",cursor:"pointer",boxShadow:`3px 3px 0 ${C.fg}`,background:C.muted,transition:"transform .15s",position:"relative"}}
+      style={{borderRadius:12,border:`3px solid ${C.border}`,overflow:"hidden",aspectRatio:"1/1",cursor:"pointer",boxShadow:`3px 3px 0 ${C.border}`,background:C.muted,transition:"transform .15s",position:"relative"}}
       onMouseEnter={e=>e.currentTarget.style.transform="scale(1.03)"}
       onMouseLeave={e=>e.currentTarget.style.transform="none"}>
       {vid?(
@@ -586,7 +595,7 @@ function MediaThumb({src, onClick}){
           <video src={src} muted playsInline preload="metadata"
             style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}}/>
           <div style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center",background:"rgba(0,0,0,.25)"}}>
-            <div style={{width:36,height:36,borderRadius:"50%",background:"rgba(255,255,255,.9)",border:`2px solid ${C.fg}`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:14,paddingLeft:3}}>▶</div>
+            <div style={{width:36,height:36,borderRadius:"50%",background:"rgba(255,255,255,.9)",border:`2px solid ${C.border}`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:14,paddingLeft:3}}>▶</div>
           </div>
         </>
       ):(
@@ -596,29 +605,28 @@ function MediaThumb({src, onClick}){
   );
 }
 
-function GallerySection({section, onOpen}){
+function GallerySection({section, onOpen, C}){
   const items = section.imgs;
   const isEmpty = items.length === 0;
-  const count = items.length;
   const photoCount = items.filter(s=>!isVideo(s)).length;
   const videoCount = items.filter(s=>isVideo(s)).length;
   const countLabel = isEmpty ? "coming soon"
     : [photoCount&&`${photoCount} photo${photoCount>1?"s":""}`, videoCount&&`${videoCount} video${videoCount>1?"s":""}`].filter(Boolean).join(" · ");
 
   return(
-    <div style={{background:C.white,borderRadius:36,border:`4px solid ${C.fg}`,boxShadow:`8px 8px 0 ${C.fg}`,overflow:"hidden"}}>
+    <div style={{background:C.cardBg,borderRadius:36,border:`4px solid ${C.border}`,boxShadow:`8px 8px 0 ${C.border}`,overflow:"hidden",transition:"background .4s,border-color .4s"}}>
       <div style={{padding:"24px 28px 16px",display:"flex",alignItems:"center",gap:12,borderBottom:`3px solid ${C.muted}`}}>
         <span style={{fontSize:28}}>{section.flag}</span>
         <div>
-          <div style={{fontFamily:"Shrikhand",fontSize:22}}>{section.country}</div>
+          <div style={{fontFamily:"Shrikhand",fontSize:22,color:C.fg}}>{section.country}</div>
           {section.note&&(
-            <div style={{fontFamily:"'Bricolage Grotesque'",fontSize:12,color:"rgba(10,10,25,.45)",marginTop:2,fontStyle:"italic"}}>📷 {section.note}</div>
+            <div style={{fontFamily:"'Bricolage Grotesque'",fontSize:12,color:C.subText,marginTop:2,fontStyle:"italic"}}>📷 {section.note}</div>
           )}
-          <div style={{fontFamily:"'Bricolage Grotesque'",fontSize:12,color:"rgba(10,10,25,.4)",marginTop:2}}>{countLabel}</div>
+          <div style={{fontFamily:"'Bricolage Grotesque'",fontSize:12,color:C.subText,marginTop:2}}>{countLabel}</div>
         </div>
       </div>
       {isEmpty?(
-        <div style={{padding:"28px 24px",display:"flex",alignItems:"center",gap:12,color:"rgba(10,10,25,.25)"}}>
+        <div style={{padding:"28px 24px",display:"flex",alignItems:"center",gap:12,color:C.dimText}}>
           <span style={{fontSize:32}}>🖼️</span>
           <span style={{fontFamily:"'Bricolage Grotesque'",fontWeight:700,fontSize:13}}>
             {section.note ? "Check back when I dig out the polaroids!" : "Assets coming soon"}
@@ -627,7 +635,7 @@ function GallerySection({section, onOpen}){
       ):(
         <div style={{padding:"16px 24px 24px",display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(160px,1fr))",gap:10}}>
           {items.map((src,i)=>(
-            <MediaThumb key={i} src={src} onClick={()=>onOpen(items,i)}/>
+            <MediaThumb key={i} src={src} onClick={()=>onOpen(items,i)} C={C}/>
           ))}
         </div>
       )}
@@ -635,8 +643,8 @@ function GallerySection({section, onOpen}){
   );
 }
 
-function Gallery({t}){
-  const[lightbox,setLightbox]=useState(null); // {imgs, idx}
+function Gallery({t, C}){
+  const[lightbox,setLightbox]=useState(null);
   const openLightbox=(imgs,idx)=>setLightbox({imgs,idx});
   const closeLightbox=()=>setLightbox(null);
   const prev=()=>setLightbox(l=>({...l,idx:l.idx-1}));
@@ -645,23 +653,20 @@ function Gallery({t}){
   return(
     <div style={{display:"flex",flexDirection:"column",gap:20}}>
       {/* Header card */}
-      <div style={{background:C.white,borderRadius:48,border:`4px solid ${C.fg}`,boxShadow:`12px 12px 0 ${C.fg}`,padding:"32px 36px"}}>
-        <div style={{display:"flex",alignItems:"center",gap:14,marginBottom:8}}>
+      <div style={{background:C.cardBg,borderRadius:48,border:`4px solid ${C.border}`,boxShadow:`12px 12px 0 ${C.border}`,padding:"32px 36px",transition:"background .4s,border-color .4s"}}>
+        <div style={{display:"flex",alignItems:"center",gap:14}}>
           <span style={{fontSize:36}}>📸</span>
           <div>
-            <div style={{fontFamily:"Shrikhand",fontSize:32}}>{t.galleryTitle}</div>
-            <div style={{fontFamily:"'Bricolage Grotesque'",fontSize:13,color:"rgba(10,10,25,.45)",marginTop:4}}>{t.gallerySubtitle}</div>
+            <div style={{fontFamily:"Shrikhand",fontSize:32,color:C.fg}}>{t.galleryTitle}</div>
+            <div style={{fontFamily:"'Bricolage Grotesque'",fontSize:13,color:C.subText,marginTop:4}}>{t.gallerySubtitle}</div>
           </div>
         </div>
-        <p style={{fontFamily:"'Alex Brush'",fontSize:26,color:C.primary,margin:"12px 0 0",lineHeight:1.2}}>
-          "{t.galleryConcerts}"
-        </p>
       </div>
 
       {/* Country sections */}
       {GALLERY_SECTIONS.map((section)=>(
         <Rev key={section.country} dir="up">
-          <GallerySection section={section} onOpen={openLightbox}/>
+          <GallerySection section={section} onOpen={openLightbox} C={C}/>
         </Rev>
       ))}
 
@@ -671,14 +676,14 @@ function Gallery({t}){
           <div style={{position:"relative",maxWidth:900,width:"100%"}} onClick={e=>e.stopPropagation()}>
             {isVideo(lightbox.imgs[lightbox.idx])?(
               <video src={lightbox.imgs[lightbox.idx]} controls autoPlay
-                style={{width:"100%",maxHeight:"85vh",borderRadius:20,border:`4px solid ${C.fg}`,display:"block",background:"#000"}}/>
+                style={{width:"100%",maxHeight:"85vh",borderRadius:20,border:`4px solid ${C.border}`,display:"block",background:"#000"}}/>
             ):(
               <img src={lightbox.imgs[lightbox.idx]} alt=""
-                style={{width:"100%",maxHeight:"85vh",objectFit:"contain",borderRadius:20,border:`4px solid ${C.fg}`,display:"block"}}/>
+                style={{width:"100%",maxHeight:"85vh",objectFit:"contain",borderRadius:20,border:`4px solid ${C.border}`,display:"block"}}/>
             )}
-            <div onClick={closeLightbox} style={{position:"absolute",top:-16,right:-16,background:C.accent,border:`3px solid ${C.fg}`,borderRadius:999,width:36,height:36,display:"flex",alignItems:"center",justifyContent:"center",fontWeight:900,fontSize:18,cursor:"pointer"}}>×</div>
-            {lightbox.idx>0&&<button onClick={prev} style={{position:"absolute",left:-20,top:"50%",transform:"translateY(-50%)",background:C.white,border:`3px solid ${C.fg}`,borderRadius:999,width:44,height:44,fontWeight:900,fontSize:20,cursor:"pointer"}}>‹</button>}
-            {lightbox.idx<lightbox.imgs.length-1&&<button onClick={next} style={{position:"absolute",right:-20,top:"50%",transform:"translateY(-50%)",background:C.white,border:`3px solid ${C.fg}`,borderRadius:999,width:44,height:44,fontWeight:900,fontSize:20,cursor:"pointer"}}>›</button>}
+            <div onClick={closeLightbox} style={{position:"absolute",top:-16,right:-16,background:C.accent,border:`3px solid ${C.border}`,borderRadius:999,width:36,height:36,display:"flex",alignItems:"center",justifyContent:"center",fontWeight:900,fontSize:18,cursor:"pointer",color:LIGHT.fg}}>×</div>
+            {lightbox.idx>0&&<button onClick={prev} style={{position:"absolute",left:-20,top:"50%",transform:"translateY(-50%)",background:C.cardBg,color:C.fg,border:`3px solid ${C.border}`,borderRadius:999,width:44,height:44,fontWeight:900,fontSize:20,cursor:"pointer"}}>‹</button>}
+            {lightbox.idx<lightbox.imgs.length-1&&<button onClick={next} style={{position:"absolute",right:-20,top:"50%",transform:"translateY(-50%)",background:C.cardBg,color:C.fg,border:`3px solid ${C.border}`,borderRadius:999,width:44,height:44,fontWeight:900,fontSize:20,cursor:"pointer"}}>›</button>}
             <div style={{textAlign:"center",marginTop:12,fontFamily:"'Bricolage Grotesque'",fontWeight:700,fontSize:13,color:"rgba(255,255,255,.6)"}}>{lightbox.idx+1} / {lightbox.imgs.length}</div>
           </div>
         </div>
@@ -695,7 +700,6 @@ export default function App(){
   const[dark,setDark]=useState(false);
 
   const C = dark ? DARK : LIGHT;
-  const grad = C.grad;
 
   const handleLangSelect=(l)=>{setLang(l);setEssayLang(l==="fil"?"fil":"en");};
 
@@ -705,12 +709,12 @@ export default function App(){
   const TABS=[
     {id:"story",label:t.tabStory,bg:C.primary},
     {id:"essay",label:t.tabEssay,bg:C.secondary},
-    {id:"about",label:t.tabAbout,bg:C.accent,fgOverride:C.fg},
+    {id:"about",label:t.tabAbout,bg:C.accent,fgOverride:LIGHT.fg},
     {id:"gallery",label:t.tabGallery,bg:"hsl(280,70%,60%)"},
   ];
 
   return(
-    <div style={{minHeight:"100vh",background:grad,fontFamily:"'Bricolage Grotesque',sans-serif",color:C.fg,overflowX:"hidden",transition:"all .4s ease"}}>
+    <div style={{minHeight:"100vh",background:C.grad,fontFamily:"'Bricolage Grotesque',sans-serif",color:C.fg,overflowX:"hidden",transition:"background .4s,color .4s"}}>
       <style>{`
         @keyframes spin{to{transform:rotate(360deg)}}
         @keyframes rock{0%,100%{transform:rotate(0)}25%{transform:rotate(-1.5deg)}75%{transform:rotate(1.5deg)}}
@@ -719,34 +723,23 @@ export default function App(){
         a:hover{opacity:.88} .scatter-photo{transition:opacity .4s ease;}
       `}</style>
 
-      {/* Dark Mode Toggle */}
-      <button 
-        onClick={() => setDark(!dark)} 
-        style={{
-          position:"fixed",
-          top:24,
-          right:24,
-          zIndex:100,
-          background:C.white,
-          border:`3px solid ${C.fg}`,
-          borderRadius:999,
-          padding:"10px 16px",
-          boxShadow:`4px 4px 0 ${C.fg}`,
-          fontWeight:900,
-          fontSize:14,
-          display:"flex",
-          alignItems:"center",
-          gap:8,
-          transition:"all .2s",
-          cursor:"pointer"
-        }}
-        onMouseEnter={e => e.currentTarget.style.transform = "translateY(-2px)"}
-        onMouseLeave={e => e.currentTarget.style.transform = "none"}
-      >
-        {dark ? "☀️ Light" : "🌙 Dark"}
-      </button>
+      <div style={{position:"fixed",inset:0,pointerEvents:"none",opacity:dark?.06:.13,backgroundImage:"radial-gradient(circle,rgba(128,128,200,.6) 1px,transparent 1px)",backgroundSize:"28px 28px",zIndex:0}}/>
 
-      <div style={{position:"fixed",inset:0,pointerEvents:"none",opacity:dark?.05:.13,backgroundImage:"radial-gradient(circle,rgba(10,10,25,.55) 1px,transparent 1px)",backgroundSize:"28px 28px",zIndex:0}}/>
+      {/* ── Dark mode toggle ── */}
+      <button onClick={()=>setDark(d=>!d)} style={{
+        position:"fixed",top:20,right:20,zIndex:200,
+        background:C.cardBg,color:C.fg,border:`3px solid ${C.border}`,
+        borderRadius:999,padding:"9px 18px",
+        fontFamily:"'Bricolage Grotesque'",fontWeight:900,fontSize:14,
+        boxShadow:`4px 4px 0 ${C.border}`,
+        display:"flex",alignItems:"center",gap:8,
+        transition:"all .2s",
+      }}
+        onMouseEnter={e=>e.currentTarget.style.transform="translateY(-2px)"}
+        onMouseLeave={e=>e.currentTarget.style.transform="none"}
+      >
+        {dark?"☀️ Light":"🌙 Dark"}
+      </button>
 
       {/* Scattered photos */}
       <div style={{position:"absolute",inset:0,pointerEvents:"none",zIndex:0,overflow:"hidden"}}>
@@ -756,7 +749,7 @@ export default function App(){
             ...(p.top?{top:p.top}:{}), ...(p.bottom?{bottom:p.bottom}:{}),
             ...(p.left?{left:p.left}:{}), ...(p.right?{right:p.right}:{}),
             width:p.w, transform:`rotate(${p.rotate}deg)`,
-            borderRadius:12, border:`3px solid ${C.fg}`,
+            borderRadius:12, border:`3px solid ${C.border}`,
             boxShadow:`6px 6px 0 rgba(0,0,0,0.18)`,
             overflow:"hidden", aspectRatio:"3/4", background:C.muted,
           }}>
@@ -767,20 +760,23 @@ export default function App(){
 
       {/* Header */}
       <header style={{position:"relative",padding:"56px 20px 28px",display:"flex",flexDirection:"column",alignItems:"center",zIndex:1}}>
-        <div style={{maxWidth:780,width:"100%",background:C.white,border:`4px solid ${C.fg}`,borderRadius:32,boxShadow:`12px 12px 0 ${C.fg}`,padding:"clamp(36px,5vw,64px) clamp(24px,5vw,52px)",display:"flex",flexDirection:"column",alignItems:"center",textAlign:"center",gap:24,animation:"fadeDown .7s cubic-bezier(.22,1,.36,1) both"}}>
-          <div style={{background:C.accent,padding:"7px 22px",borderRadius:999,border:`2px solid ${C.fg}`,fontWeight:900,fontSize:16,boxShadow:`4px 4px 0 ${C.fg}`,transform:"rotate(-2deg)",animation:"fadeDown .6s .2s both"}}>{t.badge}</div>
-          <div style={{fontFamily:"Shrikhand",fontSize:"clamp(52px,11vw,108px)",color:C.primary,lineHeight:.9,textShadow:`4px 4px 0 ${C.fg}`,fontStyle:"italic",animation:"fadeDown .7s .35s both"}}>{t.headline1}<br/>{t.headline2}</div>
-          <div style={{fontWeight:900,fontSize:"clamp(15px,2.5vw,22px)",color:"rgba(10,10,25,.7)",animation:"fadeDown .6s .5s both"}}>{t.subheadline}</div>
+        <div style={{maxWidth:780,width:"100%",background:C.cardBg,border:`4px solid ${C.border}`,borderRadius:32,boxShadow:`12px 12px 0 ${C.border}`,padding:"clamp(36px,5vw,64px) clamp(24px,5vw,52px)",display:"flex",flexDirection:"column",alignItems:"center",textAlign:"center",gap:24,animation:"fadeDown .7s cubic-bezier(.22,1,.36,1) both",transition:"background .4s,border-color .4s"}}>
+          <div style={{background:C.accent,padding:"7px 22px",borderRadius:999,border:`2px solid ${C.border}`,fontWeight:900,fontSize:16,boxShadow:`4px 4px 0 ${C.border}`,transform:"rotate(-2deg)",animation:"fadeDown .6s .2s both",color:LIGHT.fg}}>{t.badge}</div>
+          <div style={{fontFamily:"Shrikhand",fontSize:"clamp(52px,11vw,108px)",color:C.primary,lineHeight:.9,textShadow:`4px 4px 0 ${C.border}`,fontStyle:"italic",animation:"fadeDown .7s .35s both"}}>{t.headline1}<br/>{t.headline2}</div>
+          <div style={{fontWeight:900,fontSize:"clamp(15px,2.5vw,22px)",color:C.subText,animation:"fadeDown .6s .5s both"}}>{t.subheadline}</div>
         </div>
 
         <div style={{marginTop:44,display:"flex",alignItems:"center",gap:12,flexWrap:"wrap",justifyContent:"center",animation:"fadeDown .5s .65s both"}}>
-          <div style={{display:"flex",background:C.white,border:`4px solid ${C.fg}`,borderRadius:999,padding:7,boxShadow:`6px 6px 0 ${C.fg}`,position:"sticky",top:16,zIndex:50,gap:4}}>
+          <div style={{display:"flex",background:C.cardBg,border:`4px solid ${C.border}`,borderRadius:999,padding:7,boxShadow:`6px 6px 0 ${C.border}`,position:"sticky",top:16,zIndex:50,gap:4,transition:"background .4s,border-color .4s"}}>
             {TABS.map(({id,label,bg,fgOverride})=>(
-              <button key={id} onClick={()=>setTab(id)} style={{padding:"10px 20px",borderRadius:999,fontWeight:900,fontSize:15,transition:"all .2s",background:tab===id?bg:"transparent",color:tab===id?(fgOverride??C.white):C.fg,boxShadow:tab===id?`2px 2px 0 ${C.fg}`:"none"}}>{label}</button>
+              <button key={id} onClick={()=>setTab(id)} style={{padding:"10px 20px",borderRadius:999,fontWeight:900,fontSize:15,transition:"all .2s",background:tab===id?bg:"transparent",color:tab===id?(fgOverride??"#fff"):C.fg,boxShadow:tab===id?`2px 2px 0 ${C.border}`:"none"}}>{label}</button>
             ))}
           </div>
           {/* Language switcher - goes back to splash */}
-          <button onClick={()=>setLang(null)} style={{display:"flex",alignItems:"center",gap:7,padding:"10px 18px",borderRadius:999,border:`3px solid ${C.fg}`,background:C.white,fontWeight:900,fontSize:13,boxShadow:`4px 4px 0 ${C.fg}`,position:"sticky",top:16,zIndex:50,transition:"all .15s"}}>
+          <button onClick={()=>setLang(null)} style={{display:"flex",alignItems:"center",gap:7,padding:"10px 18px",borderRadius:999,border:`3px solid ${C.border}`,background:C.cardBg,color:C.fg,fontWeight:900,fontSize:13,boxShadow:`4px 4px 0 ${C.border}`,position:"sticky",top:16,zIndex:50,transition:"all .15s"}}
+            onMouseEnter={e=>e.currentTarget.style.transform="translateY(-2px)"}
+            onMouseLeave={e=>e.currentTarget.style.transform="none"}
+          >
             {t.switchLang}
           </button>
         </div>
@@ -792,38 +788,38 @@ export default function App(){
         {tab==="story"&&(
           <div style={{display:"flex",flexDirection:"column",gap:64,marginTop:36}}>
             <Rev dir="scale">
-              <div style={{background:C.white,padding:"clamp(28px,5vw,52px)",borderRadius:44,border:`4px solid ${C.fg}`,boxShadow:`10px 10px 0 ${C.fg}`,textAlign:"center",position:"relative",overflow:"hidden"}}>
-                <div style={{position:"absolute",top:0,right:20,fontSize:80,color:`${C.primary}18`,fontFamily:"Shrikhand",lineHeight:1}}>❝</div>
+              <div style={{background:C.cardBg,padding:"clamp(28px,5vw,52px)",borderRadius:44,border:`4px solid ${C.border}`,boxShadow:`10px 10px 0 ${C.border}`,textAlign:"center",position:"relative",overflow:"hidden",transition:"background .4s,border-color .4s"}}>
+                <div style={{position:"absolute",top:0,right:20,fontSize:80,color:`${C.primary}1a`,fontFamily:"Shrikhand",lineHeight:1}}>❝</div>
                 <div style={{fontFamily:"'Alex Brush'",fontSize:"clamp(20px,4vw,38px)",color:C.primary,lineHeight:1.35,marginBottom:18,position:"relative",zIndex:1}}>{t.quoteHero}</div>
-                <div style={{fontSize:"clamp(14px,2vw,17px)",lineHeight:1.8,maxWidth:560,margin:"0 auto",color:"rgba(10,10,25,.7)"}}>{t.introBody}</div>
+                <div style={{fontSize:"clamp(14px,2vw,17px)",lineHeight:1.8,maxWidth:560,margin:"0 auto",color:C.bodyText}}>{t.introBody}</div>
               </div>
             </Rev>
-            <Rev dir="up"><TravelMap t={t}/></Rev>
+            <Rev dir="up"><TravelMap t={t} C={C}/></Rev>
             <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:24}}>
               <Rev dir="left">
-                <div style={{background:C.white,padding:32,borderRadius:32,border:`4px solid ${C.fg}`,boxShadow:`12px 12px 0 ${C.secondary}`,height:"100%"}}>
-                  <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:14}}><span style={{fontSize:24}}>🌐</span><span style={{fontFamily:"Shrikhand",fontSize:22}}>{t.card1Title}</span></div>
-                  <p style={{fontSize:15,lineHeight:1.78,color:"rgba(10,10,25,.78)"}}>{t.card1Body}</p>
+                <div style={{background:C.cardBg,padding:32,borderRadius:32,border:`4px solid ${C.border}`,boxShadow:`12px 12px 0 ${C.secondary}`,height:"100%",transition:"background .4s,border-color .4s"}}>
+                  <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:14}}><span style={{fontSize:24}}>🌐</span><span style={{fontFamily:"Shrikhand",fontSize:22,color:C.fg}}>{t.card1Title}</span></div>
+                  <p style={{fontSize:15,lineHeight:1.78,color:C.bodyText}}>{t.card1Body}</p>
                 </div>
               </Rev>
               <Rev dir="right" delay={.15}>
-                <div style={{background:C.white,padding:32,borderRadius:32,border:`4px solid ${C.fg}`,boxShadow:`12px 12px 0 ${C.primary}`,height:"100%"}}>
-                  <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:14}}><span style={{fontSize:24}}>📍</span><span style={{fontFamily:"Shrikhand",fontSize:22}}>{t.card2Title}</span></div>
-                  <p style={{fontSize:15,lineHeight:1.78,color:"rgba(10,10,25,.78)"}}>{t.card2Body}</p>
+                <div style={{background:C.cardBg,padding:32,borderRadius:32,border:`4px solid ${C.border}`,boxShadow:`12px 12px 0 ${C.primary}`,height:"100%",transition:"background .4s,border-color .4s"}}>
+                  <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:14}}><span style={{fontSize:24}}>📍</span><span style={{fontFamily:"Shrikhand",fontSize:22,color:C.fg}}>{t.card2Title}</span></div>
+                  <p style={{fontSize:15,lineHeight:1.78,color:C.bodyText}}>{t.card2Body}</p>
                 </div>
               </Rev>
             </div>
             <Rev dir="up">
-              <div style={{background:C.accent,padding:"clamp(36px,5vw,60px)",borderRadius:56,border:`4px solid ${C.fg}`,boxShadow:`16px 16px 0 ${C.fg}`}}>
-                <div style={{fontFamily:"Shrikhand",fontSize:"clamp(40px,8vw,76px)",marginBottom:24,lineHeight:1}}>{t.homeTitle}</div>
+              <div style={{background:C.accent,padding:"clamp(36px,5vw,60px)",borderRadius:56,border:`4px solid ${C.border}`,boxShadow:`16px 16px 0 ${C.border}`}}>
+                <div style={{fontFamily:"Shrikhand",fontSize:"clamp(40px,8vw,76px)",marginBottom:24,lineHeight:1,color:LIGHT.fg}}>{t.homeTitle}</div>
                 <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:24}}>
-                  <Rev dir="left" delay={.2}><p style={{fontWeight:700,fontSize:"clamp(15px,2vw,18px)",lineHeight:1.7}}>{t.homeLeft}</p></Rev>
-                  <Rev dir="right" delay={.35}><div style={{background:"rgba(255,255,255,.42)",backdropFilter:"blur(8px)",padding:24,borderRadius:20,border:`2px solid ${C.fg}`,fontStyle:"italic",fontSize:15,lineHeight:1.78}}>{t.homeRight}</div></Rev>
+                  <Rev dir="left" delay={.2}><p style={{fontWeight:700,fontSize:"clamp(15px,2vw,18px)",lineHeight:1.7,color:LIGHT.fg}}>{t.homeLeft}</p></Rev>
+                  <Rev dir="right" delay={.35}><div style={{background:"rgba(255,255,255,.42)",backdropFilter:"blur(8px)",padding:24,borderRadius:20,border:`2px solid ${C.border}`,fontStyle:"italic",fontSize:15,lineHeight:1.78,color:LIGHT.fg}}>{t.homeRight}</div></Rev>
                 </div>
               </div>
             </Rev>
             <Rev dir="up">
-              <div style={{background:C.secondary,padding:"clamp(36px,5vw,60px)",borderRadius:56,border:`4px solid ${C.fg}`,boxShadow:`16px 16px 0 ${C.fg}`,color:C.white}}>
+              <div style={{background:C.secondary,padding:"clamp(36px,5vw,60px)",borderRadius:56,border:`4px solid ${C.border}`,boxShadow:`16px 16px 0 ${C.border}`,color:"white"}}>
                 <div style={{fontFamily:"Shrikhand",fontSize:"clamp(40px,8vw,76px)",marginBottom:24,lineHeight:1}}>{t.nextTitle}</div>
                 <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:24}}>
                   <Rev dir="left" delay={.2}><p style={{fontWeight:700,fontSize:"clamp(15px,2vw,18px)",lineHeight:1.7}}>{t.nextLeft}</p></Rev>
@@ -833,9 +829,9 @@ export default function App(){
             </Rev>
             <Rev dir="scale">
               <div style={{textAlign:"center"}}>
-                <div style={{background:C.white,padding:"clamp(28px,4vw,48px)",borderRadius:44,border:`4px solid ${C.fg}`,boxShadow:`12px 12px 0 ${C.fg}`,display:"inline-block",maxWidth:740}}>
+                <div style={{background:C.cardBg,padding:"clamp(28px,4vw,48px)",borderRadius:44,border:`4px solid ${C.border}`,boxShadow:`12px 12px 0 ${C.border}`,display:"inline-block",maxWidth:740,transition:"background .4s,border-color .4s"}}>
                   <div style={{fontFamily:"'Alex Brush'",fontSize:"clamp(18px,3.5vw,34px)",color:C.primary,lineHeight:1.5,marginBottom:18}}>{t.closingQuote}</div>
-                  <div style={{display:"inline-flex",alignItems:"center",gap:10,background:C.muted,border:`2px solid ${C.fg}`,borderRadius:999,padding:"7px 22px",fontWeight:700,fontSize:12,animation:"rock 4s ease-in-out infinite"}}>{t.closingTag}</div>
+                  <div style={{display:"inline-flex",alignItems:"center",gap:10,background:C.muted,border:`2px solid ${C.border}`,borderRadius:999,padding:"7px 22px",fontWeight:700,fontSize:12,animation:"rock 4s ease-in-out infinite",color:C.fg}}>{t.closingTag}</div>
                 </div>
               </div>
             </Rev>
@@ -847,16 +843,16 @@ export default function App(){
           <div style={{marginTop:36,display:"flex",flexDirection:"column",gap:20,alignItems:"center"}}>
             <div style={{display:"flex",gap:10}}>
               {[["en",t.essayEn],["fil",t.essayFil]].map(([l,lbl])=>(
-                <button key={l} onClick={()=>setEssayLang(l)} style={{padding:"8px 22px",borderRadius:999,border:`2px solid ${C.fg}`,fontWeight:700,fontSize:14,background:essayLang===l?C.accent:C.white,boxShadow:essayLang===l?`4px 4px 0 ${C.fg}`:"none",transition:"all .15s"}}>{lbl}</button>
+                <button key={l} onClick={()=>setEssayLang(l)} style={{padding:"8px 22px",borderRadius:999,border:`2px solid ${C.border}`,fontWeight:700,fontSize:14,background:essayLang===l?C.accent:C.cardBg,color:essayLang===l?LIGHT.fg:C.fg,boxShadow:essayLang===l?`4px 4px 0 ${C.border}`:"none",transition:"all .15s"}}>{lbl}</button>
               ))}
             </div>
-            <div style={{background:C.white,padding:"clamp(28px,5vw,52px)",borderRadius:44,border:`4px solid ${C.fg}`,boxShadow:`12px 12px 0 ${C.fg}`,maxWidth:800,width:"100%"}}>
+            <div style={{background:C.cardBg,padding:"clamp(28px,5vw,52px)",borderRadius:44,border:`4px solid ${C.border}`,boxShadow:`12px 12px 0 ${C.border}`,maxWidth:800,width:"100%",transition:"background .4s,border-color .4s"}}>
               <div style={{fontFamily:"Shrikhand",fontSize:"clamp(26px,5vw,46px)",color:C.secondary,textAlign:"center",marginBottom:32,textDecoration:"underline",textDecorationColor:C.accent,textDecorationThickness:5,textUnderlineOffset:8}}>{essayLang==="fil"?T.fil.essayTitle:T.en.essayTitle}</div>
               <div style={{display:"flex",flexDirection:"column",gap:18}}>
-                {(essayLang==="fil"?FIL:EN).split("\n\n").map((p,i)=><p key={i} style={{fontSize:"clamp(13px,2vw,16px)",lineHeight:1.88,color:"rgba(10,10,25,.76)"}}>{p}</p>)}
+                {(essayLang==="fil"?FIL:EN).split("\n\n").map((p,i)=><p key={i} style={{fontSize:"clamp(13px,2vw,16px)",lineHeight:1.88,color:C.bodyText,margin:0}}>{p}</p>)}
               </div>
-              <div style={{marginTop:36,paddingTop:18,borderTop:`3px dashed ${C.muted}`,display:"flex",justifyContent:"center"}}>
-                <div style={{background:C.accent,padding:"11px 26px",borderRadius:999,border:`2px solid ${C.fg}`,fontFamily:"Shrikhand",fontSize:19,transform:"rotate(2deg)"}}> George Ethan Go Sarmago</div>
+              <div style={{marginTop:36,paddingTop:18,borderTop:`3px dashed ${C.dashed}`,display:"flex",justifyContent:"center"}}>
+                <div style={{background:C.accent,padding:"11px 26px",borderRadius:999,border:`2px solid ${C.border}`,fontFamily:"Shrikhand",fontSize:19,transform:"rotate(2deg)",color:LIGHT.fg}}> George Ethan Go Sarmago</div>
               </div>
             </div>
           </div>
@@ -865,14 +861,14 @@ export default function App(){
         {/* ABOUT */}
         {tab==="about"&&(
           <div style={{marginTop:36}}>
-            <Bionote t={t}/>
+            <Bionote t={t} C={C}/>
           </div>
         )}
 
         {/* GALLERY */}
         {tab==="gallery"&&(
           <div style={{marginTop:36}}>
-            <Rev dir="up"><Gallery t={t}/></Rev>
+            <Rev dir="up"><Gallery t={t} C={C}/></Rev>
           </div>
         )}
 

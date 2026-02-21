@@ -41,11 +41,11 @@ const grad = "linear-gradient(135deg,hsl(45,100%,96%) 0%,hsl(330,60%,94%) 35%,hs
 
 // ── Translations ──────────────────────────────────────────────────────────────
 const T = {
-  en: {
+    en: {
     badge: "Hi there!",
     headline1: "Who are", headline2: "you?",
     subheadline: "or really who am I?",
-    tabStory: "📖 Story", tabEssay: "📝 Full Essay", tabAbout: "👤 About Me",
+    tabStory: "📖 Story", tabEssay: "📝 Full Essay", tabAbout: "👤 About Me", tabGallery: "📸 Gallery",
     switchLang: "🇵🇭 Filipino",
     quoteHero: "Travel is the only thing you can buy that makes you richer.",
     introBody: "My name is George Ethan Go Sarmago, and I believe I am amazing. I believe we all are. What drives a person is their passion.",
@@ -69,12 +69,17 @@ const T = {
     essayTitle: "The Full Journey",
     schoolLabel: "School", repeatLabel: "Currently On Repeat", intoLabel: "What I'm Into",
     musicTitle: "Currently On Repeat",
-    bioTitle: "Bionote",
+    bioTitle: "Hi there!",
     bioByline: "by George Ethan Go Sarmago · Grade 11, SHS-HJ",
     websitesTitle: "Websites I've Built",
     websiteVisit: "↗ Visit site",
     connectTitle: "HMU! 🤝",
     emailBtn: "✉ Email Me",
+    galleryTitle: "Gallery",
+    galleryCount: "photos",
+    galleryEmpty: "photos coming soon",
+    galleryPlaceholder: "Assets loading in soon. Check back later!",
+    gallerySubtitle: "9 countries · memories from every trip",
     notes: {
       PH:"Cebu lechon, brotherhood & where the heart is.",
       AE:"Taught me humility. Not everywhere feels like home.",
@@ -95,10 +100,10 @@ const T = {
     ],
   },
   fil: {
-    badge: "Bionote ni George!",
+    badge: "Hi there!",
     headline1: "Sino ka", headline2: "ba?",
     subheadline: "o sino talaga ako?",
-    tabStory: "📖 Kwento", tabEssay: "📝 Buong Sanaysay", tabAbout: "👤 Tungkol sa Akin",
+    tabStory: "📖 Kwento", tabEssay: "📝 Buong Sanaysay", tabAbout: "👤 Tungkol sa Akin", tabGallery: "📸 Galería",
     switchLang: "🇺🇸 English",
     quoteHero: "Ang paglalakbay ay ang tanging bagay na mabibili mo na nagpapayaman sa iyo.",
     introBody: "Ang pangalan ko ay George Ethan Go Sarmago, at naniniwala akong ako ay kahanga-hanga. Naniniwala akong lahat tayo ay gayon. Ang nagtutulak sa isang tao ay ang kanilang hilig.",
@@ -118,16 +123,21 @@ const T = {
     mapSub: "bansa · pindutin upang tuklasin",
     mapHome: "Tahanan", mapVisited: "Nabisita",
     mapPrompt: "Pindutin ang isang bansang naka-highlight upang basahin ang opinyon ni George",
-    essayEn: "Ingles", essayFil: "Filipino",
-    essayTitle: "Ang Buong Paglalakbay",
-    schoolLabel: "Paaralan", repeatLabel: "Paulit-ulit na Naririnig", intoLabel: "Mga Hilig Ko",
-    musicTitle: "Paulit-ulit na Naririnig",
-    bioTitle: "Bionote",
+    essayEn: "English", essayFil: "Filipino",
+    essayTitle: "The Full Journey",
+    schoolLabel: "School", repeatLabel: "Currently On Repeat", intoLabel: "What I'm Into",
+    musicTitle: "Currently On Repeat",
+    bioTitle: "Hi there!",
     bioByline: "ni George Ethan Go Sarmago · Baitang 11, SHS-HJ",
     websitesTitle: "Mga Website na Ginawa Ko",
     websiteVisit: "↗ Bisitahin",
     connectTitle: "HMU! 🤝",
     emailBtn: "✉ Mag-email",
+    galleryTitle: "Galería",
+    galleryCount: "mga larawan",
+    galleryEmpty: "mga larawang paparating",
+    galleryPlaceholder: "Paparating na ang mga larawan. Bumalik ka mamaya!",
+    gallerySubtitle: "9 bansa · mga alaala mula sa bawat biyahe",
     notes: {
       PH:"Lechon sa Cebu, pagkakapatiran, at kung nasaan ang puso.",
       AE:"Itinuro nito sa akin ang kababaang-loob. Hindi lahat ng lugar ay pakiramdam na tahanan.",
@@ -239,7 +249,7 @@ function LangSplash({onSelect}){
       `}</style>
       <div style={{position:"fixed",inset:0,pointerEvents:"none",opacity:.1,backgroundImage:"radial-gradient(circle,rgba(10,10,25,.55) 1px,transparent 1px)",backgroundSize:"28px 28px"}}/>
       <div style={{background:C.white,border:`4px solid ${C.fg}`,borderRadius:48,boxShadow:`14px 14px 0 ${C.fg}`,padding:"clamp(48px,6vw,80px) clamp(32px,6vw,80px)",display:"flex",flexDirection:"column",alignItems:"center",gap:40,textAlign:"center",maxWidth:760,width:"100%",animation:"popIn .6s cubic-bezier(.22,1,.36,1) both",position:"relative",zIndex:1}}>
-        <div style={{background:C.accent,border:`2px solid ${C.fg}`,borderRadius:999,padding:"6px 20px",fontWeight:900,fontSize:13,boxShadow:`3px 3px 0 ${C.fg}`,transform:"rotate(-2deg)",animation:"fadeDown .5s .1s both"}}>Hi There!</div>
+        <div style={{background:C.accent,border:`2px solid ${C.fg}`,borderRadius:999,padding:"6px 20px",fontWeight:900,fontSize:13,boxShadow:`3px 3px 0 ${C.fg}`,transform:"rotate(-2deg)",animation:"fadeDown .5s .1s both"}}>🌏 Hi there!</div>
         <div style={{animation:"fadeDown .6s .2s both"}}>
           <div style={{fontFamily:"Shrikhand",fontSize:"clamp(40px,9vw,80px)",color:C.primary,lineHeight:.95,textShadow:`3px 3px 0 ${C.fg}`}}>Kumusta / Hello!</div>
           <div style={{fontWeight:700,fontSize:"clamp(14px,2vw,18px)",color:"rgba(10,10,25,.55)",marginTop:16,lineHeight:1.7}}>
@@ -513,6 +523,155 @@ function Bionote({t}){
   );
 }
 
+// ── Gallery ───────────────────────────────────────────────────────────────────
+// Just drop files into the matching folder under src/assets/gallery/
+// and they will show up automatically — no code changes needed.
+//
+// Folder structure:
+//   src/assets/gallery/Philippines Album/
+//   src/assets/gallery/UAE Album/
+//   src/assets/gallery/Turkiye Album/
+//   src/assets/gallery/Hong Kong Album/
+//   src/assets/gallery/Thailand Album/
+//   src/assets/gallery/Japan Album/
+//   src/assets/gallery/Singapore Album/
+//   src/assets/gallery/Australia Album/
+
+const globModules = {
+  ph:  import.meta.glob("../assets/gallery/Philippines Album/*", {eager:true}),
+  ae:  import.meta.glob("../assets/gallery/UAE Album/*",         {eager:true}),
+  tr:  import.meta.glob("../assets/gallery/Turkiye Album/*",     {eager:true}),
+  hk:  import.meta.glob("../assets/gallery/Hong Kong Album/*",   {eager:true}),
+  th:  import.meta.glob("../assets/gallery/Thailand Album/*",    {eager:true}),
+  jp:  import.meta.glob("../assets/gallery/Japan Album/*",       {eager:true}),
+  sg:  import.meta.glob("../assets/gallery/Singapore Album/*",   {eager:true}),
+  au:  import.meta.glob("../assets/gallery/Australia Album/*",   {eager:true}),
+};
+const toUrls = (mod) => Object.values(mod).map(m => m.default).filter(Boolean);
+
+const GALLERY_SECTIONS = [
+  { country:"Philippines", flag:"🇵🇭", imgs: toUrls(globModules.ph) },
+  { country:"UAE (Dubai)", flag:"🇦🇪", imgs: toUrls(globModules.ae) },
+  { country:"Türkiye",     flag:"🇹🇷", imgs: toUrls(globModules.tr), note:"I lost my digital copies, but I still have my polaroids." },
+  { country:"Hong Kong",   flag:"🇭🇰", imgs: toUrls(globModules.hk) },
+  { country:"Thailand",    flag:"🇹🇭", imgs: toUrls(globModules.th) },
+  { country:"Japan",       flag:"🇯🇵", imgs: toUrls(globModules.jp) },
+  { country:"Singapore",   flag:"🇸🇬", imgs: toUrls(globModules.sg) },
+  { country:"Australia",   flag:"🇦🇺", imgs: toUrls(globModules.au) },
+];
+
+function isVideo(src){ return /\.(mp4|webm|mov|ogg)$/i.test(src); }
+
+function MediaThumb({src, onClick}){
+  const vid = isVideo(src);
+  return(
+    <div onClick={onClick}
+      style={{borderRadius:12,border:`3px solid ${C.fg}`,overflow:"hidden",aspectRatio:"1/1",cursor:"pointer",boxShadow:`3px 3px 0 ${C.fg}`,background:C.muted,transition:"transform .15s",position:"relative"}}
+      onMouseEnter={e=>e.currentTarget.style.transform="scale(1.03)"}
+      onMouseLeave={e=>e.currentTarget.style.transform="none"}>
+      {vid?(
+        <>
+          <video src={src} muted playsInline preload="metadata"
+            style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}}/>
+          <div style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center",background:"rgba(0,0,0,.25)"}}>
+            <div style={{width:36,height:36,borderRadius:"50%",background:"rgba(255,255,255,.9)",border:`2px solid ${C.fg}`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:14,paddingLeft:3}}>▶</div>
+          </div>
+        </>
+      ):(
+        <img loading="lazy" src={src} alt="" style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}}/>
+      )}
+    </div>
+  );
+}
+
+function GallerySection({section, onOpen}){
+  const items = section.imgs;
+  const isEmpty = items.length === 0;
+  const count = items.length;
+  const photoCount = items.filter(s=>!isVideo(s)).length;
+  const videoCount = items.filter(s=>isVideo(s)).length;
+  const countLabel = isEmpty ? "coming soon"
+    : [photoCount&&`${photoCount} photo${photoCount>1?"s":""}`, videoCount&&`${videoCount} video${videoCount>1?"s":""}`].filter(Boolean).join(" · ");
+
+  return(
+    <div style={{background:C.white,borderRadius:36,border:`4px solid ${C.fg}`,boxShadow:`8px 8px 0 ${C.fg}`,overflow:"hidden"}}>
+      <div style={{padding:"24px 28px 16px",display:"flex",alignItems:"center",gap:12,borderBottom:`3px solid ${C.muted}`}}>
+        <span style={{fontSize:28}}>{section.flag}</span>
+        <div>
+          <div style={{fontFamily:"Shrikhand",fontSize:22}}>{section.country}</div>
+          {section.note&&(
+            <div style={{fontFamily:"'Bricolage Grotesque'",fontSize:12,color:"rgba(10,10,25,.45)",marginTop:2,fontStyle:"italic"}}>📷 {section.note}</div>
+          )}
+          <div style={{fontFamily:"'Bricolage Grotesque'",fontSize:12,color:"rgba(10,10,25,.4)",marginTop:2}}>{countLabel}</div>
+        </div>
+      </div>
+      {isEmpty?(
+        <div style={{padding:"28px 24px",display:"flex",alignItems:"center",gap:12,color:"rgba(10,10,25,.25)"}}>
+          <span style={{fontSize:32}}>🖼️</span>
+          <span style={{fontFamily:"'Bricolage Grotesque'",fontWeight:700,fontSize:13}}>
+            {section.note ? "Check back when I dig out the polaroids!" : "Assets coming soon"}
+          </span>
+        </div>
+      ):(
+        <div style={{padding:"16px 24px 24px",display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(160px,1fr))",gap:10}}>
+          {items.map((src,i)=>(
+            <MediaThumb key={i} src={src} onClick={()=>onOpen(items,i)}/>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Gallery({t}){
+  const[lightbox,setLightbox]=useState(null); // {imgs, idx}
+  const openLightbox=(imgs,idx)=>setLightbox({imgs,idx});
+  const closeLightbox=()=>setLightbox(null);
+  const prev=()=>setLightbox(l=>({...l,idx:l.idx-1}));
+  const next=()=>setLightbox(l=>({...l,idx:l.idx+1}));
+
+  return(
+    <div style={{display:"flex",flexDirection:"column",gap:20}}>
+      {/* Header card */}
+      <div style={{background:C.white,borderRadius:48,border:`4px solid ${C.fg}`,boxShadow:`12px 12px 0 ${C.fg}`,padding:"32px 36px"}}>
+        <div style={{display:"flex",alignItems:"center",gap:14}}>
+          <span style={{fontSize:36}}>📸</span>
+          <div>
+            <div style={{fontFamily:"Shrikhand",fontSize:32}}>{t.galleryTitle}</div>
+            <div style={{fontFamily:"'Bricolage Grotesque'",fontSize:13,color:"rgba(10,10,25,.45)",marginTop:4}}>{t.gallerySubtitle}</div>
+          </div>
+        </div>
+      </div>
+
+      {/* Country sections */}
+      {GALLERY_SECTIONS.map((section)=>(
+        <Rev key={section.country} dir="up">
+          <GallerySection section={section} onOpen={openLightbox}/>
+        </Rev>
+      ))}
+
+      {/* Lightbox */}
+      {lightbox&&(
+        <div onClick={closeLightbox} style={{position:"fixed",inset:0,background:"rgba(0,0,0,.88)",zIndex:999,display:"flex",alignItems:"center",justifyContent:"center",padding:24,cursor:"zoom-out"}}>
+          <div style={{position:"relative",maxWidth:900,width:"100%"}} onClick={e=>e.stopPropagation()}>
+            {isVideo(lightbox.imgs[lightbox.idx])?(
+              <video src={lightbox.imgs[lightbox.idx]} controls autoPlay
+                style={{width:"100%",maxHeight:"85vh",borderRadius:20,border:`4px solid ${C.fg}`,display:"block",background:"#000"}}/>
+            ):(
+              <img src={lightbox.imgs[lightbox.idx]} alt=""
+                style={{width:"100%",maxHeight:"85vh",objectFit:"contain",borderRadius:20,border:`4px solid ${C.fg}`,display:"block"}}/>
+            )}
+            <div onClick={closeLightbox} style={{position:"absolute",top:-16,right:-16,background:C.accent,border:`3px solid ${C.fg}`,borderRadius:999,width:36,height:36,display:"flex",alignItems:"center",justifyContent:"center",fontWeight:900,fontSize:18,cursor:"pointer"}}>×</div>
+            {lightbox.idx>0&&<button onClick={prev} style={{position:"absolute",left:-20,top:"50%",transform:"translateY(-50%)",background:C.white,border:`3px solid ${C.fg}`,borderRadius:999,width:44,height:44,fontWeight:900,fontSize:20,cursor:"pointer"}}>‹</button>}
+            {lightbox.idx<lightbox.imgs.length-1&&<button onClick={next} style={{position:"absolute",right:-20,top:"50%",transform:"translateY(-50%)",background:C.white,border:`3px solid ${C.fg}`,borderRadius:999,width:44,height:44,fontWeight:900,fontSize:20,cursor:"pointer"}}>›</button>}
+            <div style={{textAlign:"center",marginTop:12,fontFamily:"'Bricolage Grotesque'",fontWeight:700,fontSize:13,color:"rgba(255,255,255,.6)"}}>{lightbox.idx+1} / {lightbox.imgs.length}</div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 // ── App ───────────────────────────────────────────────────────────────────────
 export default function App(){
   const[lang,setLang]=useState(null); // null = show splash
@@ -528,6 +687,7 @@ export default function App(){
     {id:"story",label:t.tabStory,bg:C.primary},
     {id:"essay",label:t.tabEssay,bg:C.secondary},
     {id:"about",label:t.tabAbout,bg:C.accent,fgOverride:C.fg},
+    {id:"gallery",label:t.tabGallery,bg:"hsl(280,70%,60%)"},
   ];
 
   return(
@@ -660,6 +820,13 @@ export default function App(){
         {tab==="about"&&(
           <div style={{marginTop:36}}>
             <Bionote t={t}/>
+          </div>
+        )}
+
+        {/* GALLERY */}
+        {tab==="gallery"&&(
+          <div style={{marginTop:36}}>
+            <Rev dir="up"><Gallery t={t}/></Rev>
           </div>
         )}
 

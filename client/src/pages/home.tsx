@@ -36,16 +36,16 @@ const LIGHT = {
   fg: "hsl(240,10%,10%)", primary: "hsl(330,81%,60%)",
   secondary: "hsl(190,90%,40%)", accent: "hsl(45,100%,50%)",
   muted: "hsl(45,30%,90%)", white: "#fff",
-  grad: "linear-gradient(135deg,hsl(45,100%,96%) 0%,hsl(330,60%,94%) 35%,hsl(190,60%,92%) 70%,hsl(45,80%,90%) 100%)"
+  grad: "linear-gradient(135deg,hsl(45,100%,96%) 0%,hsl(330,60%,94%) 35%,hsl(190,60%,92%) 70%,hsl(45,80%,90%) 100%)",
+  mapSea: "hsl(205,55%,82%)", mapLand: "hsl(44,22%,80%)", mapStroke: "hsl(240,8%,50%)"
 };
 const DARK = {
   fg: "hsl(240,10%,95%)", primary: "hsl(330,81%,70%)",
   secondary: "hsl(190,90%,60%)", accent: "hsl(45,100%,60%)",
   muted: "hsl(240,10%,20%)", white: "hsl(240,10%,10%)",
-  grad: "linear-gradient(135deg,hsl(240,10%,8%) 0%,hsl(240,10%,12%) 100%)"
+  grad: "linear-gradient(135deg,hsl(240,10%,8%) 0%,hsl(240,10%,12%) 100%)",
+  mapSea: "hsl(205,30%,15%)", mapLand: "hsl(240,10%,25%)", mapStroke: "hsl(240,10%,40%)"
 };
-const C = LIGHT;
-const grad = LIGHT.grad;
 
 // ── Translations ──────────────────────────────────────────────────────────────
 const T = {

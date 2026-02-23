@@ -568,28 +568,27 @@ function driveEmbedUrl(src) {
   return src;
 }
 
-// ── FIX 1: toUrls handles both module objects AND plain string exports ─────────
-// Vite eager glob returns { default: "/resolved/url" } for most asset types,
-// but the exact shape can vary. We safely coerce to a string URL either way.
-const toUrls = (mod) =>
+// ── FIX: Enhanced toUrls to handle Vite's asset module structure ────────────────
+const toUrls = (mod: Record<string, any>) => 
   Object.values(mod)
-    .map(m => {
-      if (typeof m === "string") return m;           // plain string export
-      if (m && typeof m.default === "string") return m.default; // {default: url}
+    .map((m: any) => {
+      if (typeof m === 'string') return m;
+      if (m && typeof m.default === 'string') return m.default;
+      if (m && m.__esModule && typeof m.default === 'string') return m.default;
       return null;
     })
     .filter(Boolean);
 
 // ── Glob modules ──────────────────────────────────────────────────────────────
 const globModules = {
-  ph:  import.meta.glob("../assets/gallery/Philippines Album/*.{webp,png,jpg,JPG,jpeg}", {eager:true}),
-  ae:  import.meta.glob("../assets/gallery/UAE Album/*.{webp,png,jpg,JPG,jpeg}",         {eager:true}),
-  tr:  import.meta.glob("../assets/gallery/Turkiye Album/*.{webp,png,jpg,JPG,jpeg}",     {eager:true}),
-  hk:  import.meta.glob("../assets/gallery/Hong Kong Album/*.{webp,png,jpg,JPG,jpeg}",   {eager:true}),
-  th:  import.meta.glob("../assets/gallery/Thailand Album/*.{webp,png,jpg,JPG,jpeg}",    {eager:true}),
-  jp:  import.meta.glob("../assets/gallery/Japan Album/*.{webp,png,jpg,JPG,jpeg}",       {eager:true}),
-  sg:  import.meta.glob("../assets/gallery/Singapore Album/*.{webp,png,jpg,JPG,jpeg}",   {eager:true}),
-  au:  import.meta.glob("../assets/gallery/Australia Album/*.{webp,png,jpg,JPG,jpeg}",   {eager:true}),
+  ph:  import.meta.glob("../assets/gallery/Philippines Album/*", {eager:true}),
+  ae:  import.meta.glob("../assets/gallery/UAE Album/*",         {eager:true}),
+  tr:  import.meta.glob("../assets/gallery/Turkiye Album/*",     {eager:true}),
+  hk:  import.meta.glob("../assets/gallery/Hong Kong Album/*",   {eager:true}),
+  th:  import.meta.glob("../assets/gallery/Thailand Album/*",    {eager:true}),
+  jp:  import.meta.glob("../assets/gallery/Japan Album/*",       {eager:true}),
+  sg:  import.meta.glob("../assets/gallery/Singapore Album/*",   {eager:true}),
+  au:  import.meta.glob("../assets/gallery/Australia Album/*",   {eager:true}),
 };
 
 const GALLERY_SECTIONS = [

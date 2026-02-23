@@ -76,7 +76,7 @@ const DARK = {
 // ── Translations ──────────────────────────────────────────────────────────────
 const T = {
   en: {
-    badge: "George's Bionote!",
+    badge: "Hi There!",
     headline1: "Who are", headline2: "you?",
     subheadline: "or really who am I?",
     tabStory: "📖 Story", tabEssay: "📝 Full Essay", tabAbout: "👤 About Me", tabGallery: "📸 Gallery",
@@ -134,7 +134,7 @@ const T = {
     ],
   },
   fil: {
-    badge: "Bionote ni George!",
+    badge: "Kamusta ka na",
     headline1: "Sino ka", headline2: "ba?",
     subheadline: "o sino talaga ako?",
     tabStory: "📖 Kwento", tabEssay: "📝 Buong Sanaysay", tabAbout: "👤 Tungkol sa Akin", tabGallery: "📸 Galería",
@@ -283,7 +283,7 @@ function LangSplash({onSelect}){
       `}</style>
       <div style={{position:"fixed",inset:0,pointerEvents:"none",opacity:.1,backgroundImage:"radial-gradient(circle,rgba(10,10,25,.55) 1px,transparent 1px)",backgroundSize:"28px 28px"}}/>
       <div style={{background:LIGHT.white,border:`4px solid ${LIGHT.fg}`,borderRadius:48,boxShadow:`14px 14px 0 ${LIGHT.fg}`,padding:"clamp(48px,6vw,80px) clamp(32px,6vw,80px)",display:"flex",flexDirection:"column",alignItems:"center",gap:40,textAlign:"center",maxWidth:760,width:"100%",animation:"popIn .6s cubic-bezier(.22,1,.36,1) both",position:"relative",zIndex:1}}>
-        <div style={{background:LIGHT.accent,border:`2px solid ${LIGHT.fg}`,borderRadius:999,padding:"6px 20px",fontWeight:900,fontSize:13,boxShadow:`3px 3px 0 ${LIGHT.fg}`,transform:"rotate(-2deg)",animation:"fadeDown .5s .1s both"}}>🌏 George's Bionote</div>
+        <div style={{background:LIGHT.accent,border:`2px solid ${LIGHT.fg}`,borderRadius:999,padding:"6px 20px",fontWeight:900,fontSize:13,boxShadow:`3px 3px 0 ${LIGHT.fg}`,transform:"rotate(-2deg)",animation:"fadeDown .5s .1s both"}}>Hi There!</div>
         <div style={{animation:"fadeDown .6s .2s both"}}>
           <div style={{fontFamily:"Shrikhand",fontSize:"clamp(40px,9vw,80px)",color:LIGHT.primary,lineHeight:.95,textShadow:`3px 3px 0 ${LIGHT.fg}`}}>Kumusta / Hello!</div>
           <div style={{fontWeight:700,fontSize:"clamp(14px,2vw,18px)",color:"rgba(10,10,25,.55)",marginTop:16,lineHeight:1.7}}>
@@ -439,7 +439,6 @@ const websites=[
 function Bionote({t, C}){
   return(
     <div style={{display:"flex",flexDirection:"column",gap:32}}>
-      {/* Hero card */}
       <Rev dir="scale">
         <div style={{background:C.cardBg,borderRadius:48,border:`4px solid ${C.border}`,boxShadow:`12px 12px 0 ${C.border}`,overflow:"hidden",transition:"background .4s,border-color .4s"}}>
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))"}}>
@@ -485,7 +484,6 @@ function Bionote({t, C}){
         </div>
       </Rev>
 
-      {/* Now Playing */}
       <Rev dir="up" delay={0.05}>
         <div style={{background:C.cardBg,borderRadius:48,border:`4px solid ${C.border}`,boxShadow:`10px 10px 0 ${C.border}`,padding:"44px 44px",transition:"background .4s,border-color .4s"}}>
           <div style={{display:"flex",alignItems:"center",gap:14,marginBottom:28}}><span style={{fontSize:32}}>🎵</span><span style={{fontFamily:"Shrikhand",fontSize:36,color:C.fg}}>{t.musicTitle}</span></div>
@@ -509,7 +507,6 @@ function Bionote({t, C}){
         </div>
       </Rev>
 
-      {/* Bionote paragraphs */}
       <Rev dir="up" delay={0.05}>
         <div style={{background:C.cardBg,borderRadius:48,border:`4px solid ${C.border}`,boxShadow:`12px 12px 0 ${C.border}`,padding:"44px 44px",transition:"background .4s,border-color .4s"}}>
           <div style={{display:"flex",alignItems:"center",gap:14,marginBottom:8}}><span style={{fontSize:32}}>📄</span><span style={{fontFamily:"Shrikhand",fontSize:36,color:C.fg}}>{t.bioTitle}</span></div>
@@ -525,7 +522,6 @@ function Bionote({t, C}){
         </div>
       </Rev>
 
-      {/* Websites */}
       <Rev dir="up" delay={0.1}>
         <div style={{background:C.cardBg,borderRadius:48,border:`4px solid ${C.border}`,boxShadow:`10px 10px 0 ${C.border}`,padding:"44px 44px",transition:"background .4s,border-color .4s"}}>
           <div style={{display:"flex",alignItems:"center",gap:14,marginBottom:28}}><span style={{fontSize:32}}>💻</span><span style={{fontFamily:"Shrikhand",fontSize:36,color:C.fg}}>{t.websitesTitle}</span></div>
@@ -543,7 +539,6 @@ function Bionote({t, C}){
         </div>
       </Rev>
 
-      {/* Connect */}
       <Rev dir="up" delay={0.18}>
         <div style={{background:C.secondary,borderRadius:48,border:`4px solid ${C.border}`,boxShadow:`10px 10px 0 ${C.border}`,padding:"52px 44px",color:"white",textAlign:"center"}}>
           <div style={{fontFamily:"Shrikhand",fontSize:"clamp(36px,6vw,64px)",lineHeight:1.1,marginBottom:28}}>{t.connectTitle}</div>
@@ -557,40 +552,114 @@ function Bionote({t, C}){
   );
 }
 
-// ── Gallery ───────────────────────────────────────────────────────────────────
+// ── Gallery helpers ───────────────────────────────────────────────────────────
+function isNativeVideo(src) {
+  return typeof src === "string" && /\.(mp4|webm|mov|ogg)$/i.test(src);
+}
+function isDriveLink(src) {
+  return typeof src === "string" && /drive\.google\.com/.test(src);
+}
+function isVideo(src) {
+  return isNativeVideo(src) || isDriveLink(src);
+}
+function driveEmbedUrl(src) {
+  const match = src.match(/\/file\/d\/([^/?#]+)/);
+  if (match) return `https://drive.google.com/file/d/${match[1]}/preview`;
+  return src;
+}
+
+// ── FIX 1: toUrls handles both module objects AND plain string exports ─────────
+// Vite eager glob returns { default: "/resolved/url" } for most asset types,
+// but the exact shape can vary. We safely coerce to a string URL either way.
+const toUrls = (mod) =>
+  Object.values(mod)
+    .map(m => {
+      if (typeof m === "string") return m;           // plain string export
+      if (m && typeof m.default === "string") return m.default; // {default: url}
+      return null;
+    })
+    .filter(Boolean);
+
+// ── Glob modules ──────────────────────────────────────────────────────────────
 const globModules = {
-  ph:  import.meta.glob("../assets/gallery/Philippines Album/*", {eager:true}),
-  ae:  import.meta.glob("../assets/gallery/UAE Album/*",         {eager:true}),
-  tr:  import.meta.glob("../assets/gallery/Turkiye Album/*",     {eager:true}),
-  hk:  import.meta.glob("../assets/gallery/Hong Kong Album/*",   {eager:true}),
-  th:  import.meta.glob("../assets/gallery/Thailand Album/*",    {eager:true}),
-  jp:  import.meta.glob("../assets/gallery/Japan Album/*",       {eager:true}),
-  sg:  import.meta.glob("../assets/gallery/Singapore Album/*",   {eager:true}),
-  au:  import.meta.glob("../assets/gallery/Australia Album/*",   {eager:true}),
+  ph:  import.meta.glob("../assets/gallery/Philippines Album/*.{webp,png,jpg,JPG,jpeg}", {eager:true}),
+  ae:  import.meta.glob("../assets/gallery/UAE Album/*.{webp,png,jpg,JPG,jpeg}",         {eager:true}),
+  tr:  import.meta.glob("../assets/gallery/Turkiye Album/*.{webp,png,jpg,JPG,jpeg}",     {eager:true}),
+  hk:  import.meta.glob("../assets/gallery/Hong Kong Album/*.{webp,png,jpg,JPG,jpeg}",   {eager:true}),
+  th:  import.meta.glob("../assets/gallery/Thailand Album/*.{webp,png,jpg,JPG,jpeg}",    {eager:true}),
+  jp:  import.meta.glob("../assets/gallery/Japan Album/*.{webp,png,jpg,JPG,jpeg}",       {eager:true}),
+  sg:  import.meta.glob("../assets/gallery/Singapore Album/*.{webp,png,jpg,JPG,jpeg}",   {eager:true}),
+  au:  import.meta.glob("../assets/gallery/Australia Album/*.{webp,png,jpg,JPG,jpeg}",   {eager:true}),
 };
-const toUrls = (mod) => Object.values(mod).map(m => m.default).filter(Boolean);
 
 const GALLERY_SECTIONS = [
-  { country:"Philippines", flag:"🇵🇭", imgs: toUrls(globModules.ph) },
+  { country:"Philippines", flag:"🇵🇭", imgs: [
+    ...toUrls(globModules.ph),
+    "https://drive.google.com/file/d/19gMxTkqejSb9YK0stg6Sk2dHD9gwTgRo/view?usp=sharing",
+    "https://drive.google.com/file/d/1ZLrUBrjxzHRtiIBujey389YwdfgtPvwi/view?usp=drive_link",
+    "https://drive.google.com/file/d/1YBsRydGXsVkw55hAuklJErWeYwnf5OtD/view?usp=sharing",
+    "https://drive.google.com/file/d/1Ia2oHdWriZ9MZ19uprmdFvc7Tv2yY6XN/view?usp=sharing",
+    "https://drive.google.com/file/d/19h3Nm9Pqt6e-vTTr2kF4DtdKhw38bp6F/view?usp=sharing",
+    "https://drive.google.com/file/d/1A9jB_emdBbzP9ZHgOkb_O7EWV8Wk0AEQ/view?usp=sharing",
+  ]},
   { country:"UAE (Dubai)", flag:"🇦🇪", imgs: toUrls(globModules.ae) },
   { country:"Türkiye",     flag:"🇹🇷", imgs: toUrls(globModules.tr), note:"I lost my digital copies, but I still have my polaroids." },
   { country:"Hong Kong",   flag:"🇭🇰", imgs: toUrls(globModules.hk) },
   { country:"Thailand",    flag:"🇹🇭", imgs: toUrls(globModules.th) },
   { country:"Japan",       flag:"🇯🇵", imgs: toUrls(globModules.jp) },
-  { country:"Singapore",   flag:"🇸🇬", imgs: toUrls(globModules.sg) },
+  { country:"Singapore",   flag:"🇸🇬", imgs: [
+    ...toUrls(globModules.sg),
+    "https://drive.google.com/file/d/1axzGiq6_GLaWVuTBoARnz2prkaGaWZxO/view?usp=sharing",
+    "https://drive.google.com/file/d/1r97vyF3krvYFm1Feve9GcW6Iv984efSj/view?usp=sharing",
+    "https://drive.google.com/file/d/1wIz9ocxztbnHfBLt5QUKUwJJWB1hZLcx/view?usp=sharing",
+    "https://drive.google.com/file/d/1cl4OluAXDi985lY_0reK00hTw0g70oEn/view?usp=sharing",
+  ]},
   { country:"Australia",   flag:"🇦🇺", imgs: toUrls(globModules.au) },
 ];
 
-function isVideo(src){ return /\.(mp4|webm|mov|ogg)$/i.test(src); }
+// ── FIX 2: Concert videos list — stable at module level, correct shape ─────────
+// Each entry stores the src AND which section it belongs to.
+// The lightbox imgs array for concerts is just the Drive srcs in order —
+// we never mix it with per-section arrays so indices always match.
+const ALL_CONCERT_VIDEOS = GALLERY_SECTIONS.flatMap(section =>
+  section.imgs
+    .filter(src => isDriveLink(src))
+    .map(src => ({ src, country: section.country, flag: section.flag }))
+);
+const CONCERT_SRCS = ALL_CONCERT_VIDEOS.map(v => v.src); // stable reference
 
-function MediaThumb({src, onClick, C}){
-  const vid = isVideo(src);
-  return(
+// ── MediaThumb ────────────────────────────────────────────────────────────────
+function MediaThumb({ src, onClick, C }) {
+  const drive = isDriveLink(src);
+  const native = isNativeVideo(src);
+
+  if (drive) {
+    return (
+      <div onClick={onClick} title="Click to play video"
+        style={{borderRadius:12,border:`3px solid ${C.border}`,overflow:"hidden",aspectRatio:"1/1",cursor:"pointer",boxShadow:`3px 3px 0 ${C.border}`,background:"#000",position:"relative",transition:"transform .15s"}}
+        onMouseEnter={e=>e.currentTarget.style.transform="scale(1.03)"}
+        onMouseLeave={e=>e.currentTarget.style.transform="none"}>
+        <div style={{position:"absolute",inset:0,overflow:"hidden"}}>
+          <iframe src={driveEmbedUrl(src)}
+            style={{width:"300%",height:"300%",transform:"scale(0.333)",transformOrigin:"top left",border:"none",pointerEvents:"none"}}
+            allow="autoplay" tabIndex={-1}/>
+        </div>
+        <div style={{position:"absolute",inset:0,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",background:"rgba(0,0,0,.28)",gap:6}}>
+          <div style={{width:44,height:44,borderRadius:"50%",background:"rgba(255,255,255,.92)",border:`2px solid ${C.border}`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:18,paddingLeft:3,boxShadow:"0 2px 12px rgba(0,0,0,.4)"}}>▶</div>
+        </div>
+        <div style={{position:"absolute",top:6,left:6,background:"white",borderRadius:5,padding:"1px 6px",fontSize:8,fontWeight:900,color:"#1a73e8",fontFamily:"'Bricolage Grotesque',sans-serif",letterSpacing:"0.05em",boxShadow:"1px 1px 0 rgba(0,0,0,.25)"}}>DRIVE</div>
+      </div>
+    );
+  }
+
+  // FIX: native video AND plain image both handled in the same branch —
+  // images now correctly render as <img> instead of falling into video logic
+  return (
     <div onClick={onClick}
       style={{borderRadius:12,border:`3px solid ${C.border}`,overflow:"hidden",aspectRatio:"1/1",cursor:"pointer",boxShadow:`3px 3px 0 ${C.border}`,background:C.muted,transition:"transform .15s",position:"relative"}}
       onMouseEnter={e=>e.currentTarget.style.transform="scale(1.03)"}
       onMouseLeave={e=>e.currentTarget.style.transform="none"}>
-      {vid?(
+      {native ? (
         <>
           <video src={src} muted playsInline preload="metadata"
             style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}}/>
@@ -598,44 +667,69 @@ function MediaThumb({src, onClick, C}){
             <div style={{width:36,height:36,borderRadius:"50%",background:"rgba(255,255,255,.9)",border:`2px solid ${C.border}`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:14,paddingLeft:3}}>▶</div>
           </div>
         </>
-      ):(
-        <img loading="lazy" src={src} alt="" style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}}/>
+      ) : (
+        // Plain image — always renders correctly now
+        <img loading="lazy" src={src} alt=""
+          style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}}/>
       )}
     </div>
   );
 }
 
-function GallerySection({section, onOpen, C}){
+// ── Lightbox media renderer ───────────────────────────────────────────────────
+function LightboxMedia({ src, C }) {
+  if (isDriveLink(src)) {
+    return (
+      <iframe src={driveEmbedUrl(src)} allow="autoplay; encrypted-media" allowFullScreen
+        style={{width:"100%",height:"75vh",borderRadius:20,border:`4px solid ${C.border}`,display:"block",background:"#000"}}/>
+    );
+  }
+  if (isNativeVideo(src)) {
+    return (
+      <video src={src} controls autoPlay
+        style={{width:"100%",maxHeight:"85vh",borderRadius:20,border:`4px solid ${C.border}`,display:"block",background:"#000"}}/>
+    );
+  }
+  return (
+    <img src={src} alt=""
+      style={{width:"100%",maxHeight:"85vh",objectFit:"contain",borderRadius:20,border:`4px solid ${C.border}`,display:"block"}}/>
+  );
+}
+
+// ── GallerySection ────────────────────────────────────────────────────────────
+function GallerySection({ section, onOpen, C }) {
   const items = section.imgs;
   const isEmpty = items.length === 0;
-  const photoCount = items.filter(s=>!isVideo(s)).length;
-  const videoCount = items.filter(s=>isVideo(s)).length;
-  const countLabel = isEmpty ? "coming soon"
-    : [photoCount&&`${photoCount} photo${photoCount>1?"s":""}`, videoCount&&`${videoCount} video${videoCount>1?"s":""}`].filter(Boolean).join(" · ");
+  const photoCount = items.filter(s => !isVideo(s)).length;
+  const videoCount = items.filter(s => isVideo(s)).length;
+  const countLabel = isEmpty
+    ? "coming soon"
+    : [photoCount && `${photoCount} photo${photoCount>1?"s":""}`, videoCount && `${videoCount} video${videoCount>1?"s":""}`]
+        .filter(Boolean).join(" · ");
 
-  return(
+  return (
     <div style={{background:C.cardBg,borderRadius:36,border:`4px solid ${C.border}`,boxShadow:`8px 8px 0 ${C.border}`,overflow:"hidden",transition:"background .4s,border-color .4s"}}>
       <div style={{padding:"24px 28px 16px",display:"flex",alignItems:"center",gap:12,borderBottom:`3px solid ${C.muted}`}}>
         <span style={{fontSize:28}}>{section.flag}</span>
         <div>
           <div style={{fontFamily:"Shrikhand",fontSize:22,color:C.fg}}>{section.country}</div>
-          {section.note&&(
+          {section.note && (
             <div style={{fontFamily:"'Bricolage Grotesque'",fontSize:12,color:C.subText,marginTop:2,fontStyle:"italic"}}>📷 {section.note}</div>
           )}
           <div style={{fontFamily:"'Bricolage Grotesque'",fontSize:12,color:C.subText,marginTop:2}}>{countLabel}</div>
         </div>
       </div>
-      {isEmpty?(
+      {isEmpty ? (
         <div style={{padding:"28px 24px",display:"flex",alignItems:"center",gap:12,color:C.dimText}}>
           <span style={{fontSize:32}}>🖼️</span>
           <span style={{fontFamily:"'Bricolage Grotesque'",fontWeight:700,fontSize:13}}>
             {section.note ? "Check back when I dig out the polaroids!" : "Assets coming soon"}
           </span>
         </div>
-      ):(
+      ) : (
         <div style={{padding:"16px 24px 24px",display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(160px,1fr))",gap:10}}>
-          {items.map((src,i)=>(
-            <MediaThumb key={i} src={src} onClick={()=>onOpen(items,i)} C={C}/>
+          {items.map((src, i) => (
+            <MediaThumb key={`${section.country}-${i}`} src={src} onClick={() => onOpen(items, i)} C={C} />
           ))}
         </div>
       )}
@@ -643,48 +737,106 @@ function GallerySection({section, onOpen, C}){
   );
 }
 
-function Gallery({t, C}){
-  const[lightbox,setLightbox]=useState(null);
-  const openLightbox=(imgs,idx)=>setLightbox({imgs,idx});
-  const closeLightbox=()=>setLightbox(null);
-  const prev=()=>setLightbox(l=>({...l,idx:l.idx-1}));
-  const next=()=>setLightbox(l=>({...l,idx:l.idx+1}));
+// ── Gallery ───────────────────────────────────────────────────────────────────
+function Gallery({ t, C }) {
+  const [lightbox, setLightbox] = useState(null);
+  const [subtab, setSubtab] = useState("countries");
+  const openLightbox = (imgs, idx) => setLightbox({ imgs, idx });
+  const closeLightbox = () => setLightbox(null);
+  const prev = () => setLightbox(l => ({ ...l, idx: l.idx - 1 }));
+  const next = () => setLightbox(l => ({ ...l, idx: l.idx + 1 }));
 
-  return(
+  const SUBTABS = [
+    { id:"countries", label:"🌍 By Country" },
+    { id:"concerts",  label:"🎤 Concerts" },
+  ];
+
+  return (
     <div style={{display:"flex",flexDirection:"column",gap:20}}>
       {/* Header card */}
       <div style={{background:C.cardBg,borderRadius:48,border:`4px solid ${C.border}`,boxShadow:`12px 12px 0 ${C.border}`,padding:"32px 36px",transition:"background .4s,border-color .4s"}}>
-        <div style={{display:"flex",alignItems:"center",gap:14}}>
+        <div style={{display:"flex",alignItems:"center",gap:14,flexWrap:"wrap"}}>
           <span style={{fontSize:36}}>📸</span>
-          <div>
+          <div style={{flex:1}}>
             <div style={{fontFamily:"Shrikhand",fontSize:32,color:C.fg}}>{t.galleryTitle}</div>
             <div style={{fontFamily:"'Bricolage Grotesque'",fontSize:13,color:C.subText,marginTop:4}}>{t.gallerySubtitle}</div>
           </div>
+          <div style={{background:C.primary,color:"white",border:`3px solid ${C.border}`,borderRadius:20,padding:"10px 18px",fontFamily:"'Bricolage Grotesque'",fontWeight:800,fontSize:13,lineHeight:1.4,boxShadow:`4px 4px 0 ${C.border}`,transform:"rotate(-1.5deg)",maxWidth:180,textAlign:"center"}}>
+            🎤 you can tell i really like concerts
+          </div>
+        </div>
+        {/* Subtabs */}
+        <div style={{display:"flex",gap:8,marginTop:24,background:C.muted,borderRadius:999,padding:5,width:"fit-content",border:`2px solid ${C.border}`}}>
+          {SUBTABS.map(({id,label}) => (
+            <button key={id} onClick={() => setSubtab(id)}
+              style={{padding:"9px 22px",borderRadius:999,fontFamily:"'Bricolage Grotesque'",fontWeight:900,fontSize:14,border:"none",cursor:"pointer",transition:"all .2s",background:subtab===id?C.cardBg:"transparent",color:subtab===id?C.fg:C.subText,boxShadow:subtab===id?`3px 3px 0 ${C.border}`:"none"}}>
+              {label}
+            </button>
+          ))}
         </div>
       </div>
 
+      {/* Concerts subtab — FIX: uses stable CONCERT_SRCS, no recomputation */}
+      {subtab === "concerts" && (
+        <Rev dir="up">
+          <div style={{background:C.cardBg,borderRadius:36,border:`4px solid ${C.border}`,boxShadow:`8px 8px 0 ${C.border}`,padding:"28px",transition:"background .4s,border-color .4s"}}>
+            <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:20}}>
+              <span style={{fontSize:28}}>🎤</span>
+              <div>
+                <div style={{fontFamily:"Shrikhand",fontSize:24,color:C.fg}}>Concert Videos</div>
+                <div style={{fontFamily:"'Bricolage Grotesque'",fontSize:12,color:C.subText,marginTop:2}}>
+                  {ALL_CONCERT_VIDEOS.length} video{ALL_CONCERT_VIDEOS.length!==1?"s":""} · across {[...new Set(ALL_CONCERT_VIDEOS.map(v=>v.country))].length} countries
+                </div>
+              </div>
+            </div>
+            {ALL_CONCERT_VIDEOS.length === 0 ? (
+              <div style={{padding:"28px 0",display:"flex",alignItems:"center",gap:12,color:C.dimText}}>
+                <span style={{fontSize:32}}>🎬</span>
+                <span style={{fontFamily:"'Bricolage Grotesque'",fontWeight:700,fontSize:13}}>No concert videos yet. Add Drive links to GALLERY_SECTIONS above.</span>
+              </div>
+            ) : (
+              <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(200px,1fr))",gap:14}}>
+                {ALL_CONCERT_VIDEOS.map(({src, country, flag}, i) => (
+                  <div key={i} style={{display:"flex",flexDirection:"column",gap:6}}>
+                    {/* FIX: pass CONCERT_SRCS so lightbox navigates within concerts only */}
+                    <MediaThumb src={src} onClick={() => openLightbox(CONCERT_SRCS, i)} C={C}/>
+                    <div style={{fontFamily:"'Bricolage Grotesque'",fontWeight:700,fontSize:12,color:C.subText,display:"flex",alignItems:"center",gap:5,paddingLeft:2}}>
+                      <span>{flag}</span><span>{country}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </Rev>
+      )}
+
       {/* Country sections */}
-      {GALLERY_SECTIONS.map((section)=>(
+      {subtab === "countries" && GALLERY_SECTIONS.map(section => (
         <Rev key={section.country} dir="up">
           <GallerySection section={section} onOpen={openLightbox} C={C}/>
         </Rev>
       ))}
 
       {/* Lightbox */}
-      {lightbox&&(
-        <div onClick={closeLightbox} style={{position:"fixed",inset:0,background:"rgba(0,0,0,.88)",zIndex:999,display:"flex",alignItems:"center",justifyContent:"center",padding:24,cursor:"zoom-out"}}>
+      {lightbox && (
+        <div onClick={closeLightbox}
+          style={{position:"fixed",inset:0,background:"rgba(0,0,0,.88)",zIndex:999,display:"flex",alignItems:"center",justifyContent:"center",padding:24,cursor:"zoom-out"}}>
           <div style={{position:"relative",maxWidth:900,width:"100%"}} onClick={e=>e.stopPropagation()}>
-            {isVideo(lightbox.imgs[lightbox.idx])?(
-              <video src={lightbox.imgs[lightbox.idx]} controls autoPlay
-                style={{width:"100%",maxHeight:"85vh",borderRadius:20,border:`4px solid ${C.border}`,display:"block",background:"#000"}}/>
-            ):(
-              <img src={lightbox.imgs[lightbox.idx]} alt=""
-                style={{width:"100%",maxHeight:"85vh",objectFit:"contain",borderRadius:20,border:`4px solid ${C.border}`,display:"block"}}/>
+            <LightboxMedia src={lightbox.imgs[lightbox.idx]} C={C}/>
+            <div onClick={closeLightbox}
+              style={{position:"absolute",top:-16,right:-16,background:C.accent,border:`3px solid ${C.border}`,borderRadius:999,width:36,height:36,display:"flex",alignItems:"center",justifyContent:"center",fontWeight:900,fontSize:18,cursor:"pointer",color:LIGHT.fg}}>×</div>
+            {lightbox.idx > 0 && (
+              <button onClick={prev}
+                style={{position:"absolute",left:-20,top:"50%",transform:"translateY(-50%)",background:C.cardBg,color:C.fg,border:`3px solid ${C.border}`,borderRadius:999,width:44,height:44,fontWeight:900,fontSize:20,cursor:"pointer"}}>‹</button>
             )}
-            <div onClick={closeLightbox} style={{position:"absolute",top:-16,right:-16,background:C.accent,border:`3px solid ${C.border}`,borderRadius:999,width:36,height:36,display:"flex",alignItems:"center",justifyContent:"center",fontWeight:900,fontSize:18,cursor:"pointer",color:LIGHT.fg}}>×</div>
-            {lightbox.idx>0&&<button onClick={prev} style={{position:"absolute",left:-20,top:"50%",transform:"translateY(-50%)",background:C.cardBg,color:C.fg,border:`3px solid ${C.border}`,borderRadius:999,width:44,height:44,fontWeight:900,fontSize:20,cursor:"pointer"}}>‹</button>}
-            {lightbox.idx<lightbox.imgs.length-1&&<button onClick={next} style={{position:"absolute",right:-20,top:"50%",transform:"translateY(-50%)",background:C.cardBg,color:C.fg,border:`3px solid ${C.border}`,borderRadius:999,width:44,height:44,fontWeight:900,fontSize:20,cursor:"pointer"}}>›</button>}
-            <div style={{textAlign:"center",marginTop:12,fontFamily:"'Bricolage Grotesque'",fontWeight:700,fontSize:13,color:"rgba(255,255,255,.6)"}}>{lightbox.idx+1} / {lightbox.imgs.length}</div>
+            {lightbox.idx < lightbox.imgs.length - 1 && (
+              <button onClick={next}
+                style={{position:"absolute",right:-20,top:"50%",transform:"translateY(-50%)",background:C.cardBg,color:C.fg,border:`3px solid ${C.border}`,borderRadius:999,width:44,height:44,fontWeight:900,fontSize:20,cursor:"pointer"}}>›</button>
+            )}
+            <div style={{textAlign:"center",marginTop:12,fontFamily:"'Bricolage Grotesque'",fontWeight:700,fontSize:13,color:"rgba(255,255,255,.6)"}}>
+              {lightbox.idx + 1} / {lightbox.imgs.length}
+            </div>
           </div>
         </div>
       )}
@@ -693,27 +845,26 @@ function Gallery({t, C}){
 }
 
 // ── App ───────────────────────────────────────────────────────────────────────
-export default function App(){
-  const[lang,setLang]=useState(null); // null = show splash
-  const[tab,setTab]=useState("story");
-  const[essayLang,setEssayLang]=useState("en");
-  const[dark,setDark]=useState(false);
+export default function App() {
+  const [lang, setLang] = useState(null);
+  const [tab, setTab] = useState("story");
+  const [essayLang, setEssayLang] = useState("en");
+  const [dark, setDark] = useState(false);
 
   const C = dark ? DARK : LIGHT;
+  const handleLangSelect = (l) => { setLang(l); setEssayLang(l === "fil" ? "fil" : "en"); };
 
-  const handleLangSelect=(l)=>{setLang(l);setEssayLang(l==="fil"?"fil":"en");};
+  if (!lang) return <LangSplash onSelect={handleLangSelect}/>;
 
-  if(!lang) return <LangSplash onSelect={handleLangSelect}/>;
-
-  const t=T[lang];
-  const TABS=[
-    {id:"story",label:t.tabStory,bg:C.primary},
-    {id:"essay",label:t.tabEssay,bg:C.secondary},
-    {id:"about",label:t.tabAbout,bg:C.accent,fgOverride:LIGHT.fg},
-    {id:"gallery",label:t.tabGallery,bg:"hsl(280,70%,60%)"},
+  const t = T[lang];
+  const TABS = [
+    { id:"story",   label:t.tabStory,   bg:C.primary },
+    { id:"essay",   label:t.tabEssay,   bg:C.secondary },
+    { id:"about",   label:t.tabAbout,   bg:C.accent, fgOverride:LIGHT.fg },
+    { id:"gallery", label:t.tabGallery, bg:"hsl(280,70%,60%)" },
   ];
 
-  return(
+  return (
     <div style={{minHeight:"100vh",background:C.grad,fontFamily:"'Bricolage Grotesque',sans-serif",color:C.fg,overflowX:"hidden",transition:"background .4s,color .4s"}}>
       <style>{`
         @keyframes spin{to{transform:rotate(360deg)}}
@@ -725,34 +876,18 @@ export default function App(){
 
       <div style={{position:"fixed",inset:0,pointerEvents:"none",opacity:dark?.06:.13,backgroundImage:"radial-gradient(circle,rgba(128,128,200,.6) 1px,transparent 1px)",backgroundSize:"28px 28px",zIndex:0}}/>
 
-      {/* ── Dark mode toggle ── */}
-      <button onClick={()=>setDark(d=>!d)} style={{
-        position:"fixed",top:20,right:20,zIndex:200,
-        background:C.cardBg,color:C.fg,border:`3px solid ${C.border}`,
-        borderRadius:999,padding:"9px 18px",
-        fontFamily:"'Bricolage Grotesque'",fontWeight:900,fontSize:14,
-        boxShadow:`4px 4px 0 ${C.border}`,
-        display:"flex",alignItems:"center",gap:8,
-        transition:"all .2s",
-      }}
+      {/* Dark mode toggle */}
+      <button onClick={() => setDark(d => !d)}
+        style={{position:"fixed",top:20,right:20,zIndex:200,background:C.cardBg,color:C.fg,border:`3px solid ${C.border}`,borderRadius:999,padding:"9px 18px",fontFamily:"'Bricolage Grotesque'",fontWeight:900,fontSize:14,boxShadow:`4px 4px 0 ${C.border}`,display:"flex",alignItems:"center",gap:8,transition:"all .2s"}}
         onMouseEnter={e=>e.currentTarget.style.transform="translateY(-2px)"}
-        onMouseLeave={e=>e.currentTarget.style.transform="none"}
-      >
-        {dark?"☀️ Light":"🌙 Dark"}
+        onMouseLeave={e=>e.currentTarget.style.transform="none"}>
+        {dark ? "☀️ Light" : "🌙 Dark"}
       </button>
 
       {/* Scattered photos */}
       <div style={{position:"absolute",inset:0,pointerEvents:"none",zIndex:0,overflow:"hidden"}}>
-        {(TAB_PHOTOS[tab]||[]).map((p,i)=>(
-          <div key={`${tab}-${i}`} className="scatter-photo" style={{
-            position:"absolute",
-            ...(p.top?{top:p.top}:{}), ...(p.bottom?{bottom:p.bottom}:{}),
-            ...(p.left?{left:p.left}:{}), ...(p.right?{right:p.right}:{}),
-            width:p.w, transform:`rotate(${p.rotate}deg)`,
-            borderRadius:12, border:`3px solid ${C.border}`,
-            boxShadow:`6px 6px 0 rgba(0,0,0,0.18)`,
-            overflow:"hidden", aspectRatio:"3/4", background:C.muted,
-          }}>
+        {(TAB_PHOTOS[tab]||[]).map((p,i) => (
+          <div key={`${tab}-${i}`} className="scatter-photo" style={{position:"absolute",...(p.top?{top:p.top}:{}),...(p.bottom?{bottom:p.bottom}:{}),...(p.left?{left:p.left}:{}),...(p.right?{right:p.right}:{}),width:p.w,transform:`rotate(${p.rotate}deg)`,borderRadius:12,border:`3px solid ${C.border}`,boxShadow:"6px 6px 0 rgba(0,0,0,0.18)",overflow:"hidden",aspectRatio:"3/4",background:C.muted}}>
             <img src={p.src} alt="" style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}}/>
           </div>
         ))}
@@ -765,18 +900,16 @@ export default function App(){
           <div style={{fontFamily:"Shrikhand",fontSize:"clamp(52px,11vw,108px)",color:C.primary,lineHeight:.9,textShadow:`4px 4px 0 ${C.border}`,fontStyle:"italic",animation:"fadeDown .7s .35s both"}}>{t.headline1}<br/>{t.headline2}</div>
           <div style={{fontWeight:900,fontSize:"clamp(15px,2.5vw,22px)",color:C.subText,animation:"fadeDown .6s .5s both"}}>{t.subheadline}</div>
         </div>
-
         <div style={{marginTop:44,display:"flex",alignItems:"center",gap:12,flexWrap:"wrap",justifyContent:"center",animation:"fadeDown .5s .65s both"}}>
           <div style={{display:"flex",background:C.cardBg,border:`4px solid ${C.border}`,borderRadius:999,padding:7,boxShadow:`6px 6px 0 ${C.border}`,position:"sticky",top:16,zIndex:50,gap:4,transition:"background .4s,border-color .4s"}}>
-            {TABS.map(({id,label,bg,fgOverride})=>(
-              <button key={id} onClick={()=>setTab(id)} style={{padding:"10px 20px",borderRadius:999,fontWeight:900,fontSize:15,transition:"all .2s",background:tab===id?bg:"transparent",color:tab===id?(fgOverride??"#fff"):C.fg,boxShadow:tab===id?`2px 2px 0 ${C.border}`:"none"}}>{label}</button>
+            {TABS.map(({id,label,bg,fgOverride}) => (
+              <button key={id} onClick={() => setTab(id)} style={{padding:"10px 20px",borderRadius:999,fontWeight:900,fontSize:15,transition:"all .2s",background:tab===id?bg:"transparent",color:tab===id?(fgOverride??"#fff"):C.fg,boxShadow:tab===id?`2px 2px 0 ${C.border}`:"none"}}>{label}</button>
             ))}
           </div>
-          {/* Language switcher - goes back to splash */}
-          <button onClick={()=>setLang(null)} style={{display:"flex",alignItems:"center",gap:7,padding:"10px 18px",borderRadius:999,border:`3px solid ${C.border}`,background:C.cardBg,color:C.fg,fontWeight:900,fontSize:13,boxShadow:`4px 4px 0 ${C.border}`,position:"sticky",top:16,zIndex:50,transition:"all .15s"}}
+          <button onClick={() => setLang(null)}
+            style={{display:"flex",alignItems:"center",gap:7,padding:"10px 18px",borderRadius:999,border:`3px solid ${C.border}`,background:C.cardBg,color:C.fg,fontWeight:900,fontSize:13,boxShadow:`4px 4px 0 ${C.border}`,position:"sticky",top:16,zIndex:50,transition:"all .15s"}}
             onMouseEnter={e=>e.currentTarget.style.transform="translateY(-2px)"}
-            onMouseLeave={e=>e.currentTarget.style.transform="none"}
-          >
+            onMouseLeave={e=>e.currentTarget.style.transform="none"}>
             {t.switchLang}
           </button>
         </div>
